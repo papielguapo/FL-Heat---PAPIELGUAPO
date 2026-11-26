@@ -22,6 +22,8 @@ public:
           name (paramName),
           driveKnob (isDriveKnob)
     {
+        setName(paramName);
+        setComponentID(paramName);
         setRotaryParameters (juce::MathConstants<float>::pi * 1.25f,
                              juce::MathConstants<float>::pi * 2.75f,
                              true);
@@ -132,6 +134,9 @@ public:
 
         switch (skinStyle)
         {
+            case flheat::kSkinMetal:
+                flheat::metal::button (g, getLocalBounds().toFloat(), getToggleState() ? "LNK" : "IND", getToggleState(), false);
+                return;
             case flheat::kSkinProTools:
                 paintProToolsPowerButton (g, shouldDrawButtonAsHighlighted);
                 return;
@@ -342,6 +347,9 @@ public:
 
         switch (skinStyle)
         {
+            case flheat::kSkinMetal:
+                flheat::metal::button (g, getLocalBounds().toFloat(), getToggleState() ? "BYPASS" : "ACTIVE", !getToggleState(), true);
+                return;
             case flheat::kSkinProTools:
                 paintProToolsOmitirButton (g, shouldDrawButtonAsHighlighted);
                 return;
@@ -542,8 +550,8 @@ public:
     static constexpr int kBaseHeight = 240;
     static constexpr int kMinWidth   = 118;
     static constexpr int kMinHeight  = 218;
-    static constexpr int kMaxWidth   = 210;
-    static constexpr int kMaxHeight  = 388;
+    static constexpr int kMaxWidth   = 900;
+    static constexpr int kMaxHeight  = 1690;
 
     explicit FLHeatAudioProcessorEditor (FLHeatAudioProcessor&);
     ~FLHeatAudioProcessorEditor() override;
@@ -557,6 +565,7 @@ private:
     void timerCallback() override;
     void syncSkinState();
     void showContextMenu();
+    void paintMetalSkin (juce::Graphics& g);
     void paintFLStudioSkin (juce::Graphics& g);
     void paintProToolsSkin (juce::Graphics& g);
     void paintAtariPCSkin (juce::Graphics& g);

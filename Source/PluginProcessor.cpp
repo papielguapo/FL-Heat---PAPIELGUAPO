@@ -89,9 +89,10 @@ juce::AudioProcessorValueTreeState::ParameterLayout FLHeatAudioProcessor::create
             "Atari ST / Retro PC",
             "Ableton Live 12",
             "Apple Logic Pro X",
-            "Steinberg Cubase 14"
+            "Steinberg Cubase 14",
+            "HEAT Brushed Metal"
         },
-        0));
+        6));
 
     params.push_back (std::make_unique<juce::AudioParameterChoice> (
         juce::ParameterID { kParamOS, 1 },

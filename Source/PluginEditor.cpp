@@ -51,10 +51,12 @@ FLHeatAudioProcessorEditor::FLHeatAudioProcessorEditor (FLHeatAudioProcessor& p)
     linkButton.skinStyle   = currentSkinStyle;
     bypassButton.skinStyle = currentSkinStyle;
 
-    // Compact default window size safe for FL Studio Wrapper (130 x 240 px), restorable from state
-    setResizable (false, false);
-    const int initW = juce::jlimit (kMinWidth,  kMaxWidth,  audioProcessor.getSavedEditorWidth());
+    // Capture the stored size before enabling constraints: they can call resized().
+    const int initW = juce::jlimit (kMinWidth, kMaxWidth, audioProcessor.getSavedEditorWidth());
     const int initH = juce::jlimit (kMinHeight, kMaxHeight, audioProcessor.getSavedEditorHeight());
+    setResizable (true, true);
+    setResizeLimits (kMinWidth, kMinHeight, kMaxWidth, kMaxHeight);
+    getConstrainer()->setFixedAspectRatio (1504.0 / 2824.0);
     setSize (initW, initH);
 
     startTimerHz (60);
@@ -93,6 +95,8 @@ void FLHeatAudioProcessorEditor::showContextMenu()
     menu.addItem (5, "5. Apple Logic Pro X (Space Grey)",   true, curSkin == flheat::kSkinLogicProX);
     menu.addItem (6, "6. Steinberg Cubase 14 (MixConsole)", true, curSkin == flheat::kSkinCubase);
 
+    menu.addItem (7, "7. HEAT Brushed Metal (Reference)", true, curSkin == flheat::kSkinMetal);
+
     menu.addSeparator();
     menu.addSectionHeader ("OVERSAMPLING (ENGINE QUALITY)");
     menu.addItem (10, "1x Native (0 Latency - Pro Tools Bit-Exact)", true, curOS == 0);
@@ -111,7 +115,9 @@ void FLHeatAudioProcessorEditor::showContextMenu()
     menu.addItem (30, "Mini 70% (118 x 218 px)",            true, curW <= 122);
     menu.addItem (31, "Compact 80% (130 x 240 px Default)", true, curW > 122 && curW <= 140);
     menu.addItem (32, "Medium 90% (150 x 277 px)",          true, curW > 140 && curW <= 158);
-    menu.addItem (33, "Classic 100% (168 x 310 px)",        true, curW > 158);
+    menu.addItem (33, "Classic (168 x 315 px)", true, curW > 158 && curW < 250);
+    menu.addItem (34, "Metal 100% (360 x 676 px)", true, curW >= 250 && curW < 450);
+    menu.addItem (35, "Metal 150% (540 x 1014 px)", true, curW >= 450);
 
     juce::Component::SafePointer<FLHeatAudioProcessorEditor> safeThis (this);
     menu.showMenuAsync (juce::PopupMenu::Options(), [safeThis] (int result)
@@ -121,7 +127,7 @@ void FLHeatAudioProcessorEditor::showContextMenu()
 
         auto& proc = safeThis->audioProcessor;
 
-        if (result >= 1 && result <= 6)
+        if (result >= 1 && result <= 7)
         {
             proc.setSkinIndex (result - 1);
             safeThis->syncSkinState();
@@ -138,10 +144,10 @@ void FLHeatAudioProcessorEditor::showContextMenu()
                 p->setValueNotifyingHost (result == 20 ? 1.0f : 0.0f);
             safeThis->repaint();
         }
-        else if (result >= 30 && result <= 33)
+        else if (result >= 30 && result <= 35)
         {
-            static constexpr int kWidths[4]  = { 118, 130, 150, 168 };
-            static constexpr int kHeights[4] = { 218, 240, 277, 310 };
+            static constexpr int kWidths[6]  = { 118, 130, 150, 168, 360, 540 };
+            static constexpr int kHeights[6] = { 222, 244, 282, 315, 676, 1014 };
             const int idx = result - 30;
             proc.setSavedEditorSize (kWidths[idx], kHeights[idx]);
             safeThis->setSize (kWidths[idx], kHeights[idx]);
@@ -254,6 +260,21 @@ void FLHeatAudioProcessorEditor::resized()
 
     const float w = logicalW;
     const float h = logicalH;
+
+    if (currentSkinStyle == flheat::kSkinMetal)
+    {
+        auto r = [w,h](float x,float y,float rw,float rh) { return juce::Rectangle<float>(x*w,y*h,rw*w,rh*h); };
+        headerBounds = r(0,0,1,.14f);
+        drivePanelBounds = r(.042f,.143f,.916f,.333f);
+        tonePanelBounds = r(.042f,.488f,.916f,.333f);
+        driveReadoutBounds = r(.174f,.408f,.652f,.056f);
+        toneReadoutBounds = r(.174f,.752f,.652f,.056f);
+        driveKnob.setBounds(r(480.0f/1504,608.0f/2824,544.0f/1504,544.0f/2824).toNearestInt());
+        toneKnob.setBounds(r(480.0f/1504,1578.0f/2824,544.0f/1504,544.0f/2824).toNearestInt());
+        linkButton.setBounds(r(1126.0f/1504,132.0f/2824,314.0f/1504,159.0f/2824).toNearestInt());
+        bypassButton.setBounds(r(64.0f/1504,2446.0f/2824,1376.0f/1504,238.0f/2824).toNearestInt());
+        return;
+    }
 
     if (currentSkinStyle == flheat::kSkinProTools)
     {
@@ -383,6 +404,9 @@ void FLHeatAudioProcessorEditor::paint (juce::Graphics& g)
 
     switch (currentSkinStyle)
     {
+        case flheat::kSkinMetal:
+            paintMetalSkin (g);
+            break;
         case flheat::kSkinProTools:
             paintProToolsSkin (g);
             break;
@@ -956,4 +980,33 @@ void FLHeatAudioProcessorEditor::paintFLStudioSkin (juce::Graphics& g)
 
     g.setColour (flheat::FLStudioLookAndFeel::kChassisBorder);
     g.drawRect (0.0f, 0.0f, w, h, 1.0f);
+}
+
+void FLHeatAudioProcessorEditor::paintMetalSkin (juce::Graphics& g)
+{
+    juce::Graphics::ScopedSaveState state(g);
+    g.addTransform(juce::AffineTransform::scale(logicalW/1504.0f,logicalH/2824.0f));
+    g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
+    g.drawImage(flheat::metal::image(),0,0,1504,2824,0,0,1504,2824);
+    auto readout = [&g](int y,double value,juce::Colour colour)
+    {
+        const juce::Rectangle<float> r(274,(float)y,956,142);
+        g.setGradientFill(juce::ColourGradient(juce::Colour(0xff302720),274,(float)y,juce::Colour(0xff100f0e),1150,(float)y+142,false));
+        g.fillRoundedRectangle(r,12);
+        juce::Path gloss;gloss.startNewSubPath(278,(float)y+3);gloss.lineTo(925,(float)y+3);gloss.quadraticTo(600,(float)y+97,278,(float)y+135);gloss.closeSubPath();
+        g.setGradientFill(juce::ColourGradient(juce::Colours::white.withAlpha(.19f),274,(float)y,juce::Colours::white.withAlpha(.015f),274,(float)y+140,false));g.fillPath(gloss);
+        g.setFont(flheat::FLStudioLookAndFeel::getFLFont(94,true));
+        colour = value < -0.05 ? juce::Colour(0xff42b4ff) : (value > 0.05 ? juce::Colour(0xffffa239) : juce::Colour(0xffb0b0b0));
+        g.setColour(colour);
+        g.drawText(formatSignedValue(value),r,juce::Justification::centred,false);
+    };
+    readout(1160,driveKnob.getValue(),juce::Colour(0xffffa239));
+    readout(2130,toneKnob.getValue(),juce::Colour(0xff42b4ff));
+    // Oversampling is live, so the reference's baked-in 4x label is replaced.
+    g.setGradientFill(juce::ColourGradient(juce::Colour(0xff303033),561,164,juce::Colour(0xff202024),561,259,false));
+    g.fillRoundedRectangle(juce::Rectangle<float>(561,164,156,95),12);
+    g.setColour(juce::Colour(0xffb0b0b0));g.setFont(flheat::FLStudioLookAndFeel::getFLFont(69,true));
+    g.drawText(getOversamplingShortTag(displayedOSMode),juce::Rectangle<float>(561,164,156,95),juce::Justification::centred,false);
+    if (displayedActivity > .01f && !bypassButton.getToggleState())
+        flheat::FLStudioLookAndFeel::drawHarmonicLED(g,{474,213},31,displayedActivity,displayedPolarity,false);
 }

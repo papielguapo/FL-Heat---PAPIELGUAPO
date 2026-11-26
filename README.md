@@ -1,6 +1,14 @@
 # 🔥 FL Heat - PAPIELGUAPO
 
-**Clon 1:1 Bit-Exact del algoritmo Dave Hill / Crane Song Ocelot (Pro Tools HEAT), portado a VST3 (64-bit) y Aplicación Standalone (.EXE) para Windows con enlace global de consola (`LNK`) y 6 skins vectoriales integradas por [papielguapo](https://github.com/papielguapo).**
+**Clon 1:1 Bit-Exact del algoritmo Dave Hill / Crane Song Ocelot (Pro Tools HEAT), portado a VST3 (64-bit) y Aplicación Standalone (.EXE) para Windows con enlace global de consola (`LNK`) y 7 skins integradas por [papielguapo](https://github.com/papielguapo).**
+
+---
+
+## HEAT Brushed Metal — nueva skin predeterminada
+
+<img src="Assets/HeatMetal.jpg" width="300" alt="Diseño de referencia HEAT Brushed Metal">
+
+La skin usa la imagen de referencia integrada en el binario. DRIVE y TONE tienen anillos bipolares desde el cero central: valores negativos en azul y positivos en naranja. La ventana se puede redimensionar desde la esquina inferior derecha y conserva sus proporciones y tamaño entre sesiones.
 
 ---
 
@@ -15,9 +23,9 @@
 
 ---
 
-## 🎨 Colección Completa de 6 Skins Incluidas
+## 🎨 Colección Completa de 7 Skins Incluidas
 
-Haz **clic derecho** en cualquier parte del plugin para abrir el menú contextual y cambiar al instante entre las **6 skins** (la elección se guarda con tu proyecto/sesión):
+Haz **clic derecho** en cualquier parte del plugin para abrir el menú contextual y cambiar al instante entre las **7 skins** (la elección se guarda con tu proyecto/sesión):
 
 ![Colección de 6 Skins - FL Heat](Screenshots/all_6_skins.png)
 
@@ -27,6 +35,8 @@ Haz **clic derecho** en cualquier parte del plugin para abrir el menú contextua
 4. **Ableton Live 12 (Rack Device):** Diseño vectorial plano en gris carbón con bordes nítidos de 1 px y arcos macro amarillo/cian.
 5. **Apple Logic Pro X (Space Grey):** Aluminio anodizado gris espacial, tarjetas oscuras y anillos de neón cian/naranja.
 6. **Steinberg Cubase 14 (MixConsole):** Chasis pizarra profundo estilo MixConsole con bahías e indicadores LED naranja/azul.
+
+7. **HEAT Brushed Metal (predeterminada):** Skin basada en la imagen original de 1504 × 2824, integrada dentro del binario. Perillas móviles, lecturas de Drive/Tone, LNK/IND, ACTIVE/BYPASS y oversampling conectados al motor. Arrastra la esquina inferior derecha para cambiar el tamaño conservando la proporción; también hay tamaños de 360 × 676 y 540 × 1014 en el menú contextual. Los valores negativos y sus anillos son azules; los positivos, naranjas. El tamaño y la skin se guardan en la sesión. La imagen tiene resolución fija y se interpola al escalar.
 
 ---
 
@@ -63,7 +73,7 @@ El motor de audio (`Source/HeatDSP.h` y `Source/OcelotLUT.h`) replica exactament
 | **TONE (`Tono`)** | `-10.0` a `+10.0` | `0.0` | `< 0`: Pre-énfasis cálido · `> 0`: Pre-énfasis brillante. **Doble clic** para reiniciar a `0.0`. |
 | **LNK / IND (`[⏻]`)** | `LNK` / `IND` | `LNK` | Enlaza la instancia al bus maestro global o la deja independiente por pista. |
 | **ACTIVE / BYPASS (`OMITIR`)** | `On` / `Bypass` | `Active` | Conmutación suave libre de clics (crossfade de 10 ms). |
-| **Menú Contextual** | *Click Derecho* | — | Selector de **6 Skins**, **Oversampling (`1x`/`2x`/`4x`/`8x`)** y modo **`LNK`/`IND`**. |
+| **Menú Contextual** | *Click Derecho* | — | Selector de **7 Skins**, **Oversampling (`1x`/`2x`/`4x`/`8x`)** y modo **`LNK`/`IND`**. |
 | **Ajuste Fino** | `Ctrl` / `Shift` + Arrastrar | — | Sensibilidad de precisión y soporte para rueda del ratón. |
 
 ---

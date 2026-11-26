@@ -42,6 +42,8 @@ juce_add_plugin(FLHeat
     VST3_CATEGORIES             "Fx" "Distortion" "Dynamics"
 )
 
+juce_add_binary_data(HeatSkinAssets SOURCES Assets/HeatMetal.jpg)
+
 target_sources(FLHeat
     PRIVATE
         Source/PluginProcessor.cpp
@@ -51,6 +53,7 @@ target_sources(FLHeat
         Source/HeatDSP.h
         Source/OcelotLUT.h
         Source/FLStudioLookAndFeel.h
+        Source/MetalSkin.h
 )
 
 target_include_directories(FLHeat
@@ -68,6 +71,7 @@ target_compile_definitions(FLHeat
 
 target_link_libraries(FLHeat
     PRIVATE
+        HeatSkinAssets
         juce::juce_audio_utils
         juce::juce_audio_processors
         juce::juce_dsp

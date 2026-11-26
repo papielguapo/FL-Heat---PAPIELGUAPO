@@ -1,4 +1,5 @@
 #pragma once
+#include "MetalSkin.h"
 
 #include <juce_gui_basics/juce_gui_basics.h>
 #include <cmath>
@@ -14,7 +15,8 @@ enum SkinStyle
     kSkinAbletonLive = 3, // Skin 3: Ableton Live 12 (Flat vector grey, sharp borders, yellow/cyan macro arcs)
     kSkinLogicProX   = 4, // Skin 4: Apple Logic Pro X (Space-grey brushed metal, cyan neon ring, charcoal caps)
     kSkinCubase      = 5, // Skin 5: Steinberg Cubase 14 (Deep slate MixConsole strip, blue/orange LED ring)
-    kNumSkins        = 6
+    kSkinMetal      = 6,
+    kNumSkins        = 7
 };
 
 /**
@@ -150,6 +152,9 @@ public:
     {
         switch (skinStyle)
         {
+            case kSkinMetal:
+                metal::knob (g, x, y, width, height, sliderPosProportional, rotaryStartAngle, rotaryEndAngle, slider);
+                return;
             case kSkinProTools:
                 drawProToolsRotarySlider (g, x, y, width, height,
                                           sliderPosProportional, rotaryStartAngle, rotaryEndAngle, slider);
