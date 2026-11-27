@@ -545,9 +545,9 @@ public:
     static constexpr int kDesignWidth  = 130;
     static constexpr int kDesignHeight = 290;
 
-    // Compact default size safe for FL Studio Fruity Wrapper (130 x 240 px)
+    // Always-open compact size, preserving the reference aspect ratio.
     static constexpr int kBaseWidth  = 130;
-    static constexpr int kBaseHeight = 240;
+    static constexpr int kBaseHeight = 244;
     static constexpr int kMinWidth   = 118;
     static constexpr int kMinHeight  = 218;
     static constexpr int kMaxWidth   = 900;

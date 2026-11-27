@@ -8,7 +8,7 @@
 
 <img src="Assets/HeatMetal.jpg" width="300" alt="Diseño de referencia HEAT Brushed Metal">
 
-La skin usa la imagen de referencia integrada en el binario. DRIVE y TONE tienen anillos bipolares desde el cero central: valores negativos en azul y positivos en naranja. La ventana se puede redimensionar desde la esquina inferior derecha y conserva sus proporciones y tamaño entre sesiones.
+La skin usa la imagen de referencia integrada en el binario. DRIVE y TONE tienen anillos bipolares desde el cero central: valores negativos en azul y positivos en naranja. La ventana se puede redimensionar desde la esquina inferior derecha y conserva sus proporciones. Siempre abre en tamaño compacto de 130 × 244 px, aunque se haya ampliado antes.
 
 ---
 
@@ -36,7 +36,7 @@ Haz **clic derecho** en cualquier parte del plugin para abrir el menú contextua
 5. **Apple Logic Pro X (Space Grey):** Aluminio anodizado gris espacial, tarjetas oscuras y anillos de neón cian/naranja.
 6. **Steinberg Cubase 14 (MixConsole):** Chasis pizarra profundo estilo MixConsole con bahías e indicadores LED naranja/azul.
 
-7. **HEAT Brushed Metal (predeterminada):** Skin basada en la imagen original de 1504 × 2824, integrada dentro del binario. Perillas móviles, lecturas de Drive/Tone, LNK/IND, ACTIVE/BYPASS y oversampling conectados al motor. Arrastra la esquina inferior derecha para cambiar el tamaño conservando la proporción; también hay tamaños de 360 × 676 y 540 × 1014 en el menú contextual. Los valores negativos y sus anillos son azules; los positivos, naranjas. El tamaño y la skin se guardan en la sesión. La imagen tiene resolución fija y se interpola al escalar.
+7. **HEAT Brushed Metal (predeterminada):** Skin basada en la imagen original de 1504 × 2824, integrada dentro del binario. Perillas móviles, lecturas de Drive/Tone, LNK/IND, ACTIVE/BYPASS y oversampling conectados al motor. Arrastra la esquina inferior derecha para cambiar el tamaño conservando la proporción; también hay tamaños de 360 × 676 y 540 × 1014 en el menú contextual. Los valores negativos y sus anillos son azules; los positivos, naranjas. La skin se guarda en la sesión; cada apertura de la ventana comienza en 130 × 244 px. La imagen tiene resolución fija y se interpola al escalar.
 
 ---
 

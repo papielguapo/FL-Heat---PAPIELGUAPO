@@ -51,13 +51,11 @@ FLHeatAudioProcessorEditor::FLHeatAudioProcessorEditor (FLHeatAudioProcessor& p)
     linkButton.skinStyle   = currentSkinStyle;
     bypassButton.skinStyle = currentSkinStyle;
 
-    // Capture the stored size before enabling constraints: they can call resized().
-    const int initW = juce::jlimit (kMinWidth, kMaxWidth, audioProcessor.getSavedEditorWidth());
-    const int initH = juce::jlimit (kMinHeight, kMaxHeight, audioProcessor.getSavedEditorHeight());
+    // Always open compact; manual resizing applies to the current editor only.
     setResizable (true, true);
     setResizeLimits (kMinWidth, kMinHeight, kMaxWidth, kMaxHeight);
     getConstrainer()->setFixedAspectRatio (1504.0 / 2824.0);
-    setSize (initW, initH);
+    setSize (kBaseWidth, kBaseHeight);
 
     startTimerHz (60);
 }
@@ -112,9 +110,9 @@ void FLHeatAudioProcessorEditor::showContextMenu()
     menu.addSeparator();
     menu.addSectionHeader ("UI SIZE (FL STUDIO SAFE)");
     const int curW = getWidth();
-    menu.addItem (30, "Mini 70% (118 x 218 px)",            true, curW <= 122);
-    menu.addItem (31, "Compact 80% (130 x 240 px Default)", true, curW > 122 && curW <= 140);
-    menu.addItem (32, "Medium 90% (150 x 277 px)",          true, curW > 140 && curW <= 158);
+    menu.addItem (30, "Mini (118 x 222 px)",            true, curW <= 122);
+    menu.addItem (31, "Compact (130 x 244 px Default)", true, curW > 122 && curW <= 140);
+    menu.addItem (32, "Medium (150 x 282 px)",          true, curW > 140 && curW <= 158);
     menu.addItem (33, "Classic (168 x 315 px)", true, curW > 158 && curW < 250);
     menu.addItem (34, "Metal 100% (360 x 676 px)", true, curW >= 250 && curW < 450);
     menu.addItem (35, "Metal 150% (540 x 1014 px)", true, curW >= 450);
