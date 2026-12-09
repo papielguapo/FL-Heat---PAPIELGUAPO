@@ -119,7 +119,7 @@ public:
 
 
     // =========================================================================
-    // Pro Tools collar and LED with a photographic machined cap
+    // Classic Pro Tools collar, LED and original pointer cap
     // =========================================================================
     void drawProToolsRotarySlider (juce::Graphics& g,
                                    int x, int y, int width, int height,
@@ -251,21 +251,19 @@ public:
         g.setGradientFill (faceGrad);
         g.fillEllipse (faceRect);
 
-        {
-            juce::Graphics::ScopedSaveState capState (g);
-            const bool drive = slider.getComponentID() == "DRIVE";
-            const int sourceY = drive ? 694 : 1664;
-            const float referenceAngle = juce::degreesToRadians (drive ? 24.0f : -36.0f);
-            g.addTransform (juce::AffineTransform::rotation (currentAngle - referenceAngle, center.x, center.y));
-            juce::Path clip; clip.addEllipse (capRect);
-            g.reduceClipRegion (clip);
-            g.setImageResamplingQuality (juce::Graphics::highResamplingQuality);
-            g.setOpacity (alphaMul);
-            g.drawImage (metal::image().getClippedImage ({568, sourceY, 368, 368}), capRect);
-        }
-        g.setColour (juce::Colours::white.withAlpha (0.25f * alphaMul));
-        g.drawEllipse (capRect.reduced (0.5f), 0.6f);
+        const float ptrInner = 0.0f;
+        const float ptrOuter = capRadius * 0.92f;
+        const float sinP = std::sin (currentAngle);
+        const float cosP = -std::cos (currentAngle);
 
+        const juce::Point<float> p1 (center.x + sinP * ptrInner, center.y + cosP * ptrInner);
+        const juce::Point<float> p2 (center.x + sinP * ptrOuter, center.y + cosP * ptrOuter);
+
+        g.setColour (juce::Colour (0xff222426).withAlpha (0.85f * alphaMul));
+        g.drawLine (p1.x + 0.7f * scale, p1.y, p2.x + 0.7f * scale, p2.y, 2.2f * scale);
+
+        g.setColour (juce::Colour (0xff9fa2a6).withAlpha (alphaMul));
+        g.drawLine (p1.x, p1.y, p2.x, p2.y, 1.75f * scale);
     }
 
     // =========================================================================

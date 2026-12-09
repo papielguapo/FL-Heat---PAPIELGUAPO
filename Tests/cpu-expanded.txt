@@ -1,0 +1,24 @@
+FL HEAT — CPU del banco ampliado de Harmonix
+2026-12-09
+32 órdenes por familia; máximos 64/65; descenso 0,92 dB por orden antes de Tone.
+48 kHz, estéreo, bloques de 256, controles quietos, interfaz cerrada.
+Mediana de tres pasadas de ocho segundos de audio.
+CPU = tiempo de proceso / tiempo de audio de un hilo; no es la CPU global de Windows.
+Resultados locales dependientes del equipo y de la automatización.
+
+HEAT, 1x, Drive 1: 0.324 %
+HEAT, 1x, Drive 8: 0.273 %
+HEAT, 4x, Drive 1: 1.616 %
+HEAT, 4x, Drive 8: 1.608 %
+HEAT, 8x, Drive 1: 3.471 %
+HEAT, 8x, Drive 8: 3.581 %
+Harmonix, 1x, Drive 1: 0.359 %
+Harmonix, 1x, Drive 8: 0.814 %
+Harmonix, 4x, Drive 1: 1.635 %
+Harmonix, 4x, Drive 8: 3.869 %
+Harmonix, 8x, Drive 1: 3.632 %
+Harmonix, 8x, Drive 8: 9.120 %
+
+El banco ampliado ejecuta más polinomios a Drive alto que la versión inicial.
+No se deben aplicar a este banco las reducciones porcentuales históricas del banco de ocho órdenes.
+El medidor sigue la envolvente RMS de entrada con ataque de 8 ms y caída de 100 ms.

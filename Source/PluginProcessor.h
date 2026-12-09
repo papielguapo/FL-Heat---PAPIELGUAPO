@@ -69,6 +69,7 @@ public:
 
     juce::AudioProcessorValueTreeState& getAPVTS() noexcept { return apvts; }
 
+    float getAudioActivity() const noexcept { return heatDSP.getAudioActivity(); }
     float getHarmonicActivity() const noexcept { return heatDSP.getHarmonicActivity(); }
     float getHarmonicPolarity() const noexcept { return heatDSP.getHarmonicPolarity(); }
 

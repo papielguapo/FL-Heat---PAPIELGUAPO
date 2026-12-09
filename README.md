@@ -7,7 +7,8 @@ FL HEAT para Windows, VST3 de 64 bits y aplicación independiente. Dos motores, 
 Selecciona el motor con **clic derecho → ENGINE → HEAT / Harmonix**. Los dos conservan los controles **Drive** y **Tone**.
 
 - **HEAT:** motor Ocelot existente con su comportamiento de Drive y Tone.
-- **Harmonix:** banco de polinomios de Chebyshev. Drive a la derecha aumenta los órdenes **2, 4, 6…16**; a la izquierda, **3, 5, 7…17**. El centro no añade armónicos. Primero aparece solo el 2.º o el 3.º. Cada tramo adicional de 1,25 unidades de Drive incorpora otro orden de la familia, con una entrada suave: 4.º/5.º a partir de 1,25; 6.º/7.º a partir de 2,5; y así hasta 16.º/17.º a partir de 8,75. Al seguir girando, los órdenes ya presentes ganan cuerpo. A Drive máximo, los pesos del banco descienden aproximadamente 6 dB por orden seleccionado antes del filtrado Tone.
+- **Harmonix:** banco ampliado de 32 polinomios de Chebyshev por familia. Drive a la derecha introduce **2, 4, 6…64**; a la izquierda, **3, 5, 7…65**. El centro no añade armónicos. Primero aparece solo el 2.º o el 3.º; cada tramo adicional de 0,3125 unidades de Drive incorpora el siguiente, con entrada suave. Al seguir girando, los órdenes ya presentes ganan cuerpo. A Drive máximo, los pesos descienden aproximadamente **0,92 dB por orden seleccionado** antes de Tone, para dar presencia a la cola armónica. Los armónicos por encima de Nyquist no pueden aparecer como frecuencias válidas en la salida: el sobremuestreo y la frecuencia de la entrada condicionan cuántos son visibles.
+
 - **Tone en Harmonix:** reutiliza los coeficientes y las recurrencias de preénfasis y posténfasis de HEAT a intensidad de referencia fija, aplicados al banco armónico. Así Drive aumenta la intensidad sin caídas intermedias por cancelación.
 - No se genera ruido, oscilación ni dither. El silencio digital permanece en cero. Se elimina DC del banco par y se suavizan los cambios de controles y motor.
 - Los polinomios se normalizan mediante un detector de pico con retención y se escalan al nivel de entrada. La salida puede superar 0 dBFS al sumar armónicos: deja margen en el mezclador.
@@ -21,7 +22,7 @@ El sobremuestreo **1x / 2x / 4x / 8x** se elige con clic derecho. **4x** es el v
 - **Brushed Metal:** metal cepillado fotográfico, perillas metálicas móviles, botones con relieve, sombras y tornillos. Distribución vertical similar a Pro Tools.
 - **Pro Tools:** tira clásica con controles biselados.
 
-Las dos muestran el mismo medidor continuo de luz, con halo y reflejo de cristal, para la actividad armónica, que crece **desde el centro hacia ambos extremos**. Es azul con Drive negativo y ámbar con Drive positivo; no es un medidor de nivel de salida.
+Las dos muestran el mismo medidor continuo de luz, con halo y reflejo de cristal, que sigue la envolvente RMS del audio de entrada con ataque de 8 ms y caída de 100 ms, y crece **desde el centro hacia ambos extremos**. Es azul con Drive negativo y ámbar con Drive positivo; no es un medidor de nivel de salida. Los extremos y el halo se difuminan para simular una luz interna.
 
 ![Brushed Metal](Screenshots/brushed-metal-harmonix.png)
 ![Pro Tools](Screenshots/pro-tools-harmonix.png)
@@ -60,7 +61,7 @@ Las comprobaciones ejercitan el motor real: espectro par/impar, órdenes superio
 
 Se cachean los coeficientes cuando los controles están quietos; Harmonix ejecuta únicamente su motor y los polinomios de la familia activa. El medidor actualiza su franja a 30 Hz sin repintar toda la skin.
 
-En la prueba local, a 48 kHz, estéreo, bloques de 256 y 4x, la CPU bajó **27–30 % en HEAT** y **67–79 % en Harmonix** frente a la misma compilación previa a la optimización. Son medidas con controles quietos, sin interfaz; el resultado depende del equipo y de la automatización. HEAT conservó los 12 renders de referencia idénticos; la diferencia máxima de los 12 renders de Harmonix fue de −150,5 dBFS. Véase `Tests/cpu-validation.txt`.
+En la prueba histórica del banco inicial de ocho órdenes, a 48 kHz, estéreo, bloques de 256 y 4x, la CPU bajó **27–30 % en HEAT** y **67–79 % en Harmonix** frente a la misma compilación previa a la optimización. Son medidas con controles quietos, sin interfaz; el resultado depende del equipo y de la automatización. HEAT conservó los 12 renders de referencia idénticos; la diferencia máxima de los 12 renders de Harmonix fue de −150,5 dBFS. Véase `Tests/cpu-validation.txt`; esas cifras de Harmonix corresponden al banco inicial, no al banco ampliado. La medición del banco de 32 órdenes se guarda en `Tests/cpu-expanded.txt`.
 
 Para repetir la medición:
 

@@ -32,7 +32,7 @@ static std::vector<float> render(float drive, float tone, int os, double rate=48
         block.setSize(2,count,false,false,true);
         for(int i=0;i<count;++i)
             for(int ch=0;ch<2;++ch)
-                block.setSample(ch,i,amplitude*static_cast<float>(std::cos(2*juce::MathConstants<double>::pi*750*(offset+i)/rate)));
+                block.setSample(ch,i,amplitude*static_cast<float>(std::cos(2*juce::MathConstants<double>::pi*187.5*(offset+i)/rate)));
         dsp.processBlock(block);
         for(int i=0;i<count;++i)
         {
@@ -47,7 +47,7 @@ static double harmonic(const std::vector<float>& data,int order)
 {
     std::complex<double> sum{};
     for(size_t i=0;i<data.size();++i)
-        sum+=static_cast<double>(data[i])*std::polar(1.0,-2*juce::MathConstants<double>::pi*750*order*i/48000.0);
+        sum+=static_cast<double>(data[i])*std::polar(1.0,-2*juce::MathConstants<double>::pi*187.5*order*i/48000.0);
     return 2*std::abs(sum)/data.size();
 }
 static void snapshot(FLHeatAudioProcessor& p,juce::AudioProcessorEditor& editor,const juce::File& dir,const juce::String& name)
@@ -116,7 +116,7 @@ int main(int argc,char** argv)
             {
                 const auto data=render(drive,0,os);
                 double wanted=0,unwanted=0;
-                for(int n=2;n<=17;++n)
+                for(int n=2;n<=65;++n)
                 {
                     const double a=harmonic(data,n);
                     const bool selected=drive>0 ? n%2==0 : n%2!=0;
@@ -125,7 +125,7 @@ int main(int argc,char** argv)
                 }
                 check(wanted>1e-8,"Harmonix creates selected harmonic family");
                 check(unwanted < wanted*1e-8,"Opposite harmonic family suppressed by at least 80 dB");
-                check(harmonic(data,drive>0?16:17)>1e-8,"Higher Chebyshev orders present");
+                check(harmonic(data,drive>0?64:65)>1e-8,"Higher Chebyshev orders present");
             }
             flheat::HeatDSP silent;
             silent.prepare(48000,256);
@@ -143,7 +143,7 @@ int main(int argc,char** argv)
             {
                 const auto data=render(std::copysign(level,drive),0,2);
                 double energy=0;
-                for(int n=2;n<=17;++n) {const auto a=harmonic(data,n);energy+=a*a;}
+                for(int n=2;n<=65;++n) {const auto a=harmonic(data,n);energy+=a*a;}
                 check(energy>previous,"Harmonic energy increases with Drive");
                 previous=energy;
             }
@@ -151,11 +151,11 @@ int main(int argc,char** argv)
         for(float sign : {-1.0f,1.0f})
         {
             const int first = sign > 0 ? 2 : 3;
-            const auto early = render(sign,0,2);
+            const auto early = render(sign*0.2f,0,2);
             check(harmonic(early,first)>1e-7 && harmonic(early,first+2)<1e-7,
                   "Low Drive introduces only the first selected harmonic");
             const auto middle = render(sign*3,0,2);
-            check(harmonic(middle,first+4)>1e-7 && harmonic(middle,first+6)<1e-7,
+            check(harmonic(middle,first+16)>1e-7 && harmonic(middle,first+20)<1e-7,
                   "Higher orders enter at successive Drive thresholds");
             const auto full = render(sign*10,0,2);
             check(harmonic(full,first)>harmonic(full,first+2)
@@ -169,6 +169,23 @@ int main(int argc,char** argv)
                 for(float drive : {-10.0f,10.0f})
                     render(drive,10,os,rate,4.0f);
         check(true,"Overload remains finite at all sample rates and oversampling settings");
+
+        flheat::HeatDSP pulse;
+        pulse.prepare(48000,256);pulse.setHarmonix(true);pulse.setParameters(0,0,false,2);
+        juce::AudioBuffer<float> pulseInput(2,256);
+        auto feedPulse = [&](float level,int blocks)
+        {
+            for(int b=0;b<blocks;++b)
+            {
+                for(int ch=0;ch<2;++ch) for(int i=0;i<256;++i) pulseInput.setSample(ch,i,level);
+                pulse.processBlock(pulseInput);
+            }
+        };
+        feedPulse(0.1f,32); const float quietPulse=pulse.getAudioActivity();
+        feedPulse(0.5f,32); const float loudPulse=pulse.getAudioActivity();
+        check(quietPulse>0.1f && loudPulse>quietPulse*3,"Meter pulses with input audio even at zero Drive");
+        feedPulse(0,64);
+        check(pulse.getAudioActivity()<loudPulse*0.1f,"Meter light releases smoothly towards silence");
 
         FLHeatAudioProcessor p;
         param(p,FLHeatAudioProcessor::kParamLink,0);
@@ -185,7 +202,7 @@ int main(int argc,char** argv)
         {
             for(int i=0;i<256;++i)
                 for(int ch=0;ch<2;++ch)
-                    input.setSample(ch,i,0.5f*std::cos(2*juce::MathConstants<float>::pi*750*(b*256+i)/48000));
+                    input.setSample(ch,i,0.5f*std::cos(2*juce::MathConstants<float>::pi*187.5f*(b*256+i)/48000));
             p.processBlock(input,midi);
         }
         snapshot(p,*editor,dir,"Brushed Metal - Harmonix active");

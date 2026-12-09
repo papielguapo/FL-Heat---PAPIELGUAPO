@@ -204,12 +204,15 @@ void FLHeatAudioProcessorEditor::timerCallback()
         toneKnob.setEnabled (isActive);
     }
 
+    const float newAudio = audioProcessor.getAudioActivity();
     const float newAct = audioProcessor.getHarmonicActivity();
     const float newPol = audioProcessor.getHarmonicPolarity();
 
-    if (std::abs (newAct - displayedActivity) > 0.004f
+    if (std::abs (newAudio - displayedAudioActivity) > 0.002f
+        || std::abs (newAct - displayedActivity) > 0.004f
         || std::abs (newPol - displayedPolarity) > 0.01f)
     {
+        displayedAudioActivity = newAudio;
         displayedActivity = newAct;
         displayedPolarity = newPol;
         repaint (ptMeterSlotBounds.toNearestInt().toFloat().transformedBy (juce::AffineTransform::scale (logicalScale)).toNearestInt().expanded (2));
@@ -431,7 +434,7 @@ void FLHeatAudioProcessorEditor::paintHarmonicMeter (juce::Graphics& g)
     g.setColour (juce::Colour (0xff767a7b).withAlpha (0.45f));
     g.drawRoundedRectangle (slot, 2.5f, 0.65f);
     const auto inner = slot.reduced (2.5f, 2.8f);
-    const float activity = bypassButton.getToggleState() ? 0.0f : juce::jlimit (0.0f, 1.0f, displayedActivity);
+    const float activity = bypassButton.getToggleState() ? 0.0f : juce::jlimit (0.0f, 1.0f, displayedAudioActivity);
     const auto colour = driveKnob.getValue() < 0 ? juce::Colour (0xff49b9f1) : juce::Colour (0xffffb348);
     if (activity > 0.001f)
     {
@@ -442,20 +445,24 @@ void FLHeatAudioProcessorEditor::paintHarmonicMeter (juce::Graphics& g)
             juce::Graphics::ScopedSaveState glowState (g);
             juce::Path glass; glass.addRoundedRectangle (slot.reduced (0.7f), 2.0f);
             g.reduceClipRegion (glass);
-            for (int halo = 5; halo >= 1; --halo)
+            // Layered translucent gradients simulate light diffusing behind dark glass.
+            // Both the horizontal ends and vertical edges fade into the recess.
+            for (int layer = 6; layer >= 0; --layer)
             {
-                g.setColour (colour.withAlpha (0.025f * (6 - halo)));
-                g.fillRoundedRectangle (light.expanded (halo * 0.4f, halo * 0.32f), 2.0f);
+                const float height = inner.getHeight() * (0.28f + layer * 0.28f);
+                const auto bloom = light.withSizeKeepingCentre (width + layer * 1.4f, height);
+                const float alpha = (0.045f + (6 - layer) * 0.045f) * (0.45f + 0.55f * activity);
+                juce::ColourGradient glow (colour.withAlpha (0.0f), bloom.getX(), bloom.getCentreY(),
+                                           colour.withAlpha (0.0f), bloom.getRight(), bloom.getCentreY(), false);
+                glow.addColour (0.12, colour.withAlpha (alpha * 0.35f));
+                glow.addColour (0.35, colour.withAlpha (alpha));
+                glow.addColour (0.50, colour.brighter (0.6f).withAlpha (alpha));
+                glow.addColour (0.65, colour.withAlpha (alpha));
+                glow.addColour (0.88, colour.withAlpha (alpha * 0.35f));
+                g.setGradientFill (glow);
+                g.fillRoundedRectangle (bloom, height * 0.5f);
             }
-            juce::ColourGradient luminous (colour.withAlpha (0.7f), light.getX(), light.getCentreY(),
-                                           colour.withAlpha (0.7f), light.getRight(), light.getCentreY(), false);
-            luminous.addColour (0.30, colour.brighter (0.35f));
-            luminous.addColour (0.50, colour.brighter (0.85f));
-            luminous.addColour (0.70, colour.brighter (0.35f));
-            g.setGradientFill (luminous);
-            g.fillRoundedRectangle (light, std::min (2.0f, width * 0.5f));
-            g.setColour (colour.brighter (0.9f).withAlpha (0.8f));
-            g.fillRoundedRectangle (light.reduced (0.0f, inner.getHeight() * 0.35f), 0.8f);
+
         }
     }
     g.setGradientFill (juce::ColourGradient (juce::Colours::white.withAlpha (0.12f), slot.getX(), slot.getY(),

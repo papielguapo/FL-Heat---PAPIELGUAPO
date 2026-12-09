@@ -354,6 +354,7 @@ private:
     juce::Rectangle<float> ptDriveLabelBounds;
     juce::Rectangle<float> ptToneLabelBounds;
 
+    float displayedAudioActivity = 0.0f;
     float displayedActivity = 0.0f;
     float displayedPolarity = 0.0f;
     int   currentSkinStyle  = flheat::kSkinMetal;

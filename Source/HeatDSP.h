@@ -86,6 +86,7 @@ public:
 
         reset();
 
+        audioActivity.store (0.0f, std::memory_order_relaxed);
         harmonicActivity.store (0.0f, std::memory_order_relaxed);
         harmonicPolarity.store (0.0f, std::memory_order_relaxed);
     }
@@ -335,9 +336,11 @@ public:
         return yOut * unityComp;
     }
 
+    static constexpr int kHarmonicStages = 32;
+
     struct HarmonicShape
     {
-        std::array<double, 8> weights {};
+        std::array<double, kHarmonicStages> weights {};
         int count = 0;
         bool even = true;
     };
@@ -348,15 +351,15 @@ public:
         shape.even = drive >= 0.0f;
         const double amount = std::abs (drive) * 0.1f;
         double attenuation = 1.0;
-        for (int stage = 0; stage < 8; ++stage)
+        for (int stage = 0; stage < kHarmonicStages; ++stage)
         {
-            const double onset = stage / 8.0;
+            const double onset = stage / static_cast<double> (kHarmonicStages);
             if (amount <= onset)
                 break;
             const double position = juce::jlimit (0.0, 1.0, (amount - onset) / (1.0 - onset));
             shape.weights[static_cast<size_t> (stage)] = attenuation * position * position * (3.0 - 2.0 * position);
             shape.count = stage + 1;
-            attenuation *= 0.5;
+            attenuation *= 0.90;
         }
         return shape;
     }
@@ -422,6 +425,15 @@ public:
 
         hasProcessed = true;
         const int activeChannels = std::min (numChannels, 2);
+        float inputRms = 0.0f;
+        for (int ch = 0; ch < activeChannels; ++ch)
+            inputRms = std::max (inputRms, buffer.getRMSLevel (ch, 0, numSamples));
+        const float pulseTarget = targetBypass ? 0.0f : juce::jlimit (0.0f, 1.0f, inputRms * 2.0f);
+        const float previousPulse = audioActivity.load (std::memory_order_relaxed);
+        const double seconds = pulseTarget > previousPulse ? 0.008 : 0.100;
+        const float decay = static_cast<float> (std::exp (-numSamples / (baseSampleRate * seconds)));
+        audioActivity.store (pulseTarget + decay * (previousPulse - pulseTarget), std::memory_order_relaxed);
+
 
         // Save dry buffer for 10 ms clickless bypass crossfade
         for (int ch = 0; ch < activeChannels; ++ch)
@@ -459,7 +471,7 @@ public:
         const float fixedTone = toneSmoothed.getCurrentValue();
         const auto fixedCoef = computeOcelotCoefficients (fixedDrive, fixedTone, oversampledRate, false);
         const auto fixedHarmonicCoef = computeOcelotCoefficients (fixedDrive < 0 ? -10.0f : 10.0f, fixedTone, oversampledRate, false);
-        const auto fixedShape = makeHarmonicShape (fixedDrive);
+        auto activeShape = makeHarmonicShape (fixedDrive);
 
         for (int i = 0; i < procNumSamples; ++i)
         {
@@ -472,7 +484,9 @@ public:
                 ? computeOcelotCoefficients (drive, tone, oversampledRate, false) : fixedCoef;
             const auto harmonicCoef = controlsMoving && engineMix > 0
                 ? computeOcelotCoefficients (drive < 0 ? -10.0f : 10.0f, tone, oversampledRate, false) : fixedHarmonicCoef;
-            const auto shape = controlsMoving && engineMix > 0 ? makeHarmonicShape (drive) : fixedShape;
+            if (controlsMoving && engineMix > 0)
+                activeShape = makeHarmonicShape (drive);
+            const auto& shape = activeShape;
 
             for (int ch = 0; ch < activeChannels; ++ch)
             {
@@ -533,6 +547,8 @@ public:
         harmonicActivity.store (smoothedLed, std::memory_order_relaxed);
         harmonicPolarity.store (lastDriveVal, std::memory_order_relaxed);
     }
+
+    float getAudioActivity() const noexcept { return audioActivity.load (std::memory_order_relaxed); }
 
     float getHarmonicActivity() const noexcept
     {
@@ -596,6 +612,7 @@ private:
     float targetTone   = 0.0f;
     bool  targetBypass = false;
 
+    std::atomic<float> audioActivity { 0.0f };
     std::atomic<float> harmonicActivity { 0.0f };
     std::atomic<float> harmonicPolarity { 0.0f };
 };
