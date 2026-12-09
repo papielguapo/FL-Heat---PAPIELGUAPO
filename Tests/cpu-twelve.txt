@@ -1,26 +1,26 @@
-FL HEAT — 12 armónicos, escalera encadenada de 24 dB
-2026-12-09
-Drive 0–8: cada líder sube desde −125 hasta −10 dBc.
-Mientras entra el siguiente, los anteriores caen otros 24 dB.
-Al completar cada escalón: líder −10, anterior −34, anterior a ese −58 dBc, etc.
-Drive 8–10: aumento conjunto de 2 dB; último líder a −8 dBc al máximo.
-Referencia: senoide 220 Hz, Tone 0, 48 kHz, sobremuestreo 4x.
-Arranque medido: -125.3060 a -124.8710 dBc.
-Líderes medidos al completar los 24 pasos: -9.99757 a -9.99662 dBc.
-Separación medida: 24.00520 a 24.14880 dB.
-Pruebas de entrada solitaria, subida y bajada durante el relevo, secuencia, silencio, sobrecarga, pulso, estado y enlace: superadas.
+FL HEAT — Harmonix acumulativo, doce armónicos por lado
+El primer orden se mantiene dominante y no cae al aumentar Drive.
+Los ya presentes siguen subiendo; al apretar se refuerzan también los superiores.
+Drive 0–8: primer orden desde cerca de −125 hasta −10 dBc; escalera descendente inicial de 24 dB.
+Drive 8–10: aumento de intensidad y densidad; pendiente gradual de 24 a 2 dB por orden.
+Al máximo el último de los doce está aproximadamente a −8 dBc; los inferiores son más fuertes.
+Referencia de niveles: senoide 220 Hz, Tone 0, 48 kHz, sobremuestreo 4x.
+Zona suave: separación medida 24.00010 a 24.00050 dB.
+Apretón máximo: separación medida 1.99289 a 2.00238 dB.
+Último orden al máximo: -7.99758 a -7.91802 dBc.
+Pruebas de crecimiento individual sin caídas, dominancia del primero, escalera descendente, pares/impares, silencio, sobrecarga, pulso, estado y enlace: superadas.
 
 CPU: mediana de 3 pasadas de 8 segundos; estéreo, bloques 256, controles quietos, sin interfaz.
 Porcentaje de tiempo de proceso de un hilo respecto al tiempo de audio; depende del equipo.
-HEAT, 1x, Drive 1: 0.340 %
-HEAT, 1x, Drive 8: 0.277 %
-HEAT, 4x, Drive 1: 1.735 %
-HEAT, 4x, Drive 8: 1.959 %
-HEAT, 8x, Drive 1: 3.580 %
-HEAT, 8x, Drive 8: 3.681 %
-Harmonix, 1x, Drive 1: 0.289 %
-Harmonix, 1x, Drive 8: 0.503 %
-Harmonix, 4x, Drive 1: 1.594 %
-Harmonix, 4x, Drive 8: 2.818 %
-Harmonix, 8x, Drive 1: 3.172 %
-Harmonix, 8x, Drive 8: 5.416 %
+HEAT, 1x, Drive 1: 0.235 %
+HEAT, 1x, Drive 8: 0.230 %
+HEAT, 4x, Drive 1: 1.360 %
+HEAT, 4x, Drive 8: 1.734 %
+HEAT, 8x, Drive 1: 2.758 %
+HEAT, 8x, Drive 8: 2.851 %
+Harmonix, 1x, Drive 1: 0.245 %
+Harmonix, 1x, Drive 8: 0.261 %
+Harmonix, 4x, Drive 1: 1.330 %
+Harmonix, 4x, Drive 8: 1.445 %
+Harmonix, 8x, Drive 1: 2.697 %
+Harmonix, 8x, Drive 8: 3.222 %

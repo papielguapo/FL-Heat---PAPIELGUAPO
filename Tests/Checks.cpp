@@ -139,49 +139,50 @@ int main(int argc,char** argv)
         for(float sign : {-1.0f,1.0f})
         {
             const int first=sign>0?2:3;
-            double previous=0;
-            for(float drive : {0.01f,0.1f,0.2f,0.4f,0.6f,2.0f/3.0f})
+            std::array<double,12> previous{};
+            for(float drive : {0.01f,0.1f,0.25f,0.5f,1.0f,2.0f,4.0f,6.0f,8.0f,8.25f,8.5f,9.0f,9.5f,10.0f})
             {
                 const auto data=render(sign*drive,0,2);
-                const double level=harmonic(data,first);
-                check(level>previous,"First harmonic rises alone through its initial ramp");
-                previous=level;
-                check(harmonic(data,first+2)<std::max(1e-8,level*1e-4),"Next harmonic waits until first ramp completes");
+                for(int stage=0;stage<12;++stage)
+                {
+                    const double level=harmonic(data,first+2*stage);
+                    if(previous[stage]>3e-6)
+                        check(level>=previous[stage]*0.998,"Existing harmonic never falls as Drive rises");
+                    if(level>3e-6) previous[stage]=level;
+                }
+                const double firstLevel=harmonic(data,first);
+                for(int stage=1;stage<12;++stage)
+                    check(harmonic(data,first+stage*2)<firstLevel*1.001+1e-8,"Lowest selected harmonic remains dominant");
                 if(drive==0.01f)
                 {
-                    const double floorDB=20*std::log10(level/harmonic(data,1));
+                    const double floorDB=20*std::log10(firstLevel/harmonic(data,1));
                     std::cout << "floor sign=" << sign << " level=" << floorDB << " dBc\n";
-                    check(floorDB>-128 && floorDB<-122,"First harmonic starts near -125 dBc");
+                    check(floorDB>-128 && floorDB<-122,"Initial excitation starts near -125 dBc");
+                    check(harmonic(data,first+2)<1e-8,"Only first harmonic is visible at lowest Drive");
                 }
             }
-            const auto quarter=render(sign*(1.25f/1.5f),0,2),threeQuarter=render(sign*(1.75f/1.5f),0,2);
-            check(harmonic(threeQuarter,first)<harmonic(quarter,first),"Previous leader falls while next harmonic rises");
-            check(harmonic(threeQuarter,first+2)>harmonic(quarter,first+2),"Next leader rises during the handoff");
-            for(int stage=1;stage<=12;++stage)
+            const auto middle=render(sign*4,0,2),ready=render(sign*8,0,2),full=render(sign*10,0,2);
+            for(int stage=0;stage<2;++stage)
             {
-                const auto data=render(sign*static_cast<float>(stage*8.0/12.0),0,2);
-                const int order=stage*2+(sign>0?0:1);
-                const double level=20*std::log10(harmonic(data,order)/harmonic(data,1));
-                std::cout << "stage=" << stage << " sign=" << sign << " target=" << level << " dBc\n";
-                check(std::abs(level+10)<0.20,"New leader lands at -10 dBc");
-                if(stage>1)
-                {
-                    const double gap=20*std::log10(harmonic(data,order)/harmonic(data,order-2));
-                    std::cout << "staircase gap=" << gap << " dB\n";
-                    check(std::abs(gap-24)<0.20,"Previous harmonic sits 24 dB below the new leader");
-                }
-                if(stage<12) check(harmonic(data,order+2)/harmonic(data,order)<1e-4,"Unintroduced harmonic stays at least 80 dB below leader");
+                const double gap=20*std::log10(harmonic(middle,first+2*stage)/harmonic(middle,first+2*(stage+1)));
+                std::cout << "gentle gap=" << gap << " dB\n";
+                check(std::abs(gap-24)<0.20,"Gentle range retains a descending 24 dB staircase");
             }
-            const auto ready=render(sign*8,0,2),squeezed=render(sign*10,0,2);
+            for(int stage=0;stage<11;++stage)
+            {
+                const double gap=20*std::log10(harmonic(full,first+2*stage)/harmonic(full,first+2*(stage+1)));
+                std::cout << "pushed gap=" << gap << " dB\n";
+                check(std::abs(gap-2)<0.20,"Pushed bank retains a descending staircase with all twelve present");
+            }
             const int highest=sign>0?24:25;
-            check(std::abs(20*std::log10(harmonic(squeezed,highest)/harmonic(squeezed,1))+8)<0.20,
-                  "Final squeeze takes the highest harmonic to -8 dBc");
-            for(int order=highest-4;order<=highest;order+=2)
-                check(std::abs(20*std::log10(harmonic(squeezed,order)/harmonic(ready,order))-2)<0.20,
-                      "Final squeeze raises the visible staircase together by 2 dB");
+            const double lastDB=20*std::log10(harmonic(full,highest)/harmonic(full,1));
+            std::cout << "highest sign=" << sign << " level=" << lastDB << " dBc\n";
+            check(std::abs(lastDB+8)<0.20,"Highest harmonic reaches -8 dBc at maximum push");
+            for(int stage=0;stage<3;++stage)
+                check(harmonic(full,first+stage*2)>harmonic(ready,first+stage*2),"Push increases both lower and higher harmonics together");
         }
         const auto dark=render(8,-10,2),bright=render(8,10,2);
-        check(std::abs(harmonic(dark,24)-harmonic(bright,24))>1e-4,"HEAT Tone coefficients change Harmonix spectrum");
+        check(std::abs(harmonic(dark,2)-harmonic(bright,2))>1e-4,"HEAT Tone coefficients change Harmonix spectrum");
         for(double rate : {44100.0,96000.0,192000.0})
             for(int os=0;os<4;++os)
                 for(float drive : {-10.0f,10.0f})
