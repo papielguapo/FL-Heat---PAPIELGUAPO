@@ -1,107 +1,71 @@
-# 🔥 FL Heat - PAPIELGUAPO
+# FL HEAT — papielguapo
 
-**Clon 1:1 Bit-Exact del algoritmo Dave Hill / Crane Song Ocelot (Pro Tools HEAT), portado a VST3 (64-bit) y Aplicación Standalone (.EXE) para Windows con enlace global de consola (`LNK`) y 7 skins integradas por [papielguapo](https://github.com/papielguapo).**
+FL HEAT para Windows, VST3 de 64 bits y aplicación independiente. Dos motores, dos skins y enlace global entre instancias.
 
----
+## HEAT y Harmonix
 
-## HEAT Brushed Metal — nueva skin predeterminada
+Selecciona el motor con **clic derecho → ENGINE → HEAT / Harmonix**. Los dos conservan los controles **Drive** y **Tone**.
 
-<img src="Assets/HeatMetal.jpg" width="300" alt="Diseño de referencia HEAT Brushed Metal">
+- **HEAT:** motor Ocelot existente con su comportamiento de Drive y Tone.
+- **Harmonix:** banco de polinomios de Chebyshev. Drive a la derecha aumenta los órdenes **2, 4, 6…16**; a la izquierda, **3, 5, 7…17**. El centro no añade armónicos. Primero aparece solo el 2.º o el 3.º. Cada tramo adicional de 1,25 unidades de Drive incorpora otro orden de la familia, con una entrada suave: 4.º/5.º a partir de 1,25; 6.º/7.º a partir de 2,5; y así hasta 16.º/17.º a partir de 8,75. Al seguir girando, los órdenes ya presentes ganan cuerpo. A Drive máximo, los pesos del banco descienden aproximadamente 6 dB por orden seleccionado antes del filtrado Tone.
+- **Tone en Harmonix:** reutiliza los coeficientes y las recurrencias de preénfasis y posténfasis de HEAT a intensidad de referencia fija, aplicados al banco armónico. Así Drive aumenta la intensidad sin caídas intermedias por cancelación.
+- No se genera ruido, oscilación ni dither. El silencio digital permanece en cero. Se elimina DC del banco par y se suavizan los cambios de controles y motor.
+- Los polinomios se normalizan mediante un detector de pico con retención y se escalan al nivel de entrada. La salida puede superar 0 dBFS al sumar armónicos: deja margen en el mezclador.
 
-La skin usa la imagen de referencia integrada en el binario. DRIVE y TONE tienen anillos bipolares desde el cero central: valores negativos en azul y positivos en naranja. La ventana se puede redimensionar desde la esquina inferior derecha y conserva sus proporciones. Siempre abre en tamaño compacto de 130 × 244 px, aunque se haya ampliado antes.
+La separación en armónicos puros de Chebyshev se cumple para una senoide normalizada de referencia. Con música, señales compuestas o niveles cambiantes también hay intermodulación y seguimiento de envolvente; no se promete separación espectral absoluta. Consulta la [referencia matemática de Chebyshev en Csound](https://csound.com/docs/manual/chebyshevpoly.html).
 
----
+El sobremuestreo **1x / 2x / 4x / 8x** se elige con clic derecho. **4x** es el valor inicial; **8x** ofrece mayor rechazo de aliasing para Harmonix. 1x no filtra los armónicos que rebasan Nyquist.
 
-## 🖼️ Vista de Skins: FL Studio & Pro Tools HEAT 1:1
+## Dos skins
 
-![Comparativa Skin FL Studio vs Pro Tools HEAT 1:1](Screenshots/fl_vs_pt_skins.png)
+- **Brushed Metal:** metal cepillado fotográfico, perillas metálicas móviles, botones con relieve, sombras y tornillos. Distribución vertical similar a Pro Tools.
+- **Pro Tools:** tira clásica con controles biselados.
 
-| **Skin 1: FL Studio (Dark Mixer UI)** | **Skin 2: Pro Tools HEAT 1:1 (Original)** |
-| :---: | :---: |
-| ![Skin FL Studio](Screenshots/skin_fl_studio.png) | ![Skin Pro Tools HEAT 1:1](Screenshots/skin_pro_tools.png) |
-| Chasis oscuro estilo mezclador de FL Studio (`#262A2E`), anillo bipolar naranja/cian, LED armónico reactivo y lectura numérica directa. | Recreación 1:1 de la tira HEAT de Pro Tools con botón de enlace `[⏻]`, interruptor `OMITIR`, barra de actividad armónica y controles `Saturación` y `Tono`. |
+Las dos muestran el mismo medidor continuo de luz, con halo y reflejo de cristal, para la actividad armónica, que crece **desde el centro hacia ambos extremos**. Es azul con Drive negativo y ámbar con Drive positivo; no es un medidor de nivel de salida.
 
----
+![Brushed Metal](Screenshots/brushed-metal-harmonix.png)
+![Pro Tools](Screenshots/pro-tools-harmonix.png)
 
-## 🎨 Colección Completa de 7 Skins Incluidas
+## Tamaño y sesiones
 
-Haz **clic derecho** en cualquier parte del plugin para abrir el menú contextual y cambiar al instante entre las **7 skins** (la elección se guarda con tu proyecto/sesión):
+Arrastra la esquina inferior derecha o usa **clic derecho → UI SIZE**. La ventana recuerda su tamaño al ocultarse/restaurarse y al cerrar/reabrir el editor. El tamaño, skin y motor se guardan en la sesión del DAW. La primera apertura de una instancia nueva sigue siendo compacta.
 
-![Colección de 6 Skins - FL Heat](Screenshots/all_6_skins.png)
+Las sesiones anteriores conservan Pro Tools cuando utilizaban esa skin; las demás skins antiguas se convierten en Brushed Metal. Los identificadores de Drive, Tone, Bypass, Link y Oversampling se conservan.
 
-1. **FL Studio (Dark Mixer UI):** Estética nativa del mezclador oscuro de FL Studio con acentos cálidos en naranja (armónicos pares / válvula-cinta) y cian (armónicos impares / consola-transistor).
-2. **Pro Tools HEAT 1:1 (Original):** Tira original de Pro Tools con botón `[⏻]`, `OMITIR` iluminado en ámbar, medidor horizontal y perillas con LED central verde.
-3. **Atari ST / Retro PC (GEM CRT):** Interfaz retro biselada en beige TOS GEM con pantallas CRT de fósforo verde/ámbar y líneas de escaneo.
-4. **Ableton Live 12 (Rack Device):** Diseño vectorial plano en gris carbón con bordes nítidos de 1 px y arcos macro amarillo/cian.
-5. **Apple Logic Pro X (Space Grey):** Aluminio anodizado gris espacial, tarjetas oscuras y anillos de neón cian/naranja.
-6. **Steinberg Cubase 14 (MixConsole):** Chasis pizarra profundo estilo MixConsole con bahías e indicadores LED naranja/azul.
+**LNK / IND:** LNK comparte Drive, Tone, Bypass, Oversampling y motor HEAT/Harmonix entre instancias del mismo proceso. IND controla una instancia por separado. La skin y el tamaño son individuales.
 
-7. **HEAT Brushed Metal (predeterminada):** Skin basada en la imagen original de 1504 × 2824, integrada dentro del binario. Perillas móviles, lecturas de Drive/Tone, LNK/IND, ACTIVE/BYPASS y oversampling conectados al motor. Arrastra la esquina inferior derecha para cambiar el tamaño conservando la proporción; también hay tamaños de 360 × 676 y 540 × 1014 en el menú contextual. Los valores negativos y sus anillos son azules; los positivos, naranjas. La skin se guarda en la sesión; cada apertura de la ventana comienza en 130 × 244 px. La imagen tiene resolución fija y se interpola al escalar.
+## Instalar
 
----
+Cierra las instancias del plugin antes de sustituir el archivo. Copia la carpeta `FL HEAT.vst3` a:
 
-## 🧠 Motor DSP 1:1 Bit-Exact (`Ocelot` / `HEAT.aaxplugin`)
-
-El motor de audio (`Source/HeatDSP.h` y `Source/OcelotLUT.h`) replica exactamente el algoritmo original de **Dave Hill / Crane Song (`HEAT.aaxplugin` / `Ocelot.pdb`)**:
-
-- **Generador de paquetes de coeficientes de 48 bytes (`0x500003290` — `OcelotCoefPacket`):** Síntesis polinómica y filtro de pre-énfasis/post-énfasis dependiente del control `Tone` y de la frecuencia de muestreo.
-- **Motor DSP por canal (`0x500001B70` — `AlgEntry`):** Diferenciador de pre-énfasis, doble interpolación en cascada con realimentación armónica, filtro de estado post-énfasis de 1 polo, bloqueo DC a 7 Hz y compensación automática de ganancia.
-- **Tabla Dual Waveshaper LUT de 32,768 floats (`0x5000194B0` — `kOcelotWaveshaperLUT`):**
-  - **Banco 0 (`[0..16383]` — Drive Negativo `-10.0` a `0.0`):** Curva simétrica de estado sólido / consola (armónicos impares, pegada y transitorios definidos).
-  - **Banco 1 (`[16384..32767]` — Drive Positivo `0.0` a `+10.0`):** Curva asimétrica de tríodo / cinta magnética (armónicos pares cálidos y densos).
-
----
-
-## 🔗 Enlace Global de Consola (`LNK` / `IND`) y Oversampling
-
-- **Consola Enlazada (`LNK` / Botón `[⏻]` en Pro Tools):**
-  - **Activado por defecto (`LNK`):** Todas las instancias de **FL HEAT** insertadas en las pistas de tu mezclador comparten automáticamente los cambios de **Drive**, **Tone**, **Bypass** y **Oversampling** en tiempo real mediante memoria atómica compartida (`SharedHeatBus`), igual que el bus global HEAT en Pro Tools.
-  - **Modo Individual (`IND`):** Desactiva el botón `LNK` en cualquier pista para ajustar esa instancia de forma totalmente independiente.
-- **4 Modos de Oversampling (Click Derecho):**
-  - **`1x` Native (0 muestras de latencia):** 100% bit-exact al procesamiento nativo de Pro Tools HEAT.
-  - **`2x` Oversampling:** Sobremuestreo IIR polifásico de media banda de baja latencia.
-  - **`4x` Oversampling (Por defecto):** Calidad de estudio de alta definición.
-  - **`8x` Oversampling:** Modo Ultra Mastering.
-
----
-
-## 🎚️ Controles y Atajos Rápidos
-
-| Control | Rango | Valor por Defecto | Descripción y Atajos |
-| :--- | :---: | :---: | :--- |
-| **DRIVE (`Saturación`)** | `-10.0` a `+10.0` | `0.0` | `< 0`: Consola/Transistor (Impares) · `> 0`: Válvula/Cinta (Pares). **Doble clic** para reiniciar a `0.0`. |
-| **TONE (`Tono`)** | `-10.0` a `+10.0` | `0.0` | `< 0`: Pre-énfasis cálido · `> 0`: Pre-énfasis brillante. **Doble clic** para reiniciar a `0.0`. |
-| **LNK / IND (`[⏻]`)** | `LNK` / `IND` | `LNK` | Enlaza la instancia al bus maestro global o la deja independiente por pista. |
-| **ACTIVE / BYPASS (`OMITIR`)** | `On` / `Bypass` | `Active` | Conmutación suave libre de clics (crossfade de 10 ms). |
-| **Menú Contextual** | *Click Derecho* | — | Selector de **7 Skins**, **Oversampling (`1x`/`2x`/`4x`/`8x`)** y modo **`LNK`/`IND`**. |
-| **Ajuste Fino** | `Ctrl` / `Shift` + Arrastrar | — | Sensibilidad de precisión y soporte para rueda del ratón. |
-
----
-
-## 🚀 Instalación Rápida (Windows x64)
-
-1. **Instalación automática con PowerShell:**
-   Ejecuta `Install-FL-Heat.ps1` (como Administrador) para copiar el bundle `FL HEAT.vst3` a `C:\Program Files\Common Files\VST3\`.
-2. **Instalación manual VST3:**
-   Copia la carpeta **`FL HEAT.vst3`** (o desde `Binaries\FL HEAT.vst3`) dentro de:
-   ```text
-   C:\Program Files\Common Files\VST3\
-   ```
-3. **Versión Standalone (.EXE):**
-   Ejecuta directamente **`Binaries\FL HEAT.exe`** sin necesidad de abrir un DAW.
-
----
-
-## 🛠️ Compilación desde el Código Fuente (CMake + JUCE + Visual Studio)
-
-```powershell
-cmake -S . -B build -G "Visual Studio 18 2026" -A x64
-cmake --build build --config Release --target FLHeat_VST3 FLHeat_Standalone -j 6
+```text
+C:\Program Files\Common Files\VST3\FL HEAT.vst3
 ```
 
----
+También puedes ejecutar `Install-FL-Heat.ps1` como administrador. Después vuelve a cargar el plugin o actualiza el escaneo de plugins del DAW. El ejecutable independiente está en `Binaries/FL HEAT.exe`.
 
-## 👤 Créditos
+## Compilar y comprobar
 
-- **Autor del Port VST3/Standalone, Enlace de Consola `LNK` y Diseño Multi-Skin:** **[papielguapo](https://github.com/papielguapo)**
-- **Algoritmo DSP Original (`Ocelot` / `HEAT`):** Dave Hill / Crane Song Ltd.
+Requiere CMake 3.22+, Visual Studio con C++ y JUCE local (o acceso a la descarga configurada en CMake).
+
+```powershell
+cmake -S . -B build -DJUCE_PATH=C:/JUCE -DFLHEAT_BUILD_CHECKS=ON
+cmake --build build --config Release --target FLHeat_All FLHeatChecks --parallel
+build/FLHeatChecks_artefacts/Release/FLHeatChecks.exe C:/Temp/FLHeatChecks
+```
+
+Las comprobaciones ejercitan el motor real: espectro par/impar, órdenes superiores, crecimiento con Drive, Tone, silencio digital, sobrecarga, frecuencias de muestreo, sobremuestreo, enlace global, persistencia y capturas reales de los editores.
+
+## CPU
+
+Se cachean los coeficientes cuando los controles están quietos; Harmonix ejecuta únicamente su motor y los polinomios de la familia activa. El medidor actualiza su franja a 30 Hz sin repintar toda la skin.
+
+En la prueba local, a 48 kHz, estéreo, bloques de 256 y 4x, la CPU bajó **27–30 % en HEAT** y **67–79 % en Harmonix** frente a la misma compilación previa a la optimización. Son medidas con controles quietos, sin interfaz; el resultado depende del equipo y de la automatización. HEAT conservó los 12 renders de referencia idénticos; la diferencia máxima de los 12 renders de Harmonix fue de −150,5 dBFS. Véase `Tests/cpu-validation.txt`.
+
+Para repetir la medición:
+
+```powershell
+build/FLHeatChecks_artefacts/Release/FLHeatChecks.exe C:/Temp/FLHeatChecks --benchmark C:/Temp/cpu.csv
+```
+
+La compilación entregada usa Release y `-DFLHEAT_ENABLE_LTO=OFF` para facilitar iteraciones. LTO puede activarse para evaluar su efecto en el equipo de destino; permanece activado por defecto al configurar un proyecto nuevo.

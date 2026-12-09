@@ -1,0 +1,25 @@
+FL HEAT — CPU y comparación de audio
+Fecha: 2026-12-09
+Release x64, 48 kHz, estéreo, bloques de 256, controles quietos.
+Mediana de 3 pasadas; cada pasada procesa 8 segundos de audio.
+Comparación de la misma implementación antes y después de optimizar; sin interfaz.
+La cifra de CPU es tiempo de proceso / tiempo de audio de un único hilo.
+No equivale al porcentaje total de CPU de Windows ni garantiza el mismo resultado en otro equipo.
+
+HEAT, 1x, Drive 1: 0.629175 % -> 0.370876 %; reducción 41.1 %
+HEAT, 1x, Drive 8: 0.858054 % -> 0.355614 %; reducción 58.6 %
+HEAT, 4x, Drive 1: 3.0888 % -> 2.24976 %; reducción 27.2 %
+HEAT, 4x, Drive 8: 3.31168 % -> 2.32893 %; reducción 29.7 %
+HEAT, 8x, Drive 1: 7.21032 % -> 4.57291 %; reducción 36.6 %
+HEAT, 8x, Drive 8: 6.92438 % -> 4.57569 %; reducción 33.9 %
+Harmonix, 1x, Drive 1: 1.76233 % -> 0.558804 %; reducción 68.3 %
+Harmonix, 1x, Drive 8: 1.71091 % -> 0.581395 %; reducción 66.0 %
+Harmonix, 4x, Drive 1: 9.12738 % -> 1.94911 %; reducción 78.6 %
+Harmonix, 4x, Drive 8: 8.11058 % -> 2.64116 %; reducción 67.4 %
+Harmonix, 8x, Drive 1: 18.3172 % -> 4.09955 %; reducción 77.6 %
+Harmonix, 8x, Drive 8: 17.2237 % -> 5.3656 %; reducción 68.8 %
+
+Comparación de 24 renders de referencia: diferencia máxima 2.98023223877e-08 (-150.51 dBFS).
+HEAT: diferencia máxima 0; idéntico muestra por muestra en los renders comprobados.
+Harmonix: diferencias de redondeo por recurrencia equivalente y eliminación de operaciones innecesarias.
+Interfaz: medidor a 30 Hz y repintado limitado a su franja; texturas de fondo reutilizadas.

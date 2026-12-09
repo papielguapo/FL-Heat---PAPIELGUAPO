@@ -79,6 +79,7 @@ public:
         updateRatesForMode (currentOSMode);
 
         bypassMixSmoothed.reset (baseSampleRate, 0.010);
+
         bypassMixSmoothed.setCurrentAndTargetValue (1.0f);
 
         dryBuffer.setSize (2, std::max (1, maxBlockSize), false, true, false);
@@ -91,6 +92,7 @@ public:
 
     void reset() noexcept
     {
+        hasProcessed = false;
         for (auto& os : oversamplers)
             if (os != nullptr)
                 os->reset();
@@ -101,6 +103,10 @@ public:
             stateZ1[ch] = 0.0f;
             dcX1[ch]    = 0.0f;
             dcY1[ch]    = 0.0f;
+            harmonixPre[ch] = harmonixPost[ch] = 0.0f;
+            harmonixPeak[ch] = 0.0f;
+            harmonixHold[ch] = 0;
+            harmonixDCX[ch] = harmonixDCY[ch] = 0.0f;
         }
     }
 
@@ -112,6 +118,14 @@ public:
 
         const auto& os = oversamplers[static_cast<size_t> (mode - 1)];
         return (os != nullptr) ? static_cast<int> (std::lround (os->getLatencyInSamples())) : 0;
+    }
+
+    void setHarmonix (bool enabled) noexcept
+    {
+        if (! hasProcessed)
+            harmonixMix.setCurrentAndTargetValue (enabled ? 1.0f : 0.0f);
+        else
+            harmonixMix.setTargetValue (enabled ? 1.0f : 0.0f);
     }
 
     void setParameters (float driveValue, float toneValue, bool isBypassed, int osMode) noexcept
@@ -286,7 +300,7 @@ public:
         float u1 = (x3 * c.preScaleCoef - stateZ0[ch]) * c.dryMakeUp - (-1.0f);
         float idx1 = juce::jlimit (0.0f, 16383.0f, u1 * 8191.5f);
 
-        const int i1 = static_cast<int> (idx1);
+        const int i1 = std::min (16382, static_cast<int> (idx1));
         const float frac1 = idx1 - static_cast<float> (i1);
         const float lut1 = (1.0f - frac1) * tableBase[i1] + frac1 * tableBase[i1 + 1];
 
@@ -297,7 +311,7 @@ public:
         float u2 = (x3 + w1) - (-1.0f);
         float idx2 = juce::jlimit (0.0f, 16383.0f, u2 * 8191.5f);
 
-        const int i2 = static_cast<int> (idx2);
+        const int i2 = std::min (16382, static_cast<int> (idx2));
         const float frac2 = idx2 - static_cast<float> (i2);
         const float buf2F2C = (1.0f - frac2) * tableBase[i2] + frac2 * tableBase[i2 + 1];
 
@@ -321,6 +335,82 @@ public:
         return yOut * unityComp;
     }
 
+    struct HarmonicShape
+    {
+        std::array<double, 8> weights {};
+        int count = 0;
+        bool even = true;
+    };
+
+    static HarmonicShape makeHarmonicShape (float drive) noexcept
+    {
+        HarmonicShape shape;
+        shape.even = drive >= 0.0f;
+        const double amount = std::abs (drive) * 0.1f;
+        double attenuation = 1.0;
+        for (int stage = 0; stage < 8; ++stage)
+        {
+            const double onset = stage / 8.0;
+            if (amount <= onset)
+                break;
+            const double position = juce::jlimit (0.0, 1.0, (amount - onset) / (1.0 - onset));
+            shape.weights[static_cast<size_t> (stage)] = attenuation * position * position * (3.0 - 2.0 * position);
+            shape.count = stage + 1;
+            attenuation *= 0.5;
+        }
+        return shape;
+    }
+
+    // T_n(cos(theta)) = cos(n*theta). Peak-normalisation keeps the bank
+    // bounded and follows input level; there is no oscillator, dither or noise source.
+    // The zero-input constants of even polynomials are removed before DC filtering.
+    // Tone uses HEAT's exact pre-emphasis coefficients and post-emphasis recurrence.
+    float processHarmonixSample (int ch, float input, const HarmonicShape& shape, const OcelotCoefPacket& c) noexcept
+    {
+        const float pre = input * c.preScaleCoef - harmonixPre[ch];
+        harmonixPre[ch] = input;
+        const float magnitude = std::abs (pre);
+        if (magnitude >= harmonixPeak[ch] * 0.9999f)
+        {
+            harmonixPeak[ch] = std::max (harmonixPeak[ch], magnitude);
+            harmonixHold[ch] = static_cast<int> (oversampledRate * 0.1);
+        }
+        else if (harmonixHold[ch] > 0)
+            --harmonixHold[ch];
+        else
+            harmonixPeak[ch] = std::max (magnitude, harmonixPeak[ch] * harmonixRelease);
+
+        const float peak = harmonixPeak[ch];
+        float generated = 0.0f;
+        if (peak > 1.0e-12f && shape.count > 0)
+        {
+            const double x = juce::jlimit (-1.0, 1.0, static_cast<double> (pre) / peak);
+            // T_(n+2)(x) = 2*T_2(x)*T_n(x) - T_(n-2)(x):
+            // evaluate only the selected parity and only orders already introduced.
+            const double twiceT2 = 4.0 * x * x - 2.0;
+            double previous = shape.even ? 1.0 : x;
+            double current = shape.even ? twiceT2 * 0.5 : x * (twiceT2 - 1.0);
+            double sum = 0.0;
+            for (int stage = 0; stage < shape.count; ++stage)
+            {
+                const double zero = shape.even ? (stage % 2 == 0 ? -1.0 : 1.0) : 0.0;
+                sum += shape.weights[static_cast<size_t> (stage)] * (current - zero);
+                const double next = twiceT2 * current - previous;
+                previous = current;
+                current = next;
+            }
+            generated = static_cast<float> (sum * peak * 0.30);
+        }
+        harmonixPost[ch] = harmonixPost[ch] * (1.0f - c.preDiffCoef)
+                           + generated * c.preDiffCoef;
+        const float shaped = (generated * c.preCoef1 * c.postMix1
+                              + harmonixPost[ch] * c.postG) * c.postA1;
+        const float dc = shaped - harmonixDCX[ch] + dcBlockerR * harmonixDCY[ch];
+        harmonixDCX[ch] = shaped;
+        harmonixDCY[ch] = dc;
+        return input + dc;
+    }
+
     void processBlock (juce::AudioBuffer<float>& buffer) noexcept
     {
         juce::ScopedNoDenormals noDenormals;
@@ -330,6 +420,7 @@ public:
         if (numChannels <= 0 || numSamples <= 0)
             return;
 
+        hasProcessed = true;
         const int activeChannels = std::min (numChannels, 2);
 
         // Save dry buffer for 10 ms clickless bypass crossfade
@@ -363,18 +454,34 @@ public:
         float blockPeakActivity = 0.0f;
         float lastDriveVal = targetDrive;
 
+        const bool controlsMoving = driveSmoothed.isSmoothing() || toneSmoothed.isSmoothing();
+        const float fixedDrive = driveSmoothed.getCurrentValue();
+        const float fixedTone = toneSmoothed.getCurrentValue();
+        const auto fixedCoef = computeOcelotCoefficients (fixedDrive, fixedTone, oversampledRate, false);
+        const auto fixedHarmonicCoef = computeOcelotCoefficients (fixedDrive < 0 ? -10.0f : 10.0f, fixedTone, oversampledRate, false);
+        const auto fixedShape = makeHarmonicShape (fixedDrive);
+
         for (int i = 0; i < procNumSamples; ++i)
         {
             const float drive = driveSmoothed.getNextValue();
             const float tone  = toneSmoothed.getNextValue();
             lastDriveVal = drive;
+            const float engineMix = harmonixMix.getNextValue();
 
-            const OcelotCoefPacket coef = computeOcelotCoefficients (drive, tone, oversampledRate, false);
+            const auto coef = controlsMoving
+                ? computeOcelotCoefficients (drive, tone, oversampledRate, false) : fixedCoef;
+            const auto harmonicCoef = controlsMoving && engineMix > 0
+                ? computeOcelotCoefficients (drive < 0 ? -10.0f : 10.0f, tone, oversampledRate, false) : fixedHarmonicCoef;
+            const auto shape = controlsMoving && engineMix > 0 ? makeHarmonicShape (drive) : fixedShape;
 
             for (int ch = 0; ch < activeChannels; ++ch)
             {
                 const float x = chPtr[ch][i];
-                float y = processOcelotSample (ch, x, coef);
+                // Run both engines only during a mode crossfade.
+                float y = engineMix >= 1.0f ? processHarmonixSample (ch, x, shape, harmonicCoef)
+                                          : processOcelotSample (ch, x, coef);
+                if (engineMix > 0.0f && engineMix < 1.0f)
+                    y += engineMix * (processHarmonixSample (ch, x, shape, harmonicCoef) - y);
 
                 const float delta = std::abs (y - x);
                 if (delta > blockPeakActivity)
@@ -446,6 +553,12 @@ private:
 
         const float curDrive = driveSmoothed.getCurrentValue();
         const float curTone  = toneSmoothed.getCurrentValue();
+        const float modeMix = harmonixMix.getCurrentValue();
+        const float modeTarget = harmonixMix.getTargetValue();
+        harmonixMix.reset (oversampledRate, 0.025);
+        harmonixMix.setCurrentAndTargetValue (modeMix);
+        harmonixMix.setTargetValue (modeTarget);
+        harmonixRelease = static_cast<float> (std::exp (-1.0 / (0.3 * oversampledRate)));
         driveSmoothed.reset (oversampledRate, 0.020);
         toneSmoothed.reset (oversampledRate, 0.020);
         driveSmoothed.setCurrentAndTargetValue (curDrive);
@@ -461,6 +574,11 @@ private:
 
     std::array<std::unique_ptr<juce::dsp::Oversampling<float>>, 3> oversamplers;
 
+    float harmonixPre[2] {}, harmonixPost[2] {}, harmonixPeak[2] {};
+    float harmonixDCX[2] {}, harmonixDCY[2] {};
+    int harmonixHold[2] {};
+    float harmonixRelease = 0.9999f;
+    juce::SmoothedValue<float, juce::ValueSmoothingTypes::Linear> harmonixMix;
     float stateZ0[2] = { 0.0f, 0.0f };
     float stateZ1[2] = { 0.0f, 0.0f };
     float dcX1[2]    = { 0.0f, 0.0f };
@@ -473,6 +591,7 @@ private:
 
     juce::AudioBuffer<float> dryBuffer;
 
+    bool hasProcessed = false;
     float targetDrive  = 0.0f;
     float targetTone   = 0.0f;
     bool  targetBypass = false;

@@ -1,0 +1,191 @@
+spectrum os=0 drive=-10 H2=-194.556 dBFS
+spectrum os=0 drive=-10 H3=-33.4181 dBFS
+spectrum os=0 drive=-10 H4=-174.443 dBFS
+spectrum os=0 drive=-10 H5=-39.6932 dBFS
+spectrum os=0 drive=-10 H6=-178.372 dBFS
+spectrum os=0 drive=-10 H7=-46.0747 dBFS
+spectrum os=0 drive=-10 H8=-174.683 dBFS
+spectrum os=0 drive=-10 H9=-52.5323 dBFS
+spectrum os=0 drive=-10 H10=-171.223 dBFS
+spectrum os=0 drive=-10 H11=-59.0383 dBFS
+spectrum os=0 drive=-10 H12=-174.382 dBFS
+spectrum os=0 drive=-10 H13=-65.572 dBFS
+spectrum os=0 drive=-10 H14=-170.08 dBFS
+spectrum os=0 drive=-10 H15=-72.1244 dBFS
+spectrum os=0 drive=-10 H16=-167.344 dBFS
+spectrum os=0 drive=-10 H17=-78.7029 dBFS
+PASS Harmonix creates selected harmonic family
+PASS Opposite harmonic family suppressed by at least 80 dB
+PASS Higher Chebyshev orders present
+spectrum os=0 drive=10 H2=-24.66 dBFS
+spectrum os=0 drive=10 H3=-180.655 dBFS
+spectrum os=0 drive=10 H4=-30.727 dBFS
+spectrum os=0 drive=10 H5=-178.42 dBFS
+spectrum os=0 drive=10 H6=-36.8292 dBFS
+spectrum os=0 drive=10 H7=-182.501 dBFS
+spectrum os=0 drive=10 H8=-42.9595 dBFS
+spectrum os=0 drive=10 H9=-174.256 dBFS
+spectrum os=0 drive=10 H10=-49.1108 dBFS
+spectrum os=0 drive=10 H11=-171.097 dBFS
+spectrum os=0 drive=10 H12=-55.2774 dBFS
+spectrum os=0 drive=10 H13=-163.093 dBFS
+spectrum os=0 drive=10 H14=-61.4576 dBFS
+spectrum os=0 drive=10 H15=-174.854 dBFS
+spectrum os=0 drive=10 H16=-67.6574 dBFS
+spectrum os=0 drive=10 H17=-173.441 dBFS
+PASS Harmonix creates selected harmonic family
+PASS Opposite harmonic family suppressed by at least 80 dB
+PASS Higher Chebyshev orders present
+PASS Digital silence stays exactly silent
+spectrum os=1 drive=-10 H2=-166.348 dBFS
+spectrum os=1 drive=-10 H3=-39.7806 dBFS
+spectrum os=1 drive=-10 H4=-167.181 dBFS
+spectrum os=1 drive=-10 H5=-46.4198 dBFS
+spectrum os=1 drive=-10 H6=-173.845 dBFS
+spectrum os=1 drive=-10 H7=-53.2408 dBFS
+spectrum os=1 drive=-10 H8=-169.057 dBFS
+spectrum os=1 drive=-10 H9=-60.1562 dBFS
+spectrum os=1 drive=-10 H10=-171.918 dBFS
+spectrum os=1 drive=-10 H11=-67.1065 dBFS
+spectrum os=1 drive=-10 H12=-165.198 dBFS
+spectrum os=1 drive=-10 H13=-74.0596 dBFS
+spectrum os=1 drive=-10 H14=-163.692 dBFS
+spectrum os=1 drive=-10 H15=-81.0041 dBFS
+spectrum os=1 drive=-10 H16=-167.047 dBFS
+spectrum os=1 drive=-10 H17=-87.9438 dBFS
+PASS Harmonix creates selected harmonic family
+PASS Opposite harmonic family suppressed by at least 80 dB
+PASS Higher Chebyshev orders present
+spectrum os=1 drive=10 H2=-30.8192 dBFS
+spectrum os=1 drive=10 H3=-156.977 dBFS
+spectrum os=1 drive=10 H4=-37.1103 dBFS
+spectrum os=1 drive=10 H5=-160.387 dBFS
+spectrum os=1 drive=10 H6=-43.527 dBFS
+spectrum os=1 drive=10 H7=-176.088 dBFS
+spectrum os=1 drive=10 H8=-50.0112 dBFS
+spectrum os=1 drive=10 H9=-167.39 dBFS
+spectrum os=1 drive=10 H10=-56.514 dBFS
+spectrum os=1 drive=10 H11=-160.72 dBFS
+spectrum os=1 drive=10 H12=-63.003 dBFS
+spectrum os=1 drive=10 H13=-158.7 dBFS
+spectrum os=1 drive=10 H14=-69.4603 dBFS
+spectrum os=1 drive=10 H15=-166.851 dBFS
+spectrum os=1 drive=10 H16=-75.8798 dBFS
+spectrum os=1 drive=10 H17=-158.071 dBFS
+PASS Harmonix creates selected harmonic family
+PASS Opposite harmonic family suppressed by at least 80 dB
+PASS Higher Chebyshev orders present
+PASS Digital silence stays exactly silent
+spectrum os=2 drive=-10 H2=-166.378 dBFS
+spectrum os=2 drive=-10 H3=-45.985 dBFS
+spectrum os=2 drive=-10 H4=-173.056 dBFS
+spectrum os=2 drive=-10 H5=-52.7653 dBFS
+spectrum os=2 drive=-10 H6=-168.732 dBFS
+spectrum os=2 drive=-10 H7=-59.7233 dBFS
+spectrum os=2 drive=-10 H8=-166.865 dBFS
+spectrum os=2 drive=-10 H9=-66.7447 dBFS
+spectrum os=2 drive=-10 H10=-172.61 dBFS
+spectrum os=2 drive=-10 H11=-73.761 dBFS
+spectrum os=2 drive=-10 H12=-174.575 dBFS
+spectrum os=2 drive=-10 H13=-80.736 dBFS
+spectrum os=2 drive=-10 H14=-170.295 dBFS
+spectrum os=2 drive=-10 H15=-87.6563 dBFS
+spectrum os=2 drive=-10 H16=-161.225 dBFS
+spectrum os=2 drive=-10 H17=-94.5091 dBFS
+PASS Harmonix creates selected harmonic family
+PASS Opposite harmonic family suppressed by at least 80 dB
+PASS Higher Chebyshev orders present
+spectrum os=2 drive=10 H2=-36.9125 dBFS
+spectrum os=2 drive=10 H3=-152.395 dBFS
+spectrum os=2 drive=10 H4=-43.3253 dBFS
+spectrum os=2 drive=10 H5=-159.148 dBFS
+spectrum os=2 drive=10 H6=-49.9004 dBFS
+spectrum os=2 drive=10 H7=-158.852 dBFS
+spectrum os=2 drive=10 H8=-56.5467 dBFS
+spectrum os=2 drive=10 H9=-159.713 dBFS
+spectrum os=2 drive=10 H10=-63.1962 dBFS
+spectrum os=2 drive=10 H11=-162.704 dBFS
+spectrum os=2 drive=10 H12=-69.8086 dBFS
+spectrum os=2 drive=10 H13=-160.587 dBFS
+spectrum os=2 drive=10 H14=-76.3648 dBFS
+spectrum os=2 drive=10 H15=-173.26 dBFS
+spectrum os=2 drive=10 H16=-82.8593 dBFS
+spectrum os=2 drive=10 H17=-158.645 dBFS
+PASS Harmonix creates selected harmonic family
+PASS Opposite harmonic family suppressed by at least 80 dB
+PASS Higher Chebyshev orders present
+PASS Digital silence stays exactly silent
+spectrum os=3 drive=-10 H2=-159.514 dBFS
+spectrum os=3 drive=-10 H3=-46.2931 dBFS
+spectrum os=3 drive=-10 H4=-167.923 dBFS
+spectrum os=3 drive=-10 H5=-52.544 dBFS
+spectrum os=3 drive=-10 H6=-170.32 dBFS
+spectrum os=3 drive=-10 H7=-58.8844 dBFS
+spectrum os=3 drive=-10 H8=-167.924 dBFS
+spectrum os=3 drive=-10 H9=-65.2952 dBFS
+spectrum os=3 drive=-10 H10=-181.72 dBFS
+spectrum os=3 drive=-10 H11=-71.7565 dBFS
+spectrum os=3 drive=-10 H12=-189.95 dBFS
+spectrum os=3 drive=-10 H13=-78.2493 dBFS
+spectrum os=3 drive=-10 H14=-168.294 dBFS
+spectrum os=3 drive=-10 H15=-84.751 dBFS
+spectrum os=3 drive=-10 H16=-164.62 dBFS
+spectrum os=3 drive=-10 H17=-91.244 dBFS
+PASS Harmonix creates selected harmonic family
+PASS Opposite harmonic family suppressed by at least 80 dB
+PASS Higher Chebyshev orders present
+spectrum os=3 drive=10 H2=-36.9267 dBFS
+spectrum os=3 drive=10 H3=-152.694 dBFS
+spectrum os=3 drive=10 H4=-43.0578 dBFS
+spectrum os=3 drive=10 H5=-155.042 dBFS
+spectrum os=3 drive=10 H6=-49.2517 dBFS
+spectrum os=3 drive=10 H7=-156.533 dBFS
+spectrum os=3 drive=10 H8=-55.4978 dBFS
+spectrum os=3 drive=10 H9=-159.906 dBFS
+spectrum os=3 drive=10 H10=-61.7836 dBFS
+spectrum os=3 drive=10 H11=-165.534 dBFS
+spectrum os=3 drive=10 H12=-68.0959 dBFS
+spectrum os=3 drive=10 H13=-160.58 dBFS
+spectrum os=3 drive=10 H14=-74.422 dBFS
+spectrum os=3 drive=10 H15=-164.888 dBFS
+spectrum os=3 drive=10 H16=-80.7487 dBFS
+spectrum os=3 drive=10 H17=-167.402 dBFS
+PASS Harmonix creates selected harmonic family
+PASS Opposite harmonic family suppressed by at least 80 dB
+PASS Higher Chebyshev orders present
+PASS Digital silence stays exactly silent
+PASS Harmonic energy increases with Drive
+PASS Harmonic energy increases with Drive
+PASS Harmonic energy increases with Drive
+PASS Harmonic energy increases with Drive
+PASS Harmonic energy increases with Drive
+PASS Harmonic energy increases with Drive
+PASS Harmonic energy increases with Drive
+PASS Harmonic energy increases with Drive
+PASS Harmonic energy increases with Drive
+PASS Harmonic energy increases with Drive
+PASS Harmonic energy increases with Drive
+PASS Harmonic energy increases with Drive
+PASS Harmonic energy increases with Drive
+PASS Harmonic energy increases with Drive
+PASS Harmonic energy increases with Drive
+PASS Harmonic energy increases with Drive
+PASS Low Drive introduces only the first selected harmonic
+PASS Higher orders enter at successive Drive thresholds
+PASS Successive harmonics retain descending volume steps at full Drive
+PASS Low Drive introduces only the first selected harmonic
+PASS Higher orders enter at successive Drive thresholds
+PASS Successive harmonics retain descending volume steps at full Drive
+PASS HEAT Tone coefficients change Harmonix spectrum
+PASS Overload remains finite at all sample rates and oversampling settings
+PASS UI snapshot rendered
+PASS UI snapshot rendered
+PASS UI snapshot rendered
+PASS UI snapshot rendered
+PASS Editor size survives closing and reopening
+PASS Editor size survives hide and restore
+PASS Engine and skin survive state roundtrip
+PASS Editor size survives saved session
+PASS Linked instances share Harmonix mode
+PASS Linked instances share HEAT mode
+ALL CHECKS PASSED

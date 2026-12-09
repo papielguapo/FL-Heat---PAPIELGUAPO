@@ -13,12 +13,14 @@ FLHeatAudioProcessor::FLHeatAudioProcessor()
     linkParam   = apvts.getRawParameterValue (kParamLink);
     skinParam   = apvts.getRawParameterValue (kParamSkin);
     osParam     = apvts.getRawParameterValue (kParamOS);
+    engineParam = apvts.getRawParameterValue (kParamEngine);
 
     apvts.addParameterListener (kParamDrive,  this);
     apvts.addParameterListener (kParamTone,   this);
     apvts.addParameterListener (kParamBypass, this);
     apvts.addParameterListener (kParamLink,   this);
     apvts.addParameterListener (kParamOS,     this);
+    apvts.addParameterListener (kParamEngine, this);
 }
 
 FLHeatAudioProcessor::~FLHeatAudioProcessor()
@@ -28,6 +30,7 @@ FLHeatAudioProcessor::~FLHeatAudioProcessor()
     apvts.removeParameterListener (kParamBypass, this);
     apvts.removeParameterListener (kParamLink,   this);
     apvts.removeParameterListener (kParamOS,     this);
+    apvts.removeParameterListener (kParamEngine, this);
 }
 
 juce::AudioProcessorValueTreeState::ParameterLayout FLHeatAudioProcessor::createParameterLayout()
@@ -83,22 +86,18 @@ juce::AudioProcessorValueTreeState::ParameterLayout FLHeatAudioProcessor::create
     params.push_back (std::make_unique<juce::AudioParameterChoice> (
         juce::ParameterID { kParamSkin, 1 },
         "Skin Style",
-        juce::StringArray {
-            "FL Studio Dark Mixer",
-            "Pro Tools HEAT 1:1",
-            "Atari ST / Retro PC",
-            "Ableton Live 12",
-            "Apple Logic Pro X",
-            "Steinberg Cubase 14",
-            "HEAT Brushed Metal"
-        },
-        6));
+        juce::StringArray { "HEAT Brushed Metal", "Pro Tools" },
+        0));
 
     params.push_back (std::make_unique<juce::AudioParameterChoice> (
         juce::ParameterID { kParamOS, 1 },
         "Oversampling",
         juce::StringArray { "1x (Pro Tools Native 0-Latency)", "2x Oversampling", "4x Oversampling", "8x Oversampling" },
         2));
+
+    params.push_back (std::make_unique<juce::AudioParameterChoice> (
+        juce::ParameterID { kParamEngine, 1 }, "Engine",
+        juce::StringArray { "HEAT", "Harmonix" }, 0));
 
     return { params.begin(), params.end() };
 }
@@ -154,23 +153,32 @@ bool FLHeatAudioProcessor::isLinkedMode() const noexcept
     return linkParam != nullptr && linkParam->load (std::memory_order_relaxed) >= 0.5f;
 }
 
-int FLHeatAudioProcessor::getSkinIndex() const noexcept
+bool FLHeatAudioProcessor::isHarmonix() const noexcept
 {
-    if (skinParam == nullptr)
-        return 0;
-    return juce::jlimit (0, static_cast<int> (flheat::kNumSkins) - 1,
-                         static_cast<int> (std::lround (skinParam->load (std::memory_order_relaxed))));
+    return (isLinkedMode() ? sharedBus->sharedEngine.load() : engineParam->load()) >= 0.5f;
 }
 
-void FLHeatAudioProcessor::setSkinIndex (int newSkinIdx) noexcept
+void FLHeatAudioProcessor::setHarmonix (bool enabled) noexcept
+{
+    if (auto* p = apvts.getParameter (kParamEngine))
+        p->setValueNotifyingHost (enabled ? 1.0f : 0.0f);
+}
+
+int FLHeatAudioProcessor::getSkinIndex() const noexcept
+{
+    return skinParam != nullptr && skinParam->load() >= 0.5f
+               ? flheat::kSkinProTools : flheat::kSkinMetal;
+}
+
+void FLHeatAudioProcessor::setSkinIndex (int index) noexcept
 {
     if (auto* p = apvts.getParameter (kParamSkin))
-        p->setValueNotifyingHost (p->convertTo0to1 (static_cast<float> (juce::jlimit (0, static_cast<int> (flheat::kNumSkins) - 1, newSkinIdx))));
+        p->setValueNotifyingHost (index == flheat::kSkinProTools ? 1.0f : 0.0f);
 }
 
 void FLHeatAudioProcessor::cycleSkin() noexcept
 {
-    setSkinIndex ((getSkinIndex() + 1) % static_cast<int> (flheat::kNumSkins));
+    setSkinIndex (getSkinIndex() == flheat::kSkinMetal ? flheat::kSkinProTools : flheat::kSkinMetal);
 }
 
 int FLHeatAudioProcessor::getOversamplingMode() const noexcept
@@ -215,7 +223,12 @@ void FLHeatAudioProcessor::parameterChanged (const juce::String& parameterID, fl
     if (! isLinkedMode())
         return;
 
-    if (parameterID == kParamDrive)
+    if (parameterID == kParamEngine)
+    {
+        sharedBus->sharedEngine.store (newValue >= 0.5f ? 1 : 0);
+        sharedBus->revision.fetch_add (1, std::memory_order_release);
+    }
+    else if (parameterID == kParamDrive)
     {
         const float curShared = sharedBus->sharedDrive.load (std::memory_order_relaxed);
         if (std::abs (curShared - newValue) > 1.0e-5f)
@@ -264,6 +277,7 @@ void FLHeatAudioProcessor::pushLocalToSharedBus() noexcept
     if (driveParam == nullptr || toneParam == nullptr || bypassParam == nullptr || osParam == nullptr)
         return;
 
+    sharedBus->sharedEngine.store (engineParam->load() >= 0.5f ? 1 : 0);
     sharedBus->sharedDrive.store (driveParam->load (std::memory_order_relaxed), std::memory_order_relaxed);
     sharedBus->sharedTone.store (toneParam->load (std::memory_order_relaxed), std::memory_order_relaxed);
     sharedBus->sharedBypass.store (bypassParam->load (std::memory_order_relaxed) >= 0.5f, std::memory_order_relaxed);
@@ -291,11 +305,16 @@ void FLHeatAudioProcessor::pullSharedBusIfNeeded() noexcept
     const bool toneDiff   = std::abs (curTone - targetTone) > 1.0e-5f;
     const bool bypassDiff = (curBypass != targetBypass);
     const bool osDiff     = (curOS != targetOS);
+    const int targetEngine = sharedBus->sharedEngine.load();
+    const bool engineDiff = (engineParam->load() >= 0.5f) != (targetEngine != 0);
 
-    if (! driveDiff && ! toneDiff && ! bypassDiff && ! osDiff)
+    if (! driveDiff && ! toneDiff && ! bypassDiff && ! osDiff && ! engineDiff)
         return;
 
     isSyncingFromSharedBus.store (true, std::memory_order_release);
+
+    if (engineDiff)
+        apvts.getParameter (kParamEngine)->setValueNotifyingHost (targetEngine != 0 ? 1.0f : 0.0f);
 
     if (driveDiff)
     {
@@ -348,6 +367,7 @@ void FLHeatAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce:
     const int   activeOS     = linked ? sharedBus->sharedOS.load (std::memory_order_relaxed)
                                       : getOversamplingMode();
 
+    heatDSP.setHarmonix (isHarmonix());
     heatDSP.setParameters (activeDrive, activeTone, activeBypass, activeOS);
     heatDSP.processBlock (buffer);
 }
@@ -365,6 +385,7 @@ void FLHeatAudioProcessor::processBlockBypassed (juce::AudioBuffer<float>& buffe
     const int   activeOS    = linked ? sharedBus->sharedOS.load (std::memory_order_relaxed)
                                      : getOversamplingMode();
 
+    heatDSP.setHarmonix (isHarmonix());
     heatDSP.setParameters (activeDrive, activeTone, true, activeOS);
     heatDSP.processBlock (buffer);
 }
@@ -387,6 +408,7 @@ juce::AudioProcessorEditor* FLHeatAudioProcessor::createEditor()
 void FLHeatAudioProcessor::getStateInformation (juce::MemoryBlock& destData)
 {
     auto state = apvts.copyState();
+    state.setProperty ("skinSchema", 2, nullptr);
     state.setProperty ("editorW", savedEditorWidth.load (std::memory_order_relaxed), nullptr);
     state.setProperty ("editorH", savedEditorHeight.load (std::memory_order_relaxed), nullptr);
     std::unique_ptr<juce::XmlElement> xml (state.createXml());
@@ -405,6 +427,19 @@ void FLHeatAudioProcessor::setStateInformation (const void* data, int sizeInByte
         if (tree.hasProperty ("editorH"))
             savedEditorHeight.store (static_cast<int> (tree.getProperty ("editorH")), std::memory_order_relaxed);
 
+        if (static_cast<int> (tree.getProperty ("skinSchema", 1)) < 2)
+        {
+            for (auto child : tree)
+                if (child.getProperty ("id").toString() == kParamSkin)
+                    child.setProperty ("value", static_cast<int> (child.getProperty ("value")) == 1 ? 1 : 0, nullptr);
+        }
+        if (! tree.getChildWithProperty ("id", kParamEngine).isValid())
+        {
+            juce::ValueTree mode ("PARAM");
+            mode.setProperty ("id", kParamEngine, nullptr);
+            mode.setProperty ("value", 0, nullptr);
+            tree.addChild (mode, -1, nullptr);
+        }
         apvts.replaceState (tree);
         setLatencySamples (heatDSP.getLatencySamples (getOversamplingMode()));
         if (isLinkedMode())

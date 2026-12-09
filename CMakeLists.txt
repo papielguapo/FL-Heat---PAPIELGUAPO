@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.22)
 
 project(FLHeat VERSION 1.0.0 LANGUAGES C CXX)
 
+option(FLHEAT_ENABLE_LTO "Enable link-time optimisation in Release builds" ON)
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -79,6 +81,18 @@ target_link_libraries(FLHeat
         juce::juce_gui_extra
     PUBLIC
         juce::juce_recommended_config_flags
-        juce::juce_recommended_lto_flags
         juce::juce_recommended_warning_flags
 )
+
+option(FLHEAT_BUILD_CHECKS "Build DSP, persistence and UI checks" OFF)
+if(FLHEAT_BUILD_CHECKS)
+    juce_add_console_app(FLHeatChecks PRODUCT_NAME "FLHeatChecks")
+    target_sources(FLHeatChecks PRIVATE Tests/Checks.cpp)
+    target_include_directories(FLHeatChecks PRIVATE Source)
+    target_link_libraries(FLHeatChecks PRIVATE FLHeat HeatSkinAssets juce::juce_audio_utils juce::juce_dsp)
+    target_compile_definitions(FLHeatChecks PRIVATE JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_MODAL_LOOPS_PERMITTED=1)
+endif()
+
+if(FLHEAT_ENABLE_LTO)
+    target_link_libraries(FLHeat PUBLIC juce::juce_recommended_lto_flags)
+endif()

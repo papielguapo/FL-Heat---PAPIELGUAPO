@@ -17,7 +17,18 @@ inline void knob(juce::Graphics& g, int x, int y, int width, int height,
     const bool drive = slider.getName() == "DRIVE" || slider.getComponentID() == "DRIVE";
     const float sourceY = drive ? 878.0f : 1848.0f;
     constexpr float c=272.0f;
-    // Keep the original engraved ticks; repaint only the moving ring and cap.
+    // Engraved marks surround the photographic moving cap.
+    for (int i = 0; i <= 20; ++i)
+    {
+        const float a = -juce::MathConstants<float>::pi * 0.75f + i * juce::MathConstants<float>::pi * 1.5f / 20;
+        const float inner = i == 10 ? 242.0f : 250.0f;
+        g.setColour (juce::Colours::black.withAlpha (0.8f));
+        g.drawLine (c + std::sin(a)*inner, c-std::cos(a)*inner+1,
+                    c+std::sin(a)*269, c-std::cos(a)*269+1, 4.0f);
+        g.setColour (juce::Colour (i == 10 ? 0xffe6e5e2 : 0xff878b8d));
+        g.drawLine (c+std::sin(a)*inner,c-std::cos(a)*inner,
+                    c+std::sin(a)*269,c-std::cos(a)*269,3.0f);
+    }
     juce::ColourGradient well(juce::Colour(0xff303135),c-150,c-160,
                              juce::Colour(0xff08090a),c+180,c+180,false);
     g.setGradientFill(well);
@@ -54,18 +65,20 @@ inline void knob(juce::Graphics& g, int x, int y, int width, int height,
 }
 inline void button(juce::Graphics& g, juce::Rectangle<float> b, const juce::String& text, bool active, bool power)
 {
-    g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
-    const auto src = power ? juce::Rectangle<int>(64,2446,1376,238) : juce::Rectangle<int>(1126,132,314,159);
-    g.drawImage(image().getClippedImage(src), b);
-    if (active) return;
-    const float sx = b.getWidth()/(float)src.getWidth();
-    const float sy = b.getHeight()/(float)src.getHeight();
-    const auto label = power ? juce::Rectangle<float>(370,40,700,155) : juce::Rectangle<float>(51,40,213,83);
-    const auto r=juce::Rectangle<float>(b.getX()+label.getX()*sx,b.getY()+label.getY()*sy,label.getWidth()*sx,label.getHeight()*sy);
-    g.setColour(juce::Colour(power ? 0xff303031 : 0xff453a30));g.fillRect(r);
-    g.setColour(juce::Colour(0xffa4a4a4));
-    g.setFont(juce::Font(juce::FontOptions(r.getHeight()*.78f,juce::Font::bold)));
-    g.drawText(text,r,juce::Justification::centred,false);
-    if (power) {g.setColour(juce::Colour(0xff37322b));g.fillRoundedRectangle(b.getX()+70*sx,b.getY()+65*sy,34*sx,104*sy,12*sx);}
+    juce::DropShadow (juce::Colours::black.withAlpha (0.8f), 3, {0, 2}).drawForRectangle (g, b.reduced(1).toNearestInt());
+    g.setGradientFill (juce::ColourGradient (juce::Colour (0xff99958b), b.getX(), b.getY(),
+                                            juce::Colour (0xff161718), b.getX(), b.getBottom(), false));
+    g.fillRoundedRectangle (b.reduced (0.5f), 4.0f);
+    const auto face = b.reduced (2.0f);
+    g.setGradientFill (juce::ColourGradient (juce::Colour (0xff4a4b4d), face.getX(),face.getY(),
+                                            juce::Colour (0xff232527),face.getX(),face.getBottom(),false));
+    g.fillRoundedRectangle (face, 2.8f);
+    g.setColour (active ? juce::Colour (0xffe7a54c) : juce::Colour (0xff626365));
+    g.drawRoundedRectangle (b.reduced (1.0f), 3.5f, 0.8f);
+    g.setFont (juce::Font (juce::FontOptions (b.getHeight() * (power ? 0.40f : 0.35f), juce::Font::bold)));
+    g.setColour (juce::Colours::black);
+    g.drawText (text, face.translated (0,0.7f),juce::Justification::centred,false);
+    g.setColour (active ? juce::Colour (0xffedb663) : juce::Colour (0xffa4a6a6));
+    g.drawText (text,face,juce::Justification::centred,false);
 }
 } }

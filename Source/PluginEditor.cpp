@@ -51,13 +51,17 @@ FLHeatAudioProcessorEditor::FLHeatAudioProcessorEditor (FLHeatAudioProcessor& p)
     linkButton.skinStyle   = currentSkinStyle;
     bypassButton.skinStyle = currentSkinStyle;
 
-    // Always open compact; manual resizing applies to the current editor only.
+    const int rememberedW = audioProcessor.getSavedEditorWidth();
+    const int rememberedH = audioProcessor.getSavedEditorHeight();
     setResizable (true, true);
     setResizeLimits (kMinWidth, kMinHeight, kMaxWidth, kMaxHeight);
     getConstrainer()->setFixedAspectRatio (1504.0 / 2824.0);
-    setSize (kBaseWidth, kBaseHeight);
+    const int savedW = rememberedW;
+    const int savedH = rememberedH;
+    setSize (juce::jlimit (kMinWidth, kMaxWidth, savedW),
+             juce::jlimit (kMinHeight, kMaxHeight, savedH));
 
-    startTimerHz (60);
+    startTimerHz (30);
 }
 
 FLHeatAudioProcessorEditor::~FLHeatAudioProcessorEditor()
@@ -85,19 +89,16 @@ void FLHeatAudioProcessorEditor::showContextMenu()
     const int curOS   = audioProcessor.getOversamplingMode();
     const bool isLnk  = audioProcessor.isLinkedMode();
 
-    menu.addSectionHeader ("FL HEAT - SKIN / THEME");
-    menu.addItem (1, "1. FL Studio (Dark Mixer UI)",        true, curSkin == flheat::kSkinFLStudio);
-    menu.addItem (2, "2. Pro Tools HEAT 1:1 (Original)",    true, curSkin == flheat::kSkinProTools);
-    menu.addItem (3, "3. Atari ST / Retro PC (GEM CRT)",    true, curSkin == flheat::kSkinAtariPC);
-    menu.addItem (4, "4. Ableton Live 12 (Rack Device)",    true, curSkin == flheat::kSkinAbletonLive);
-    menu.addItem (5, "5. Apple Logic Pro X (Space Grey)",   true, curSkin == flheat::kSkinLogicProX);
-    menu.addItem (6, "6. Steinberg Cubase 14 (MixConsole)", true, curSkin == flheat::kSkinCubase);
-
-    menu.addItem (7, "7. HEAT Brushed Metal (Reference)", true, curSkin == flheat::kSkinMetal);
-
+    menu.addSectionHeader ("SKIN");
+    menu.addItem (1, "Brushed Metal", true, curSkin == flheat::kSkinMetal);
+    menu.addItem (2, "Pro Tools", true, curSkin == flheat::kSkinProTools);
+    menu.addSeparator();
+    menu.addSectionHeader ("ENGINE");
+    menu.addItem (40, "HEAT", true, !audioProcessor.isHarmonix());
+    menu.addItem (41, "Harmonix - Chebyshev", true, audioProcessor.isHarmonix());
     menu.addSeparator();
     menu.addSectionHeader ("OVERSAMPLING (ENGINE QUALITY)");
-    menu.addItem (10, "1x Native (0 Latency - Pro Tools Bit-Exact)", true, curOS == 0);
+    menu.addItem (10, "1x Native (0 Latency)", true, curOS == 0);
     menu.addItem (11, "2x Oversampling (Low Latency IIR)",           true, curOS == 1);
     menu.addItem (12, "4x Oversampling (Default Studio HQ)",         true, curOS == 2);
     menu.addItem (13, "8x Oversampling (Ultra Mastering)",           true, curOS == 3);
@@ -125,10 +126,15 @@ void FLHeatAudioProcessorEditor::showContextMenu()
 
         auto& proc = safeThis->audioProcessor;
 
-        if (result >= 1 && result <= 7)
+        if (result == 1 || result == 2)
         {
-            proc.setSkinIndex (result - 1);
+            proc.setSkinIndex (result == 1 ? flheat::kSkinMetal : flheat::kSkinProTools);
             safeThis->syncSkinState();
+        }
+        else if (result == 40 || result == 41)
+        {
+            proc.setHarmonix (result == 41);
+            safeThis->repaint();
         }
         else if (result >= 10 && result <= 13)
         {
@@ -185,6 +191,11 @@ void FLHeatAudioProcessorEditor::timerCallback()
 {
     audioProcessor.pullSharedBusIfNeeded();
     syncSkinState();
+    if (displayedEngine != audioProcessor.isHarmonix())
+    {
+        displayedEngine = audioProcessor.isHarmonix();
+        repaint();
+    }
 
     const bool isActive = ! bypassButton.getToggleState();
     if (driveKnob.isEnabled() != isActive)
@@ -201,7 +212,7 @@ void FLHeatAudioProcessorEditor::timerCallback()
     {
         displayedActivity = newAct;
         displayedPolarity = newPol;
-        repaint();
+        repaint (ptMeterSlotBounds.toNearestInt().toFloat().transformedBy (juce::AffineTransform::scale (logicalScale)).toNearestInt().expanded (2));
     }
 }
 
@@ -224,25 +235,16 @@ void FLHeatAudioProcessorEditor::mouseDoubleClick (const juce::MouseEvent& event
     const juce::Point<float> logicalPos (event.position.x / std::max (0.1f, logicalScale),
                                          event.position.y / std::max (0.1f, logicalScale));
 
-    if (currentSkinStyle == flheat::kSkinProTools)
-    {
-        if (ptDriveLabelBounds.contains (logicalPos))
-            driveKnob.setValue (0.0, juce::sendNotificationSync);
-        else if (ptToneLabelBounds.contains (logicalPos))
-            toneKnob.setValue (0.0, juce::sendNotificationSync);
-    }
-    else
-    {
-        if (driveReadoutBounds.contains (logicalPos))
-            driveKnob.setValue (0.0, juce::sendNotificationSync);
-        else if (toneReadoutBounds.contains (logicalPos))
-            toneKnob.setValue (0.0, juce::sendNotificationSync);
-    }
+    if (ptDriveLabelBounds.contains (logicalPos))
+        driveKnob.setValue (0.0, juce::sendNotificationSync);
+    else if (ptToneLabelBounds.contains (logicalPos))
+        toneKnob.setValue (0.0, juce::sendNotificationSync);
+
 }
 
 void FLHeatAudioProcessorEditor::resized()
 {
-    if (getWidth() > 0 && getHeight() > 0)
+    if (getWidth() >= kMinWidth && getHeight() >= kMinHeight)
         audioProcessor.setSavedEditorSize (getWidth(), getHeight());
 
     const float scaleX = static_cast<float> (getWidth())  / static_cast<float> (kDesignWidth);
@@ -259,22 +261,6 @@ void FLHeatAudioProcessorEditor::resized()
     const float w = logicalW;
     const float h = logicalH;
 
-    if (currentSkinStyle == flheat::kSkinMetal)
-    {
-        auto r = [w,h](float x,float y,float rw,float rh) { return juce::Rectangle<float>(x*w,y*h,rw*w,rh*h); };
-        headerBounds = r(0,0,1,.14f);
-        drivePanelBounds = r(.042f,.143f,.916f,.333f);
-        tonePanelBounds = r(.042f,.488f,.916f,.333f);
-        driveReadoutBounds = r(.174f,.408f,.652f,.056f);
-        toneReadoutBounds = r(.174f,.752f,.652f,.056f);
-        driveKnob.setBounds(r(480.0f/1504,608.0f/2824,544.0f/1504,544.0f/2824).toNearestInt());
-        toneKnob.setBounds(r(480.0f/1504,1578.0f/2824,544.0f/1504,544.0f/2824).toNearestInt());
-        linkButton.setBounds(r(1126.0f/1504,132.0f/2824,314.0f/1504,159.0f/2824).toNearestInt());
-        bypassButton.setBounds(r(64.0f/1504,2446.0f/2824,1376.0f/1504,238.0f/2824).toNearestInt());
-        return;
-    }
-
-    if (currentSkinStyle == flheat::kSkinProTools)
     {
         // =====================================================================
         // SKIN 1: Pro Tools HEAT 1:1 Original Layout (130x290 logical space)
@@ -342,57 +328,6 @@ void FLHeatAudioProcessorEditor::resized()
         return;
     }
 
-    // =========================================================================
-    // Vertical Strip Layout for FL Studio, Atari PC, Ableton, Logic Pro & Cubase
-    // =========================================================================
-    const float padX = 7.0f;
-
-    const float headerH  = h * 0.14f;
-    const float knobSecH = h * 0.35f;
-    const float footerH  = h - (headerH + knobSecH * 2.0f);
-
-    headerBounds     = juce::Rectangle<float> (0.0f, 0.0f, w, headerH);
-    drivePanelBounds = juce::Rectangle<float> (padX, headerH, w - padX * 2.0f, knobSecH - 3.5f);
-    tonePanelBounds  = juce::Rectangle<float> (padX, headerH + knobSecH, w - padX * 2.0f, knobSecH - 3.5f);
-    footerBounds     = juce::Rectangle<float> (0.0f, headerH + knobSecH * 2.0f, w, footerH);
-
-    const float pillW = 32.0f;
-    const float pillH = 16.0f;
-    linkButton.setBounds (juce::Rectangle<float> (w - padX - pillW,
-                                                  headerBounds.getCentreY() - pillH * 0.5f,
-                                                  pillW,
-                                                  pillH).toNearestInt());
-
-    auto layoutKnobSection = [] (const juce::Rectangle<float>& panel,
-                                 FLHeatKnob& knob,
-                                 juce::Rectangle<float>& readoutBox)
-    {
-        const float labelH   = panel.getHeight() * 0.19f;
-        const float readoutH = panel.getHeight() * 0.20f;
-        const float knobAreaH = panel.getHeight() - labelH - readoutH;
-        const float knobDiameter = std::min (panel.getWidth() * 0.82f, knobAreaH * 0.98f);
-
-        const juce::Rectangle<float> knobRect (panel.getCentreX() - knobDiameter * 0.5f,
-                                               panel.getY() + labelH + (knobAreaH - knobDiameter) * 0.5f,
-                                               knobDiameter,
-                                               knobDiameter);
-        knob.setBounds (knobRect.toNearestInt());
-
-        readoutBox = juce::Rectangle<float> (panel.getX() + 6.0f,
-                                             panel.getBottom() - readoutH - 2.0f,
-                                             panel.getWidth() - 12.0f,
-                                             readoutH);
-    };
-
-    layoutKnobSection (drivePanelBounds, driveKnob, driveReadoutBounds);
-    layoutKnobSection (tonePanelBounds,  toneKnob,  toneReadoutBounds);
-
-    const float btnH = std::min (footerBounds.getHeight() * 0.56f, 24.0f);
-    const float btnW = w - padX * 2.0f;
-    bypassButton.setBounds (juce::Rectangle<float> (padX,
-                                                    footerBounds.getCentreY() - btnH * 0.54f,
-                                                    btnW,
-                                                    btnH).toNearestInt());
 }
 
 void FLHeatAudioProcessorEditor::paint (juce::Graphics& g)
@@ -400,375 +335,18 @@ void FLHeatAudioProcessorEditor::paint (juce::Graphics& g)
     juce::Graphics::ScopedSaveState saveState (g);
     g.addTransform (juce::AffineTransform::scale (logicalScale, logicalScale));
 
-    switch (currentSkinStyle)
+    if (ptMeterSlotBounds.expanded (2.0f).contains (g.getClipBounds().toFloat()))
     {
-        case flheat::kSkinMetal:
-            paintMetalSkin (g);
-            break;
-        case flheat::kSkinProTools:
-            paintProToolsSkin (g);
-            break;
-        case flheat::kSkinAtariPC:
-            paintAtariPCSkin (g);
-            break;
-        case flheat::kSkinAbletonLive:
-            paintAbletonLiveSkin (g);
-            break;
-        case flheat::kSkinLogicProX:
-            paintLogicProSkin (g);
-            break;
-        case flheat::kSkinCubase:
-            paintCubaseSkin (g);
-            break;
-        default:
-            paintFLStudioSkin (g);
-            break;
+        paintHarmonicMeter (g);
+        return;
     }
+    if (currentSkinStyle == flheat::kSkinMetal)
+        paintMetalSkin (g);
+    else
+        paintProToolsSkin (g);
 }
 
-void FLHeatAudioProcessorEditor::paintAbletonLiveSkin (juce::Graphics& g)
-{
-    const float w = logicalW;
-    const float h = logicalH;
-    const float padX = 7.0f;
 
-    // 1. Ableton Live 12 Flat Device Rack Background (#383838)
-    g.fillAll (flheat::FLStudioLookAndFeel::kLiveChassisBg);
-
-    // 2. Top Ableton Device Title Bar (#464646) with Yellow/Cyan status circle
-    const auto hdrInt = headerBounds.withTrimmedBottom (4.0f).toNearestInt();
-    g.setColour (flheat::FLStudioLookAndFeel::kLiveHeaderBg);
-    g.fillRect (hdrInt);
-    g.setColour (flheat::FLStudioLookAndFeel::kLiveBorder);
-    g.drawHorizontalLine (hdrInt.getBottom(), 0.0f, w);
-
-    const bool isBypassed = bypassButton.getToggleState();
-    const float act = isBypassed ? 0.0f : juce::jlimit (0.0f, 1.0f, displayedActivity);
-    const juce::Colour circleCol = isBypassed
-                                    ? juce::Colour (0xff222222)
-                                    : (driveKnob.getValue() < -0.05
-                                        ? flheat::FLStudioLookAndFeel::kLiveCyan
-                                        : flheat::FLStudioLookAndFeel::kLiveYellow);
-
-    g.setColour (circleCol.withAlpha (0.45f + 0.55f * act));
-    g.fillEllipse (padX, headerBounds.getCentreY() - 5.5f, 9.0f, 9.0f);
-    g.setColour (flheat::FLStudioLookAndFeel::kLiveBorder);
-    g.drawEllipse (padX, headerBounds.getCentreY() - 5.5f, 9.0f, 9.0f, 1.0f);
-
-    g.setFont (flheat::FLStudioLookAndFeel::getFLFont (11.5f, true));
-    g.setColour (flheat::FLStudioLookAndFeel::kLiveText);
-    const juce::String titleStr = juce::String ("HEAT ") + getOversamplingShortTag (displayedOSMode);
-    g.drawText (titleStr,
-                juce::Rectangle<float> (padX + 13.0f, 0.0f, 68.0f, headerBounds.getHeight() - 4.0f),
-                juce::Justification::centredLeft,
-                false);
-
-    // 3. Flat Rectangular Ableton Macro Sections
-    auto drawLiveCard = [&g] (const juce::Rectangle<float>& panel,
-                              const juce::String& title,
-                              const juce::Rectangle<float>& readoutBox,
-                              double currentVal,
-                              bool isEnabled)
-    {
-        const auto pInt = panel.toNearestInt();
-        g.setColour (flheat::FLStudioLookAndFeel::kLivePanelBg);
-        g.fillRect (pInt);
-        g.setColour (flheat::FLStudioLookAndFeel::kLiveBorder);
-        g.drawRect (pInt, 1);
-
-        const float alpha = isEnabled ? 1.0f : 0.45f;
-        const float labelH = panel.getHeight() * 0.19f;
-
-        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (10.0f, true));
-        g.setColour (flheat::FLStudioLookAndFeel::kLiveText.withAlpha (alpha));
-        g.drawText (title,
-                    juce::Rectangle<float> (panel.getX(), panel.getY() + 1.5f, panel.getWidth(), labelH),
-                    juce::Justification::centred,
-                    false);
-
-        const auto pill = readoutBox.reduced (14.0f, 1.0f).toNearestInt();
-        g.setColour (juce::Colour (0xff1c1c1c));
-        g.fillRect (pill);
-        g.setColour (flheat::FLStudioLookAndFeel::kLiveBorder);
-        g.drawRect (pill, 1);
-
-        const juce::Colour valCol = (currentVal > 0.05)
-                                      ? flheat::FLStudioLookAndFeel::kLiveYellow
-                                      : ((currentVal < -0.05)
-                                          ? flheat::FLStudioLookAndFeel::kLiveCyan
-                                          : flheat::FLStudioLookAndFeel::kLiveText);
-
-        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (10.5f, true));
-        g.setColour (valCol.withAlpha (alpha));
-        g.drawText (formatSignedValue (currentVal), pill, juce::Justification::centred, false);
-    };
-
-    const bool controlsActive = ! isBypassed;
-    drawLiveCard (drivePanelBounds, "Drive", driveReadoutBounds, driveKnob.getValue(), controlsActive);
-    drawLiveCard (tonePanelBounds,  "Tone",  toneReadoutBounds,  toneKnob.getValue(),  controlsActive);
-
-    // Outer 1px sharp Ableton border
-    g.setColour (flheat::FLStudioLookAndFeel::kLiveBorder);
-    g.drawRect (0.0f, 0.0f, w, h, 1.0f);
-}
-
-void FLHeatAudioProcessorEditor::paintLogicProSkin (juce::Graphics& g)
-{
-    const float w = logicalW;
-    const float h = logicalH;
-    const float padX = 7.0f;
-
-    // 1. Apple Logic Pro X Space-Grey Anodized Aluminum Gradient Chassis
-    juce::ColourGradient bgGrad (flheat::FLStudioLookAndFeel::kLogicTopBg, 0.0f, 0.0f,
-                                 flheat::FLStudioLookAndFeel::kLogicBotBg, 0.0f, h, false);
-    g.setGradientFill (bgGrad);
-    g.fillAll();
-
-    // 2. Top Header with Glowing Cyan/Orange LED & OS Badge
-    {
-        g.setColour (juce::Colour (0xff181a1e));
-        g.drawLine (padX, headerBounds.getBottom() - 2.0f, w - padX, headerBounds.getBottom() - 2.0f, 1.0f);
-
-        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (12.5f, true));
-        g.setColour (juce::Colours::white);
-        g.drawText ("HEAT",
-                    juce::Rectangle<float> (padX + 1.0f, headerBounds.getY(), 38.0f, headerBounds.getHeight()),
-                    juce::Justification::centredLeft,
-                    false);
-
-        const juce::Point<float> ledCenter (padX + 43.0f, headerBounds.getCentreY());
-        const bool isBypassed = bypassButton.getToggleState();
-        const float polarity  = (std::abs (displayedPolarity) > 0.01f)
-                                  ? displayedPolarity
-                                  : static_cast<float> (driveKnob.getValue());
-
-        flheat::FLStudioLookAndFeel::drawHarmonicLED (g, ledCenter, 3.2f, displayedActivity, polarity, isBypassed);
-
-        const juce::Rectangle<float> osBadge (ledCenter.x + 6.5f, headerBounds.getCentreY() - 6.5f, 20.0f, 13.0f);
-        g.setColour (flheat::FLStudioLookAndFeel::kLogicCardBg);
-        g.fillRoundedRectangle (osBadge, 3.0f);
-        g.setColour (flheat::FLStudioLookAndFeel::kLogicCardBorder);
-        g.drawRoundedRectangle (osBadge, 3.0f, 0.9f);
-
-        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (8.0f, true));
-        g.setColour (flheat::FLStudioLookAndFeel::kLogicCyan);
-        g.drawText (getOversamplingShortTag (displayedOSMode), osBadge, juce::Justification::centred, false);
-    }
-
-    // 3. Dark Glass Cards for DRIVE & TONE
-    auto drawLogicCard = [&g] (const juce::Rectangle<float>& panel,
-                               const juce::String& title,
-                               const juce::Rectangle<float>& readoutBox,
-                               double currentVal,
-                               bool isEnabled)
-    {
-        g.setColour (flheat::FLStudioLookAndFeel::kLogicCardBg);
-        g.fillRoundedRectangle (panel, 6.0f);
-        g.setColour (flheat::FLStudioLookAndFeel::kLogicCardBorder);
-        g.drawRoundedRectangle (panel, 6.0f, 1.0f);
-
-        const float alpha = isEnabled ? 1.0f : 0.45f;
-        const float labelH = panel.getHeight() * 0.19f;
-
-        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (9.8f, true));
-        g.setColour (juce::Colour (0xffb0b8c4).withAlpha (alpha));
-        g.drawText (title,
-                    juce::Rectangle<float> (panel.getX(), panel.getY() + 1.5f, panel.getWidth(), labelH),
-                    juce::Justification::centred,
-                    false);
-
-        const juce::Rectangle<float> pill = readoutBox.reduced (13.0f, 1.0f);
-        g.setColour (juce::Colour (0xff101215).withAlpha (alpha));
-        g.fillRoundedRectangle (pill, 3.5f);
-
-        const juce::Colour valCol = (currentVal > 0.05)
-                                      ? flheat::FLStudioLookAndFeel::kLogicOrange
-                                      : ((currentVal < -0.05)
-                                          ? flheat::FLStudioLookAndFeel::kLogicCyan
-                                          : juce::Colours::white);
-
-        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (10.5f, true));
-        g.setColour (valCol.withAlpha (alpha));
-        g.drawText (formatSignedValue (currentVal), pill, juce::Justification::centred, false);
-    };
-
-    const bool controlsActive = ! bypassButton.getToggleState();
-    drawLogicCard (drivePanelBounds, "DRIVE", driveReadoutBounds, driveKnob.getValue(), controlsActive);
-    drawLogicCard (tonePanelBounds,  "TONE",  toneReadoutBounds,  toneKnob.getValue(),  controlsActive);
-
-    g.setColour (juce::Colour (0xff141619));
-    g.drawRect (0.0f, 0.0f, w, h, 1.0f);
-}
-
-void FLHeatAudioProcessorEditor::paintCubaseSkin (juce::Graphics& g)
-{
-    const float w = logicalW;
-    const float h = logicalH;
-    const float padX = 7.0f;
-
-    // 1. Steinberg Cubase 14 MixConsole Deep Slate Chassis (#1E2228)
-    g.fillAll (flheat::FLStudioLookAndFeel::kCubaseChassis);
-
-    // Top orange/blue Cubase strip accent line
-    g.setColour (flheat::FLStudioLookAndFeel::kCubaseOrange);
-    g.fillRect (0.0f, 0.0f, w, 2.0f);
-
-    // 2. Header Bar
-    {
-        g.setColour (flheat::FLStudioLookAndFeel::kCubaseBorder);
-        g.drawLine (padX, headerBounds.getBottom() - 2.0f, w - padX, headerBounds.getBottom() - 2.0f, 1.0f);
-
-        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (12.0f, true));
-        g.setColour (flheat::FLStudioLookAndFeel::kTextHeader);
-        const juce::String hdrStr = juce::String ("HEAT ") + getOversamplingShortTag (displayedOSMode);
-        g.drawText (hdrStr,
-                    juce::Rectangle<float> (padX + 1.0f, headerBounds.getY(), 66.0f, headerBounds.getHeight()),
-                    juce::Justification::centredLeft,
-                    false);
-    }
-
-    // 3. Cubase MixConsole Rack Bays
-    auto drawCubaseBay = [&g] (const juce::Rectangle<float>& panel,
-                               const juce::String& title,
-                               const juce::Rectangle<float>& readoutBox,
-                               double currentVal,
-                               bool isEnabled)
-    {
-        g.setColour (flheat::FLStudioLookAndFeel::kCubasePanel);
-        g.fillRoundedRectangle (panel, 2.0f);
-        g.setColour (flheat::FLStudioLookAndFeel::kCubaseBorder);
-        g.drawRoundedRectangle (panel, 2.0f, 1.0f);
-
-        // Cubase section header bar with left neon accent
-        const juce::Rectangle<float> bayHdr (panel.getX() + 1.0f, panel.getY() + 1.0f, panel.getWidth() - 2.0f, 15.0f);
-        g.setColour (juce::Colour (0xff1b2026));
-        g.fillRect (bayHdr);
-        g.setColour (flheat::FLStudioLookAndFeel::kCubaseOrange);
-        g.fillRect (bayHdr.getX() + 2.0f, bayHdr.getY() + 3.0f, 2.5f, 9.0f);
-
-        const float alpha = isEnabled ? 1.0f : 0.45f;
-        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (9.5f, true));
-        g.setColour (flheat::FLStudioLookAndFeel::kTextHeader.withAlpha (alpha));
-        g.drawText (title, bayHdr, juce::Justification::centred, false);
-
-        const juce::Rectangle<float> pill = readoutBox.reduced (13.0f, 1.0f);
-        g.setColour (juce::Colour (0xff0d0f12).withAlpha (alpha));
-        g.fillRoundedRectangle (pill, 2.0f);
-        g.setColour (flheat::FLStudioLookAndFeel::kCubaseBorder.withAlpha (alpha));
-        g.drawRoundedRectangle (pill, 2.0f, 0.9f);
-
-        const juce::Colour valCol = (currentVal > 0.05)
-                                      ? flheat::FLStudioLookAndFeel::kCubaseOrange
-                                      : ((currentVal < -0.05)
-                                          ? flheat::FLStudioLookAndFeel::kCubaseBlue
-                                          : flheat::FLStudioLookAndFeel::kTextPrimary);
-
-        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (10.2f, true));
-        g.setColour (valCol.withAlpha (alpha));
-        g.drawText (formatSignedValue (currentVal), pill, juce::Justification::centred, false);
-    };
-
-    const bool controlsActive = ! bypassButton.getToggleState();
-    drawCubaseBay (drivePanelBounds, "DRIVE", driveReadoutBounds, driveKnob.getValue(), controlsActive);
-    drawCubaseBay (tonePanelBounds,  "TONE",  toneReadoutBounds,  toneKnob.getValue(),  controlsActive);
-
-    g.setColour (juce::Colour (0xff0e1013));
-    g.drawRect (0.0f, 0.0f, w, h, 1.0f);
-    juce::ignoreUnused (h);
-}
-
-void FLHeatAudioProcessorEditor::paintAtariPCSkin (juce::Graphics& g)
-{
-    const float w = logicalW;
-    const float h = logicalH;
-    const float padX = 7.0f;
-
-    g.fillAll (flheat::FLStudioLookAndFeel::kAtariBeige);
-
-    g.setColour (flheat::FLStudioLookAndFeel::kAtariLightBevel);
-    g.drawHorizontalLine (1, 1.0f, w - 2.0f);
-    g.drawVerticalLine (1, 1.0f, h - 2.0f);
-
-    g.setColour (flheat::FLStudioLookAndFeel::kAtariDarkShadow);
-    g.drawHorizontalLine (static_cast<int> (h) - 2, 1.0f, w - 1.0f);
-    g.drawVerticalLine (static_cast<int> (w) - 2, 1.0f, h - 1.0f);
-
-    {
-        const juce::Rectangle<int> titleBar (4, 4, static_cast<int> (w) - 8, static_cast<int> (headerBounds.getHeight()) - 6);
-        g.setColour (flheat::FLStudioLookAndFeel::kAtariBlack);
-        g.fillRect (titleBar);
-
-        g.setColour (flheat::FLStudioLookAndFeel::kAtariGreenCRT.withAlpha (0.28f));
-        for (int ly = titleBar.getY() + 4; ly < titleBar.getBottom() - 3; ly += 3)
-            g.drawHorizontalLine (ly, static_cast<float> (titleBar.getX() + 3), static_cast<float> (titleBar.getRight() - 38));
-
-        g.setColour (flheat::FLStudioLookAndFeel::kAtariBlack);
-        g.fillRect (8, titleBar.getY() + 2, 68, titleBar.getHeight() - 4);
-
-        g.setFont (flheat::FLStudioLookAndFeel::getAtariFont (10.5f, true));
-        g.setColour (flheat::FLStudioLookAndFeel::kAtariGreenCRT);
-        const juce::String hdrTitle = juce::String ("HEAT ") + getOversamplingShortTag (displayedOSMode);
-        g.drawText (hdrTitle, 10, titleBar.getY(), 66, titleBar.getHeight(), juce::Justification::centredLeft, false);
-    }
-
-    auto drawAtariCard = [&g] (const juce::Rectangle<float>& panel,
-                               const juce::String& title,
-                               const juce::Rectangle<float>& readoutBox,
-                               double currentVal,
-                               bool isEnabled)
-    {
-        const auto pInt = panel.toNearestInt();
-
-        g.setColour (flheat::FLStudioLookAndFeel::kAtariDarkShadow);
-        g.drawHorizontalLine (pInt.getY(), static_cast<float> (pInt.getX()), static_cast<float> (pInt.getRight()));
-        g.drawVerticalLine (pInt.getX(), static_cast<float> (pInt.getY()), static_cast<float> (pInt.getBottom()));
-
-        g.setColour (flheat::FLStudioLookAndFeel::kAtariLightBevel);
-        g.drawHorizontalLine (pInt.getBottom(), static_cast<float> (pInt.getX()), static_cast<float> (pInt.getRight()));
-        g.drawVerticalLine (pInt.getRight(), static_cast<float> (pInt.getY()), static_cast<float> (pInt.getBottom()));
-
-        const auto crtRect = pInt.reduced (2);
-        g.setColour (flheat::FLStudioLookAndFeel::kAtariBlack);
-        g.fillRect (crtRect);
-
-        g.setColour (flheat::FLStudioLookAndFeel::kAtariGreenCRT.withAlpha (0.06f));
-        for (int sy = crtRect.getY() + 1; sy < crtRect.getBottom(); sy += 2)
-            g.drawHorizontalLine (sy, static_cast<float> (crtRect.getX() + 1), static_cast<float> (crtRect.getRight() - 1));
-
-        const float alpha = isEnabled ? 1.0f : 0.45f;
-        const float labelH = panel.getHeight() * 0.19f;
-
-        g.setFont (flheat::FLStudioLookAndFeel::getAtariFont (10.0f, true));
-        g.setColour (flheat::FLStudioLookAndFeel::kAtariGreenCRT.withAlpha (alpha));
-        g.drawText ("[" + title + "]",
-                    juce::Rectangle<float> (panel.getX(), panel.getY() + 1.5f, panel.getWidth(), labelH),
-                    juce::Justification::centred,
-                    false);
-
-        const juce::Rectangle<float> pill = readoutBox.reduced (12.0f, 1.0f);
-        g.setColour (juce::Colour (0xff070a07));
-        g.fillRect (pill);
-
-        const juce::Colour valCol = (currentVal > 0.05)
-                                      ? flheat::FLStudioLookAndFeel::kAtariAmberCRT
-                                      : flheat::FLStudioLookAndFeel::kAtariGreenCRT;
-        g.setColour (valCol.withAlpha (0.65f * alpha));
-        g.drawRect (pill, 1.0f);
-
-        g.setFont (flheat::FLStudioLookAndFeel::getAtariFont (10.5f, true));
-        g.setColour (valCol.withAlpha (alpha));
-        g.drawText (formatSignedValue (currentVal), pill, juce::Justification::centred, false);
-    };
-
-    const bool controlsActive = ! bypassButton.getToggleState();
-    drawAtariCard (drivePanelBounds, "DRIVE", driveReadoutBounds, driveKnob.getValue(), controlsActive);
-    drawAtariCard (tonePanelBounds,  "TONE",  toneReadoutBounds,  toneKnob.getValue(),  controlsActive);
-
-    g.setColour (flheat::FLStudioLookAndFeel::kAtariBlack);
-    g.drawRect (0.0f, 0.0f, w, h, 1.0f);
-
-    juce::ignoreUnused (padX);
-}
 
 void FLHeatAudioProcessorEditor::paintProToolsSkin (juce::Graphics& g)
 {
@@ -778,14 +356,16 @@ void FLHeatAudioProcessorEditor::paintProToolsSkin (juce::Graphics& g)
     g.fillAll (juce::Colour (0xff232527));
 
     const float outerCorner = 6.5f;
-    g.setColour (flheat::FLStudioLookAndFeel::kPTOuterFrame);
+    g.setGradientFill (juce::ColourGradient (juce::Colour (0xff898b8e), 0, 0,
+                                            juce::Colour (0xff484b4f), w, h, false));
     g.fillRoundedRectangle (ptOuterTabBounds, outerCorner);
 
     g.setColour (juce::Colour (0xff18191b));
     g.drawRoundedRectangle (ptOuterTabBounds, outerCorner, 1.0f);
 
     const float bodyCorner = 5.0f;
-    g.setColour (flheat::FLStudioLookAndFeel::kPTDarkBody);
+    g.setGradientFill (juce::ColourGradient (juce::Colour (0xff44474a), 0, 16,
+                                            juce::Colour (0xff292c2f), w, h, false));
     g.fillRoundedRectangle (ptDarkStripBounds, bodyCorner);
 
     g.setColour (flheat::FLStudioLookAndFeel::kPTBodyBorder);
@@ -793,7 +373,7 @@ void FLHeatAudioProcessorEditor::paintProToolsSkin (juce::Graphics& g)
 
     g.setFont (flheat::FLStudioLookAndFeel::getFLFont (13.0f, false));
     g.setColour (flheat::FLStudioLookAndFeel::kPTTitleText);
-    g.drawText ("HEAT", ptTitleBounds, juce::Justification::centred, false);
+    g.drawText (audioProcessor.isHarmonix() ? "HARMONIX" : "HEAT", ptTitleBounds, juce::Justification::centred, false);
 
     g.setFont (flheat::FLStudioLookAndFeel::getFLFont (7.8f, true));
     g.setColour (flheat::FLStudioLookAndFeel::kPTTitleText.withAlpha (0.55f));
@@ -802,34 +382,13 @@ void FLHeatAudioProcessorEditor::paintProToolsSkin (juce::Graphics& g)
                 juce::Justification::centredRight,
                 false);
 
-    {
-        const float slotCorner = 2.8f;
-        g.setColour (juce::Colour (0xff2b2d2f));
-        g.fillRoundedRectangle (ptMeterSlotBounds, slotCorner);
-
-        g.setColour (juce::Colour (0xff202224));
-        g.drawRoundedRectangle (ptMeterSlotBounds, slotCorner, 1.0f);
-
-        const bool isBypassed = bypassButton.getToggleState();
-        const float act = isBypassed ? 0.0f : juce::jlimit (0.0f, 1.0f, displayedActivity);
-        if (act > 0.01f)
-        {
-            const auto innerBar = ptMeterSlotBounds.reduced (2.0f);
-            const float fillW = innerBar.getWidth() * act;
-            const float pol = (std::abs (displayedPolarity) > 0.01f)
-                                ? displayedPolarity
-                                : static_cast<float> (driveKnob.getValue());
-            const juce::Colour barCol = (pol >= 0.0f)
-                                          ? flheat::FLStudioLookAndFeel::kPTAmberBypass
-                                          : flheat::FLStudioLookAndFeel::kPTGreenLED;
-            g.setColour (barCol.withAlpha (0.65f));
-            g.fillRoundedRectangle (innerBar.withWidth (fillW), slotCorner * 0.6f);
-        }
-    }
+    paintHarmonicMeter (g);
 
     {
         const float cardCorner = 4.0f;
-        g.setColour (flheat::FLStudioLookAndFeel::kPTInnerCard);
+        juce::DropShadow (juce::Colours::black.withAlpha (0.6f), 3, {0, 1}).drawForRectangle (g, ptGreyCardBounds.toNearestInt());
+        g.setGradientFill (juce::ColourGradient (juce::Colour (0xff75787b), ptGreyCardBounds.getX(), ptGreyCardBounds.getY(),
+                                                juce::Colour (0xff45494d), ptGreyCardBounds.getRight(), ptGreyCardBounds.getBottom(), false));
         g.fillRoundedRectangle (ptGreyCardBounds, cardCorner);
 
         g.setColour (flheat::FLStudioLookAndFeel::kPTInnerHi.withAlpha (0.55f));
@@ -849,7 +408,7 @@ void FLHeatAudioProcessorEditor::paintProToolsSkin (juce::Graphics& g)
     g.setFont (flheat::FLStudioLookAndFeel::getFLFont (13.2f, false));
     g.setColour (flheat::FLStudioLookAndFeel::kPTLabelText.withAlpha (textAlpha));
 
-    const auto satText = juce::String (juce::CharPointer_UTF8 ("Saturaci\xc3\xb3n"));
+    const juce::String satText ("Drive");
     g.setColour (juce::Colours::black.withAlpha (0.35f * textAlpha));
     g.drawText (satText, ptDriveLabelBounds.translated (0.0f, 0.8f), juce::Justification::centred, false);
     g.drawText ("Tono",  ptToneLabelBounds.translated (0.0f, 0.8f),  juce::Justification::centred, false);
@@ -860,151 +419,102 @@ void FLHeatAudioProcessorEditor::paintProToolsSkin (juce::Graphics& g)
     juce::ignoreUnused (w, h);
 }
 
-void FLHeatAudioProcessorEditor::paintFLStudioSkin (juce::Graphics& g)
+
+
+void FLHeatAudioProcessorEditor::paintHarmonicMeter (juce::Graphics& g)
 {
-    const float w = logicalW;
-    const float h = logicalH;
-    const float padX = 7.0f;
-
-    g.fillAll (flheat::FLStudioLookAndFeel::kChassisBg);
-
-    g.setColour (flheat::FLStudioLookAndFeel::kChassisBevel);
-    g.drawHorizontalLine (1, 1.0f, w - 1.0f);
-
-    // Top Header Bar (14% height)
+    const auto slot = ptMeterSlotBounds;
+    juce::DropShadow (juce::Colours::black.withAlpha (0.65f), 3, {0, 1}).drawForRectangle (g, slot.toNearestInt());
+    g.setGradientFill (juce::ColourGradient (juce::Colour (0xff080a0b), slot.getX(), slot.getY(),
+                                            juce::Colour (0xff24282a), slot.getX(), slot.getBottom(), false));
+    g.fillRoundedRectangle (slot, 2.5f);
+    g.setColour (juce::Colour (0xff767a7b).withAlpha (0.45f));
+    g.drawRoundedRectangle (slot, 2.5f, 0.65f);
+    const auto inner = slot.reduced (2.5f, 2.8f);
+    const float activity = bypassButton.getToggleState() ? 0.0f : juce::jlimit (0.0f, 1.0f, displayedActivity);
+    const auto colour = driveKnob.getValue() < 0 ? juce::Colour (0xff49b9f1) : juce::Colour (0xffffb348);
+    if (activity > 0.001f)
     {
-        g.setColour (flheat::FLStudioLookAndFeel::kRecessedBorder);
-        g.drawLine (padX, headerBounds.getBottom() - 2.0f,
-                    w - padX, headerBounds.getBottom() - 2.0f,
-                    1.0f);
-
-        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (13.0f, true));
-        g.setColour (flheat::FLStudioLookAndFeel::kTextHeader);
-
-        const float titleX = padX + 1.0f;
-        const float titleW = 38.0f;
-        g.drawText ("HEAT",
-                    juce::Rectangle<float> (titleX, headerBounds.getY(), titleW, headerBounds.getHeight()),
-                    juce::Justification::centredLeft,
-                    false);
-
-        const juce::Point<float> ledCenter (titleX + titleW + 4.5f,
-                                            headerBounds.getCentreY());
-        const bool isBypassed = bypassButton.getToggleState();
-        const float polarity  = (std::abs (displayedPolarity) > 0.01f)
-                                  ? displayedPolarity
-                                  : static_cast<float> (driveKnob.getValue());
-
-        flheat::FLStudioLookAndFeel::drawHarmonicLED (g,
-                                                      ledCenter,
-                                                      3.2f,
-                                                      displayedActivity,
-                                                      polarity,
-                                                      isBypassed);
-
-        const juce::Rectangle<float> osBadge (ledCenter.x + 6.5f,
-                                              headerBounds.getCentreY() - 6.5f,
-                                              20.0f,
-                                              13.0f);
-        g.setColour (flheat::FLStudioLookAndFeel::kRecessedPanel);
-        g.fillRoundedRectangle (osBadge, 2.5f);
-        g.setColour (flheat::FLStudioLookAndFeel::kRecessedBorder);
-        g.drawRoundedRectangle (osBadge, 2.5f, 0.9f);
-
-        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (8.2f, true));
-        g.setColour (displayedOSMode == 0 ? flheat::FLStudioLookAndFeel::kAccentCyan
-                                          : flheat::FLStudioLookAndFeel::kTextSecondary);
-        g.drawText (getOversamplingShortTag (displayedOSMode), osBadge, juce::Justification::centred, false);
+        const float width = inner.getWidth() * activity;
+        const auto light = juce::Rectangle<float> (inner.getCentreX() - width * 0.5f,
+                                                    inner.getY(), width, inner.getHeight());
+        {
+            juce::Graphics::ScopedSaveState glowState (g);
+            juce::Path glass; glass.addRoundedRectangle (slot.reduced (0.7f), 2.0f);
+            g.reduceClipRegion (glass);
+            for (int halo = 5; halo >= 1; --halo)
+            {
+                g.setColour (colour.withAlpha (0.025f * (6 - halo)));
+                g.fillRoundedRectangle (light.expanded (halo * 0.4f, halo * 0.32f), 2.0f);
+            }
+            juce::ColourGradient luminous (colour.withAlpha (0.7f), light.getX(), light.getCentreY(),
+                                           colour.withAlpha (0.7f), light.getRight(), light.getCentreY(), false);
+            luminous.addColour (0.30, colour.brighter (0.35f));
+            luminous.addColour (0.50, colour.brighter (0.85f));
+            luminous.addColour (0.70, colour.brighter (0.35f));
+            g.setGradientFill (luminous);
+            g.fillRoundedRectangle (light, std::min (2.0f, width * 0.5f));
+            g.setColour (colour.brighter (0.9f).withAlpha (0.8f));
+            g.fillRoundedRectangle (light.reduced (0.0f, inner.getHeight() * 0.35f), 0.8f);
+        }
     }
-
-    auto drawKnobCard = [&g] (const juce::Rectangle<float>& panel,
-                              const juce::String& title,
-                              const juce::Rectangle<float>& readoutBox,
-                              double currentVal,
-                              bool isEnabled)
-    {
-        flheat::FLStudioLookAndFeel::drawRecessedPanel (g, panel, 1.0f);
-
-        const float alpha = isEnabled ? 1.0f : 0.45f;
-
-        const float labelH = panel.getHeight() * 0.19f;
-        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (10.0f, true));
-        g.setColour (flheat::FLStudioLookAndFeel::kTextSecondary.withAlpha (alpha));
-        g.drawText (title,
-                    juce::Rectangle<float> (panel.getX(), panel.getY() + 1.5f, panel.getWidth(), labelH),
-                    juce::Justification::centred,
-                    false);
-
-        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (8.5f, true));
-        g.setColour (flheat::FLStudioLookAndFeel::kAccentCyan.withAlpha (0.55f * alpha));
-        g.drawText ("-",
-                    juce::Rectangle<float> (panel.getX() + 10.0f,
-                                            readoutBox.getY() - 11.0f,
-                                            12.0f,
-                                            10.0f),
-                    juce::Justification::centredLeft,
-                    false);
-
-        g.setColour (flheat::FLStudioLookAndFeel::kAccentOrange.withAlpha (0.55f * alpha));
-        g.drawText ("+",
-                    juce::Rectangle<float> (panel.getRight() - 22.0f,
-                                            readoutBox.getY() - 11.0f,
-                                            12.0f,
-                                            10.0f),
-                    juce::Justification::centredRight,
-                    false);
-
-        const juce::Rectangle<float> pill = readoutBox.reduced (14.0f, 1.0f);
-        g.setColour (juce::Colour (0xff141619).withAlpha (alpha));
-        g.fillRoundedRectangle (pill, 2.5f);
-
-        juce::Colour valCol = flheat::FLStudioLookAndFeel::kTextPrimary;
-        if (currentVal > 0.05)
-            valCol = flheat::FLStudioLookAndFeel::kAccentOrange;
-        else if (currentVal < -0.05)
-            valCol = flheat::FLStudioLookAndFeel::kAccentCyan;
-
-        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (10.5f, true));
-        g.setColour (valCol.withAlpha (alpha));
-        g.drawText (formatSignedValue (currentVal),
-                    pill,
-                    juce::Justification::centred,
-                    false);
-    };
-
-    const bool controlsActive = ! bypassButton.getToggleState();
-    drawKnobCard (drivePanelBounds, "DRIVE", driveReadoutBounds, driveKnob.getValue(), controlsActive);
-    drawKnobCard (tonePanelBounds,  "TONE",  toneReadoutBounds,  toneKnob.getValue(),  controlsActive);
-
-    g.setColour (flheat::FLStudioLookAndFeel::kChassisBorder);
-    g.drawRect (0.0f, 0.0f, w, h, 1.0f);
+    g.setGradientFill (juce::ColourGradient (juce::Colours::white.withAlpha (0.12f), slot.getX(), slot.getY(),
+                                            juce::Colours::transparentWhite, slot.getX(), slot.getCentreY(), false));
+    g.fillRoundedRectangle (slot.withHeight (slot.getHeight() * 0.48f), 2.0f);
 }
 
 void FLHeatAudioProcessorEditor::paintMetalSkin (juce::Graphics& g)
 {
-    juce::Graphics::ScopedSaveState state(g);
-    g.addTransform(juce::AffineTransform::scale(logicalW/1504.0f,logicalH/2824.0f));
-    g.setImageResamplingQuality(juce::Graphics::highResamplingQuality);
-    g.drawImage(flheat::metal::image(),0,0,1504,2824,0,0,1504,2824);
-    auto readout = [&g](int y,double value,juce::Colour colour)
+    const auto body = juce::Rectangle<float> (0, 0, logicalW, logicalH);
+    g.fillAll (juce::Colour (0xff151617));
+    // Sample the original unlettered brushed aluminium, preserving real photographic grain.
+    static const auto texture = flheat::metal::image().getClippedImage ({35, 310, 1430, 75});
+    g.setImageResamplingQuality (juce::Graphics::highResamplingQuality);
+    g.drawImage (texture, body.reduced (2.0f));
+    g.setGradientFill (juce::ColourGradient (juce::Colours::white.withAlpha (0.09f), 0, 0,
+                                            juce::Colours::black.withAlpha (0.35f), logicalW, logicalH, false));
+    g.fillRoundedRectangle (body.reduced (2.0f), 6.0f);
+    g.setColour (juce::Colour (0xff999b9b));
+    g.drawRoundedRectangle (body.reduced (1.5f), 6.0f, 1.0f);
+    g.setColour (juce::Colour (0xff090a0b));
+    g.drawRoundedRectangle (body.reduced (3.0f), 5.0f, 1.0f);
+    for (const float x : {7.0f, logicalW - 7.0f})
+        for (const float y : {8.0f, logicalH - 8.0f})
+        {
+            g.setGradientFill (juce::ColourGradient (juce::Colour (0xff777b7e), x-2, y-2,
+                                                    juce::Colour (0xff101112), x+2, y+2, false));
+            g.fillEllipse (x-2.7f,y-2.7f,5.4f,5.4f);
+            g.setColour (juce::Colour (0xff0a0a0a));
+            g.drawLine (x-1.3f,y+0.7f,x+1.3f,y-0.7f,0.8f);
+        }
+    const juce::String title = audioProcessor.isHarmonix() ? "HARMONIX" : "HEAT";
+    const auto titleBox = ptTitleBounds.reduced (14.0f, 0.0f);
+    g.setFont (flheat::FLStudioLookAndFeel::getFLFont (12.0f, true));
+    g.setColour (juce::Colours::black.withAlpha (0.9f));
+    g.drawText (title, titleBox.translated (0,1.0f), juce::Justification::centred, false);
+    g.setColour (juce::Colour (0xffd5d7d7));
+    g.drawText (title, titleBox, juce::Justification::centred, false);
+    g.setFont (flheat::FLStudioLookAndFeel::getFLFont (7.0f, true));
+    g.drawText (getOversamplingShortTag (displayedOSMode), ptTitleBounds.withTrimmedRight (1.0f), juce::Justification::centredRight, false);
+    const auto card = ptGreyCardBounds;
+    juce::DropShadow (juce::Colours::black.withAlpha (0.7f), 3, {0,2}).drawForRectangle (g, card.toNearestInt());
+    g.setGradientFill (juce::ColourGradient (juce::Colour (0xff303337), card.getX(), card.getY(),
+                                            juce::Colour (0xff141618), card.getRight(), card.getBottom(), false));
+    g.fillRoundedRectangle (card, 4.0f);
+    g.setColour (juce::Colour (0xff606265));
+    g.drawRoundedRectangle (card, 4.0f, 0.7f);
+    g.setColour (juce::Colours::black.withAlpha (0.6f));
+    g.drawHorizontalLine (juce::roundToInt(card.getCentreY()), card.getX()+5, card.getRight()-5);
+    auto label = [&g] (juce::Rectangle<float> box, const juce::String& name, double value)
     {
-        const juce::Rectangle<float> r(274,(float)y,956,142);
-        g.setGradientFill(juce::ColourGradient(juce::Colour(0xff302720),274,(float)y,juce::Colour(0xff100f0e),1150,(float)y+142,false));
-        g.fillRoundedRectangle(r,12);
-        juce::Path gloss;gloss.startNewSubPath(278,(float)y+3);gloss.lineTo(925,(float)y+3);gloss.quadraticTo(600,(float)y+97,278,(float)y+135);gloss.closeSubPath();
-        g.setGradientFill(juce::ColourGradient(juce::Colours::white.withAlpha(.19f),274,(float)y,juce::Colours::white.withAlpha(.015f),274,(float)y+140,false));g.fillPath(gloss);
-        g.setFont(flheat::FLStudioLookAndFeel::getFLFont(94,true));
-        colour = value < -0.05 ? juce::Colour(0xff42b4ff) : (value > 0.05 ? juce::Colour(0xffffa239) : juce::Colour(0xffb0b0b0));
-        g.setColour(colour);
-        g.drawText(formatSignedValue(value),r,juce::Justification::centred,false);
+        const auto text = name + "  " + formatSignedValue (value);
+        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (9.5f, true));
+        g.setColour (juce::Colours::black);
+        g.drawText (text, box.translated(0,0.8f), juce::Justification::centred, false);
+        g.setColour (juce::Colour (0xffc7c9cb));
+        g.drawText (text, box, juce::Justification::centred, false);
     };
-    readout(1160,driveKnob.getValue(),juce::Colour(0xffffa239));
-    readout(2130,toneKnob.getValue(),juce::Colour(0xff42b4ff));
-    // Oversampling is live, so the reference's baked-in 4x label is replaced.
-    g.setGradientFill(juce::ColourGradient(juce::Colour(0xff303033),561,164,juce::Colour(0xff202024),561,259,false));
-    g.fillRoundedRectangle(juce::Rectangle<float>(561,164,156,95),12);
-    g.setColour(juce::Colour(0xffb0b0b0));g.setFont(flheat::FLStudioLookAndFeel::getFLFont(69,true));
-    g.drawText(getOversamplingShortTag(displayedOSMode),juce::Rectangle<float>(561,164,156,95),juce::Justification::centred,false);
-    if (displayedActivity > .01f && !bypassButton.getToggleState())
-        flheat::FLStudioLookAndFeel::drawHarmonicLED(g,{474,213},31,displayedActivity,displayedPolarity,false);
+    label (ptDriveLabelBounds, "DRIVE", driveKnob.getValue());
+    label (ptToneLabelBounds, "TONE", toneKnob.getValue());
+    paintHarmonicMeter (g);
 }

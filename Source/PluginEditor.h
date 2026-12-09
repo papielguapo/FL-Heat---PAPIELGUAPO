@@ -6,14 +6,7 @@
 #include "FLStudioLookAndFeel.h"
 #include <functional>
 
-/**
- * Custom Rotary Knob supporting all 6 skins (FL Studio, Pro Tools 1:1, Atari ST / Retro PC,
- * Ableton Live 12, Apple Logic Pro X, Steinberg Cubase 14):
- * - Right-click opens context menu (Skin selector, Oversampling 1x/2x/4x/8x, Window zoom)
- * - Double-click resets to 0.0
- * - Mouse wheel fine increments
- * - Ctrl/Shift fine velocity dragging
- */
+/** Bipolar Drive/Tone control, fine drag and context menu. */
 class FLHeatKnob : public juce::Slider
 {
 public:
@@ -96,15 +89,7 @@ private:
     bool driveKnob = false;
 };
 
-/**
- * 6-Skin Mode / Power Button:
- * - Skin 0 (FL Studio): "IND" / "LNK" pill button
- * - Skin 1 (Pro Tools 1:1): Square beveled Power Icon [⏻] button
- * - Skin 2 (Atari ST / Retro PC): GEM 3D beveled "[LNK]" / "[IND]" retro button
- * - Skin 3 (Ableton Live 12): Flat sharp rectangular "LNK" / "IND" button (Yellow active)
- * - Skin 4 (Apple Logic Pro X): Glowing metallic pill "LNK" / "IND" (Logic Blue active)
- * - Skin 5 (Steinberg Cubase 14): MixConsole rectangular LED slot "LNK" / "IND"
- */
+/** Linked/individual console switch. */
 class FLModePillButton : public juce::ToggleButton
 {
 public:
@@ -115,7 +100,7 @@ public:
     }
 
     std::function<void()> onRightClickMenu;
-    int skinStyle = flheat::kSkinFLStudio;
+    int skinStyle = flheat::kSkinMetal;
 
     void mouseDown (const juce::MouseEvent& e) override
     {
@@ -135,131 +120,21 @@ public:
         switch (skinStyle)
         {
             case flheat::kSkinMetal:
-                flheat::metal::button (g, getLocalBounds().toFloat(), getToggleState() ? "LNK" : "IND", getToggleState(), false);
+                flheat::metal::button (g, getLocalBounds().toFloat(), "LNK", getToggleState(), false);
                 return;
             case flheat::kSkinProTools:
                 paintProToolsPowerButton (g, shouldDrawButtonAsHighlighted);
-                return;
-            case flheat::kSkinAtariPC:
-                paintAtariModeButton (g, shouldDrawButtonAsHighlighted);
-                return;
-            case flheat::kSkinAbletonLive:
-                paintAbletonModeButton (g, shouldDrawButtonAsHighlighted);
-                return;
-            case flheat::kSkinLogicProX:
-                paintLogicModeButton (g, shouldDrawButtonAsHighlighted);
-                return;
-            case flheat::kSkinCubase:
-                paintCubaseModeButton (g, shouldDrawButtonAsHighlighted);
                 return;
             default:
                 break;
         }
 
-        const auto b = getLocalBounds().toFloat().reduced (0.5f);
-        const float h = b.getHeight();
-        const float scale = h / 16.0f;
-        const float corner = h * 0.45f;
-        const bool isLinked = getToggleState();
-
-        const juce::Colour bgCol = isLinked
-                                    ? flheat::FLStudioLookAndFeel::kAccentOrange.withAlpha (0.22f)
-                                    : flheat::FLStudioLookAndFeel::kRecessedPanel;
-        const juce::Colour borderCol = isLinked
-                                        ? flheat::FLStudioLookAndFeel::kAccentOrange
-                                        : (shouldDrawButtonAsHighlighted
-                                            ? flheat::FLStudioLookAndFeel::kTextSecondary
-                                            : flheat::FLStudioLookAndFeel::kRecessedBorder);
-
-        g.setColour (bgCol);
-        g.fillRoundedRectangle (b, corner);
-
-        g.setColour (borderCol);
-        g.drawRoundedRectangle (b, corner, std::max (1.0f, 1.0f * scale));
-
-        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (std::max (5.0f, h * 0.58f), true));
-        g.setColour (isLinked ? flheat::FLStudioLookAndFeel::kAccentOrange
-                              : flheat::FLStudioLookAndFeel::kTextSecondary);
-        g.drawFittedText (isLinked ? "LNK" : "IND", getLocalBounds(), juce::Justification::centred, 1);
+        paintProToolsPowerButton (g, shouldDrawButtonAsHighlighted);
     }
 
 private:
-    void paintAbletonModeButton (juce::Graphics& g, bool highlighted)
-    {
-        juce::ignoreUnused (highlighted);
-        const auto b = getLocalBounds();
-        const bool isLinked = getToggleState();
 
-        g.setColour (isLinked ? flheat::FLStudioLookAndFeel::kLiveYellow
-                              : juce::Colour (0xff262626));
-        g.fillRect (b);
 
-        g.setColour (flheat::FLStudioLookAndFeel::kLiveBorder);
-        g.drawRect (b, 1);
-
-        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (b.getHeight() * 0.58f, true));
-        g.setColour (isLinked ? juce::Colour (0xff161616) : flheat::FLStudioLookAndFeel::kLiveText);
-        g.drawFittedText (isLinked ? "LNK" : "IND", b, juce::Justification::centred, 1);
-    }
-
-    void paintLogicModeButton (juce::Graphics& g, bool highlighted)
-    {
-        juce::ignoreUnused (highlighted);
-        const auto b = getLocalBounds().toFloat().reduced (0.5f);
-        const bool isLinked = getToggleState();
-        const float corner = 3.0f;
-
-        g.setColour (isLinked ? flheat::FLStudioLookAndFeel::kLogicPowerBlue
-                              : juce::Colour (0xff1a1c20));
-        g.fillRoundedRectangle (b, corner);
-
-        g.setColour (isLinked ? flheat::FLStudioLookAndFeel::kLogicCyan
-                              : flheat::FLStudioLookAndFeel::kLogicCardBorder);
-        g.drawRoundedRectangle (b, corner, 1.0f);
-
-        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (b.getHeight() * 0.58f, true));
-        g.setColour (isLinked ? juce::Colours::white : flheat::FLStudioLookAndFeel::kTextSecondary);
-        g.drawFittedText (isLinked ? "LNK" : "IND", getLocalBounds(), juce::Justification::centred, 1);
-    }
-
-    void paintCubaseModeButton (juce::Graphics& g, bool highlighted)
-    {
-        juce::ignoreUnused (highlighted);
-        const auto b = getLocalBounds().toFloat().reduced (0.5f);
-        const bool isLinked = getToggleState();
-
-        g.setColour (isLinked ? flheat::FLStudioLookAndFeel::kCubaseBlue.withAlpha (0.28f)
-                              : flheat::FLStudioLookAndFeel::kCubasePanel);
-        g.fillRoundedRectangle (b, 2.0f);
-
-        g.setColour (isLinked ? flheat::FLStudioLookAndFeel::kCubaseBlue
-                              : flheat::FLStudioLookAndFeel::kCubaseBorder);
-        g.drawRoundedRectangle (b, 2.0f, 1.0f);
-
-        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (b.getHeight() * 0.58f, true));
-        g.setColour (isLinked ? flheat::FLStudioLookAndFeel::kCubaseBlue
-                              : flheat::FLStudioLookAndFeel::kTextSecondary);
-        g.drawFittedText (isLinked ? "LNK" : "IND", getLocalBounds(), juce::Justification::centred, 1);
-    }
-
-    void paintAtariModeButton (juce::Graphics& g, bool highlighted)
-    {
-        juce::ignoreUnused (highlighted);
-        const auto b = getLocalBounds();
-        const bool isLinked = getToggleState();
-
-        g.setColour (isLinked ? flheat::FLStudioLookAndFeel::kAtariBlack
-                              : flheat::FLStudioLookAndFeel::kAtariBeige);
-        g.fillRect (b);
-
-        g.setColour (flheat::FLStudioLookAndFeel::kAtariBlack);
-        g.drawRect (b, 1);
-
-        g.setFont (flheat::FLStudioLookAndFeel::getAtariFont (b.getHeight() * 0.62f, true));
-        g.setColour (isLinked ? flheat::FLStudioLookAndFeel::kAtariGreenCRT
-                              : flheat::FLStudioLookAndFeel::kAtariBlack);
-        g.drawFittedText (isLinked ? "LNK" : "IND", b, juce::Justification::centred, 1);
-    }
 
     void paintProToolsPowerButton (juce::Graphics& g, bool highlighted)
     {
@@ -310,7 +185,7 @@ private:
 };
 
 /**
- * 6-Skin Bypass Switch Button:
+ * Bypass Switch Button:
  * - Skin 0 (FL Studio): Bottom mixer bar "ACTIVE" / "BYPASS" switch.
  * - Skin 1 (Pro Tools 1:1): Top-right "OMITIR" beveled button.
  * - Skin 2 (Atari ST / Retro PC): GEM 3D beveled CRT "* ONLINE *" / "- BYPASS -" switch.
@@ -328,7 +203,7 @@ public:
     }
 
     std::function<void()> onRightClickMenu;
-    int skinStyle = flheat::kSkinFLStudio;
+    int skinStyle = flheat::kSkinMetal;
 
     void mouseDown (const juce::MouseEvent& e) override
     {
@@ -353,145 +228,16 @@ public:
             case flheat::kSkinProTools:
                 paintProToolsOmitirButton (g, shouldDrawButtonAsHighlighted);
                 return;
-            case flheat::kSkinAtariPC:
-                paintAtariBypassButton (g, shouldDrawButtonAsHighlighted);
-                return;
-            case flheat::kSkinAbletonLive:
-                paintAbletonBypassButton (g, shouldDrawButtonAsHighlighted);
-                return;
-            case flheat::kSkinLogicProX:
-                paintLogicBypassButton (g, shouldDrawButtonAsHighlighted);
-                return;
-            case flheat::kSkinCubase:
-                paintCubaseBypassButton (g, shouldDrawButtonAsHighlighted);
-                return;
             default:
                 break;
         }
 
-        const auto b = getLocalBounds().toFloat().reduced (0.8f);
-        const float h = b.getHeight();
-        const float scale = h / 22.0f;
-        const float corner = 3.5f * scale;
-
-        const bool isBypassed = getToggleState();
-        const bool isActive   = ! isBypassed;
-
-        juce::Colour fillCol = isActive
-                                ? juce::Colour (0xff2b332c)
-                                : flheat::FLStudioLookAndFeel::kButtonOff;
-        if (shouldDrawButtonAsHighlighted)
-            fillCol = fillCol.brighter (0.08f);
-
-        g.setColour (fillCol);
-        g.fillRoundedRectangle (b, corner);
-
-        const juce::Colour borderCol = isActive
-                                        ? flheat::FLStudioLookAndFeel::kAccentOrange.withAlpha (0.85f)
-                                        : flheat::FLStudioLookAndFeel::kRecessedBorder;
-        g.setColour (borderCol);
-        g.drawRoundedRectangle (b, corner, std::max (1.0f, 1.1f * scale));
-
-        const float ledW = std::max (3.0f, 3.8f * scale);
-        const float ledH = b.getHeight() * 0.48f;
-        const juce::Rectangle<float> ledRect (b.getX() + 6.0f * scale,
-                                              b.getCentreY() - ledH * 0.5f,
-                                              ledW,
-                                              ledH);
-
-        g.setColour (isActive ? flheat::FLStudioLookAndFeel::kAccentOrange
-                              : juce::Colour (0xff1c1f22));
-        g.fillRoundedRectangle (ledRect, ledW * 0.4f);
-
-        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (std::max (5.0f, h * 0.48f), true));
-        g.setColour (isActive ? flheat::FLStudioLookAndFeel::kTextHeader
-                              : flheat::FLStudioLookAndFeel::kTextSecondary);
-
-        auto textRect = b.withLeft (ledRect.getRight() + 2.0f * scale).toNearestInt();
-        g.drawFittedText (isActive ? "ACTIVE" : "BYPASS", textRect, juce::Justification::centred, 1);
+        paintProToolsOmitirButton (g, shouldDrawButtonAsHighlighted);
     }
 
 private:
-    void paintAbletonBypassButton (juce::Graphics& g, bool highlighted)
-    {
-        juce::ignoreUnused (highlighted);
-        const auto b = getLocalBounds();
-        const bool isActive = ! getToggleState();
 
-        g.setColour (isActive ? flheat::FLStudioLookAndFeel::kLiveYellow : juce::Colour (0xff262626));
-        g.fillRect (b);
-        g.setColour (flheat::FLStudioLookAndFeel::kLiveBorder);
-        g.drawRect (b, 1);
 
-        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (b.getHeight() * 0.50f, true));
-        g.setColour (isActive ? juce::Colour (0xff161616) : juce::Colour (0xff8c8c8c));
-        g.drawFittedText (isActive ? "DEVICE ON" : "BYPASSED", b, juce::Justification::centred, 1);
-    }
-
-    void paintLogicBypassButton (juce::Graphics& g, bool highlighted)
-    {
-        juce::ignoreUnused (highlighted);
-        const auto b = getLocalBounds().toFloat().reduced (0.8f);
-        const bool isActive = ! getToggleState();
-
-        juce::ColourGradient grad (isActive ? juce::Colour (0xff249aff) : juce::Colour (0xff282b30),
-                                   b.getX(), b.getY(),
-                                   isActive ? juce::Colour (0xff0c68c8) : juce::Colour (0xff1c1e22),
-                                   b.getX(), b.getBottom(),
-                                   false);
-        g.setGradientFill (grad);
-        g.fillRoundedRectangle (b, 4.0f);
-
-        g.setColour (isActive ? flheat::FLStudioLookAndFeel::kLogicCyan : flheat::FLStudioLookAndFeel::kLogicCardBorder);
-        g.drawRoundedRectangle (b, 4.0f, 1.0f);
-
-        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (b.getHeight() * 0.48f, true));
-        g.setColour (isActive ? juce::Colours::white : flheat::FLStudioLookAndFeel::kTextSecondary);
-        g.drawFittedText (isActive ? "ACTIVE" : "BYPASS", getLocalBounds(), juce::Justification::centred, 1);
-    }
-
-    void paintCubaseBypassButton (juce::Graphics& g, bool highlighted)
-    {
-        juce::ignoreUnused (highlighted);
-        const auto b = getLocalBounds().toFloat().reduced (0.8f);
-        const bool isActive = ! getToggleState();
-
-        g.setColour (flheat::FLStudioLookAndFeel::kCubasePanel);
-        g.fillRoundedRectangle (b, 2.0f);
-
-        g.setColour (isActive ? flheat::FLStudioLookAndFeel::kCubaseOrange : flheat::FLStudioLookAndFeel::kCubaseBorder);
-        g.drawRoundedRectangle (b, 2.0f, 1.0f);
-
-        // Cubase top horizontal LED bar inside switch
-        const juce::Rectangle<float> topLed (b.getX() + 4.0f, b.getY() + 2.5f, b.getWidth() - 8.0f, 2.5f);
-        g.setColour (isActive ? flheat::FLStudioLookAndFeel::kCubaseOrange : juce::Colour (0xff262b32));
-        g.fillRect (topLed);
-
-        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (b.getHeight() * 0.46f, true));
-        g.setColour (isActive ? flheat::FLStudioLookAndFeel::kTextHeader : flheat::FLStudioLookAndFeel::kTextSecondary);
-        g.drawFittedText (isActive ? "ACTIVE" : "BYPASS",
-                          getLocalBounds().withTrimmedTop (3),
-                          juce::Justification::centred,
-                          1);
-    }
-
-    void paintAtariBypassButton (juce::Graphics& g, bool highlighted)
-    {
-        juce::ignoreUnused (highlighted);
-        const auto b = getLocalBounds();
-        const bool isBypassed = getToggleState();
-        const bool isActive = ! isBypassed;
-
-        g.setColour (flheat::FLStudioLookAndFeel::kAtariBlack);
-        g.fillRect (b);
-
-        g.setColour (isActive ? flheat::FLStudioLookAndFeel::kAtariGreenCRT
-                              : flheat::FLStudioLookAndFeel::kAtariAmberCRT);
-        g.drawRect (b.reduced (1), 1);
-
-        g.setFont (flheat::FLStudioLookAndFeel::getAtariFont (b.getHeight() * 0.54f, true));
-        g.drawFittedText (isActive ? "* ONLINE *" : "- BYPASS -", b, juce::Justification::centred, 1);
-    }
 
     void paintProToolsOmitirButton (juce::Graphics& g, bool highlighted)
     {
@@ -545,7 +291,7 @@ public:
     static constexpr int kDesignWidth  = 130;
     static constexpr int kDesignHeight = 290;
 
-    // Always-open compact size, preserving the reference aspect ratio.
+    // Default compact size; subsequent openings restore the saved dimensions.
     static constexpr int kBaseWidth  = 130;
     static constexpr int kBaseHeight = 244;
     static constexpr int kMinWidth   = 118;
@@ -565,13 +311,10 @@ private:
     void timerCallback() override;
     void syncSkinState();
     void showContextMenu();
+    bool displayedEngine = false;
+    void paintHarmonicMeter (juce::Graphics& g);
     void paintMetalSkin (juce::Graphics& g);
-    void paintFLStudioSkin (juce::Graphics& g);
     void paintProToolsSkin (juce::Graphics& g);
-    void paintAtariPCSkin (juce::Graphics& g);
-    void paintAbletonLiveSkin (juce::Graphics& g);
-    void paintLogicProSkin (juce::Graphics& g);
-    void paintCubaseSkin (juce::Graphics& g);
     static juce::String formatSignedValue (double value);
     static const char* getOversamplingShortTag (int osMode) noexcept;
 
@@ -613,7 +356,7 @@ private:
 
     float displayedActivity = 0.0f;
     float displayedPolarity = 0.0f;
-    int   currentSkinStyle  = flheat::kSkinFLStudio;
+    int   currentSkinStyle  = flheat::kSkinMetal;
     int   displayedOSMode   = 2;
 
     float logicalScale = 1.0f;

@@ -16,6 +16,7 @@ struct SharedHeatBus
     std::atomic<float> sharedDrive   { 0.0f };
     std::atomic<float> sharedTone    { 0.0f };
     std::atomic<bool>  sharedBypass  { false };
+    std::atomic<int>   sharedEngine { 0 };
     std::atomic<int>   sharedOS      { 2 }; // Default 4x
     std::atomic<uint64_t> revision   { 1 };
 };
@@ -31,6 +32,7 @@ public:
     static constexpr const char* kParamBypass = "bypass";
     static constexpr const char* kParamLink   = "link";
     static constexpr const char* kParamSkin   = "skin";
+    static constexpr const char* kParamEngine = "engine";
     static constexpr const char* kParamOS     = "oversampling";
 
     FLHeatAudioProcessor();
@@ -72,6 +74,8 @@ public:
 
     bool isLinkedMode() const noexcept;
 
+    bool isHarmonix() const noexcept;
+    void setHarmonix (bool enabled) noexcept;
     int getSkinIndex() const noexcept;
     void setSkinIndex (int newSkinIdx) noexcept;
     void cycleSkin() noexcept;
@@ -109,6 +113,7 @@ private:
     std::atomic<float>* bypassParam = nullptr;
     std::atomic<float>* linkParam   = nullptr;
     std::atomic<float>* skinParam   = nullptr;
+    std::atomic<float>* engineParam = nullptr;
     std::atomic<float>* osParam     = nullptr;
 
     std::atomic<bool> isSyncingFromSharedBus { false };
