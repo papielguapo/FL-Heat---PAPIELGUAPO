@@ -1,393 +1,377 @@
-spectrum os=0 drive=-10 H2=-295.833 dBFS
-spectrum os=0 drive=-10 H3=7.9797 dBFS
-spectrum os=0 drive=-10 H4=-289.145 dBFS
-spectrum os=0 drive=-10 H5=5.97975 dBFS
-spectrum os=0 drive=-10 H6=-285.255 dBFS
-spectrum os=0 drive=-10 H7=3.97979 dBFS
-spectrum os=0 drive=-10 H8=-285.565 dBFS
-spectrum os=0 drive=-10 H9=1.97982 dBFS
-spectrum os=0 drive=-10 H10=-281.916 dBFS
-spectrum os=0 drive=-10 H11=-0.0201613 dBFS
-spectrum os=0 drive=-10 H12=-278.897 dBFS
-spectrum os=0 drive=-10 H13=-2.02015 dBFS
-spectrum os=0 drive=-10 H14=-291.959 dBFS
-spectrum os=0 drive=-10 H15=-4.02016 dBFS
-spectrum os=0 drive=-10 H16=-286.035 dBFS
-spectrum os=0 drive=-10 H17=-6.02019 dBFS
-spectrum os=0 drive=-10 H18=-296.876 dBFS
-spectrum os=0 drive=-10 H19=-8.02025 dBFS
-spectrum os=0 drive=-10 H20=-281.637 dBFS
-spectrum os=0 drive=-10 H21=-10.0203 dBFS
-spectrum os=0 drive=-10 H22=-274.087 dBFS
-spectrum os=0 drive=-10 H23=-12.0205 dBFS
-spectrum os=0 drive=-10 H24=-272.17 dBFS
-spectrum os=0 drive=-10 H25=-14.0206 dBFS
+spectrum os=0 drive=-10 H2=-194.649 dBFS
+spectrum os=0 drive=-10 H3=-106.286 dBFS
+spectrum os=0 drive=-10 H4=-188.49 dBFS
+spectrum os=0 drive=-10 H5=-106.319 dBFS
+spectrum os=0 drive=-10 H6=-202.049 dBFS
+spectrum os=0 drive=-10 H7=-106.38 dBFS
+spectrum os=0 drive=-10 H8=-194.219 dBFS
+spectrum os=0 drive=-10 H9=-106.443 dBFS
+spectrum os=0 drive=-10 H10=-186.82 dBFS
+spectrum os=0 drive=-10 H11=-106.489 dBFS
+spectrum os=0 drive=-10 H12=-181.718 dBFS
+spectrum os=0 drive=-10 H13=-106.519 dBFS
+spectrum os=0 drive=-10 H14=-183.455 dBFS
+spectrum os=0 drive=-10 H15=-106.31 dBFS
+spectrum os=0 drive=-10 H16=-189.652 dBFS
+spectrum os=0 drive=-10 H17=-102.243 dBFS
+spectrum os=0 drive=-10 H18=-188.661 dBFS
+spectrum os=0 drive=-10 H19=-85.2706 dBFS
+spectrum os=0 drive=-10 H20=-191.733 dBFS
+spectrum os=0 drive=-10 H21=-61.9724 dBFS
+spectrum os=0 drive=-10 H22=-195.824 dBFS
+spectrum os=0 drive=-10 H23=-38.0177 dBFS
+spectrum os=0 drive=-10 H24=-187.257 dBFS
+spectrum os=0 drive=-10 H25=-14.0205 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
-spectrum os=0 drive=10 H2=7.97968 dBFS
-spectrum os=0 drive=10 H3=-184.561 dBFS
-spectrum os=0 drive=10 H4=5.97972 dBFS
-spectrum os=0 drive=10 H5=-180.956 dBFS
-spectrum os=0 drive=10 H6=3.97977 dBFS
-spectrum os=0 drive=10 H7=-173.103 dBFS
-spectrum os=0 drive=10 H8=1.9798 dBFS
-spectrum os=0 drive=10 H9=-182.678 dBFS
-spectrum os=0 drive=10 H10=-0.020172 dBFS
-spectrum os=0 drive=10 H11=-171.121 dBFS
-spectrum os=0 drive=10 H12=-2.02016 dBFS
-spectrum os=0 drive=10 H13=-177.588 dBFS
-spectrum os=0 drive=10 H14=-4.02015 dBFS
-spectrum os=0 drive=10 H15=-166.455 dBFS
-spectrum os=0 drive=10 H16=-6.02017 dBFS
-spectrum os=0 drive=10 H17=-170.093 dBFS
-spectrum os=0 drive=10 H18=-8.0202 dBFS
-spectrum os=0 drive=10 H19=-175.208 dBFS
-spectrum os=0 drive=10 H20=-10.0203 dBFS
-spectrum os=0 drive=10 H21=-166.856 dBFS
-spectrum os=0 drive=10 H22=-12.0204 dBFS
-spectrum os=0 drive=10 H23=-169.641 dBFS
+spectrum os=0 drive=10 H2=-106.631 dBFS
+spectrum os=0 drive=10 H3=-182.111 dBFS
+spectrum os=0 drive=10 H4=-106.635 dBFS
+spectrum os=0 drive=10 H5=-180.794 dBFS
+spectrum os=0 drive=10 H6=-106.647 dBFS
+spectrum os=0 drive=10 H7=-192.043 dBFS
+spectrum os=0 drive=10 H8=-106.668 dBFS
+spectrum os=0 drive=10 H9=-197.567 dBFS
+spectrum os=0 drive=10 H10=-106.69 dBFS
+spectrum os=0 drive=10 H11=-188.082 dBFS
+spectrum os=0 drive=10 H12=-106.718 dBFS
+spectrum os=0 drive=10 H13=-191.504 dBFS
+spectrum os=0 drive=10 H14=-106.43 dBFS
+spectrum os=0 drive=10 H15=-184.893 dBFS
+spectrum os=0 drive=10 H16=-102.223 dBFS
+spectrum os=0 drive=10 H17=-180.573 dBFS
+spectrum os=0 drive=10 H18=-85.2569 dBFS
+spectrum os=0 drive=10 H19=-194.282 dBFS
+spectrum os=0 drive=10 H20=-61.9708 dBFS
+spectrum os=0 drive=10 H21=-200.003 dBFS
+spectrum os=0 drive=10 H22=-38.0176 dBFS
+spectrum os=0 drive=10 H23=-188.281 dBFS
 spectrum os=0 drive=10 H24=-14.0205 dBFS
-spectrum os=0 drive=10 H25=-172.28 dBFS
+spectrum os=0 drive=10 H25=-200.229 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
 PASS Digital silence stays exactly silent
-spectrum os=1 drive=-10 H2=-300 dBFS
-spectrum os=1 drive=-10 H3=7.97501 dBFS
-spectrum os=1 drive=-10 H4=-292.059 dBFS
-spectrum os=1 drive=-10 H5=5.97435 dBFS
-spectrum os=1 drive=-10 H6=-286.985 dBFS
-spectrum os=1 drive=-10 H7=3.97377 dBFS
-spectrum os=1 drive=-10 H8=-288.364 dBFS
-spectrum os=1 drive=-10 H9=1.9733 dBFS
-spectrum os=1 drive=-10 H10=-282.457 dBFS
-spectrum os=1 drive=-10 H11=-0.0270223 dBFS
-spectrum os=1 drive=-10 H12=-283.391 dBFS
-spectrum os=1 drive=-10 H13=-2.02718 dBFS
-spectrum os=1 drive=-10 H14=-293.119 dBFS
-spectrum os=1 drive=-10 H15=-4.02712 dBFS
-spectrum os=1 drive=-10 H16=-277.514 dBFS
-spectrum os=1 drive=-10 H17=-6.02681 dBFS
-spectrum os=1 drive=-10 H18=-285.585 dBFS
-spectrum os=1 drive=-10 H19=-8.02618 dBFS
-spectrum os=1 drive=-10 H20=-300 dBFS
-spectrum os=1 drive=-10 H21=-10.0252 dBFS
-spectrum os=1 drive=-10 H22=-276.021 dBFS
-spectrum os=1 drive=-10 H23=-12.0237 dBFS
-spectrum os=1 drive=-10 H24=-276.157 dBFS
-spectrum os=1 drive=-10 H25=-14.0217 dBFS
+spectrum os=1 drive=-10 H2=-189.993 dBFS
+spectrum os=1 drive=-10 H3=-82.2105 dBFS
+spectrum os=1 drive=-10 H4=-180.993 dBFS
+spectrum os=1 drive=-10 H5=-82.2732 dBFS
+spectrum os=1 drive=-10 H6=-185.941 dBFS
+spectrum os=1 drive=-10 H7=-82.3714 dBFS
+spectrum os=1 drive=-10 H8=-188.009 dBFS
+spectrum os=1 drive=-10 H9=-82.5046 dBFS
+spectrum os=1 drive=-10 H10=-188.432 dBFS
+spectrum os=1 drive=-10 H11=-82.6623 dBFS
+spectrum os=1 drive=-10 H12=-189.284 dBFS
+spectrum os=1 drive=-10 H13=-82.8326 dBFS
+spectrum os=1 drive=-10 H14=-193.521 dBFS
+spectrum os=1 drive=-10 H15=-83.0326 dBFS
+spectrum os=1 drive=-10 H16=-186 dBFS
+spectrum os=1 drive=-10 H17=-83.6008 dBFS
+spectrum os=1 drive=-10 H18=-189.093 dBFS
+spectrum os=1 drive=-10 H19=-95.1202 dBFS
+spectrum os=1 drive=-10 H20=-181.576 dBFS
+spectrum os=1 drive=-10 H21=-62.7711 dBFS
+spectrum os=1 drive=-10 H22=-181.585 dBFS
+spectrum os=1 drive=-10 H23=-38.0635 dBFS
+spectrum os=1 drive=-10 H24=-179.259 dBFS
+spectrum os=1 drive=-10 H25=-14.0218 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
-spectrum os=1 drive=10 H2=7.97949 dBFS
-spectrum os=1 drive=10 H3=-152.916 dBFS
-spectrum os=1 drive=10 H4=5.97951 dBFS
-spectrum os=1 drive=10 H5=-149.623 dBFS
-spectrum os=1 drive=10 H6=3.97952 dBFS
-spectrum os=1 drive=10 H7=-157.972 dBFS
-spectrum os=1 drive=10 H8=1.97953 dBFS
-spectrum os=1 drive=10 H9=-158.942 dBFS
-spectrum os=1 drive=10 H10=-0.0204657 dBFS
-spectrum os=1 drive=10 H11=-164.446 dBFS
-spectrum os=1 drive=10 H12=-2.02047 dBFS
-spectrum os=1 drive=10 H13=-160.936 dBFS
-spectrum os=1 drive=10 H14=-4.02047 dBFS
-spectrum os=1 drive=10 H15=-158.317 dBFS
-spectrum os=1 drive=10 H16=-6.02049 dBFS
-spectrum os=1 drive=10 H17=-161.464 dBFS
-spectrum os=1 drive=10 H18=-8.02051 dBFS
-spectrum os=1 drive=10 H19=-161.246 dBFS
-spectrum os=1 drive=10 H20=-10.0205 dBFS
-spectrum os=1 drive=10 H21=-159.076 dBFS
-spectrum os=1 drive=10 H22=-12.0206 dBFS
-spectrum os=1 drive=10 H23=-164.08 dBFS
+spectrum os=1 drive=10 H2=-116.74 dBFS
+spectrum os=1 drive=10 H3=-164.715 dBFS
+spectrum os=1 drive=10 H4=-116.423 dBFS
+spectrum os=1 drive=10 H5=-166.79 dBFS
+spectrum os=1 drive=10 H6=-116.24 dBFS
+spectrum os=1 drive=10 H7=-173.254 dBFS
+spectrum os=1 drive=10 H8=-116.381 dBFS
+spectrum os=1 drive=10 H9=-181.101 dBFS
+spectrum os=1 drive=10 H10=-116.509 dBFS
+spectrum os=1 drive=10 H11=-176.203 dBFS
+spectrum os=1 drive=10 H12=-116.423 dBFS
+spectrum os=1 drive=10 H13=-187.877 dBFS
+spectrum os=1 drive=10 H14=-115.556 dBFS
+spectrum os=1 drive=10 H15=-174.109 dBFS
+spectrum os=1 drive=10 H16=-106.781 dBFS
+spectrum os=1 drive=10 H17=-168.989 dBFS
+spectrum os=1 drive=10 H18=-85.7833 dBFS
+spectrum os=1 drive=10 H19=-170.128 dBFS
+spectrum os=1 drive=10 H20=-62.0061 dBFS
+spectrum os=1 drive=10 H21=-179.682 dBFS
+spectrum os=1 drive=10 H22=-38.0197 dBFS
+spectrum os=1 drive=10 H23=-177.284 dBFS
 spectrum os=1 drive=10 H24=-14.0206 dBFS
-spectrum os=1 drive=10 H25=-163.661 dBFS
+spectrum os=1 drive=10 H25=-179.046 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
 PASS Digital silence stays exactly silent
 spectrum os=2 drive=-10 H2=-300 dBFS
-spectrum os=2 drive=-10 H3=7.96361 dBFS
-spectrum os=2 drive=-10 H4=-294.567 dBFS
-spectrum os=2 drive=-10 H5=5.96123 dBFS
-spectrum os=2 drive=-10 H6=-288.842 dBFS
-spectrum os=2 drive=-10 H7=3.95917 dBFS
-spectrum os=2 drive=-10 H8=-289.257 dBFS
-spectrum os=2 drive=-10 H9=1.95752 dBFS
-spectrum os=2 drive=-10 H10=-283.612 dBFS
-spectrum os=2 drive=-10 H11=-0.0436338 dBFS
-spectrum os=2 drive=-10 H12=-286.222 dBFS
-spectrum os=2 drive=-10 H13=-2.04416 dBFS
+spectrum os=2 drive=-10 H3=-70.9363 dBFS
+spectrum os=2 drive=-10 H4=-300 dBFS
+spectrum os=2 drive=-10 H5=-71.0126 dBFS
+spectrum os=2 drive=-10 H6=-300 dBFS
+spectrum os=2 drive=-10 H7=-71.1222 dBFS
+spectrum os=2 drive=-10 H8=-300 dBFS
+spectrum os=2 drive=-10 H9=-71.2675 dBFS
+spectrum os=2 drive=-10 H10=-300 dBFS
+spectrum os=2 drive=-10 H11=-71.4452 dBFS
+spectrum os=2 drive=-10 H12=-300 dBFS
+spectrum os=2 drive=-10 H13=-71.6472 dBFS
 spectrum os=2 drive=-10 H14=-300 dBFS
-spectrum os=2 drive=-10 H15=-4.04394 dBFS
-spectrum os=2 drive=-10 H16=-275.543 dBFS
-spectrum os=2 drive=-10 H17=-6.0428 dBFS
-spectrum os=2 drive=-10 H18=-284.391 dBFS
-spectrum os=2 drive=-10 H19=-8.04056 dBFS
-spectrum os=2 drive=-10 H20=-288.313 dBFS
-spectrum os=2 drive=-10 H21=-10.037 dBFS
-spectrum os=2 drive=-10 H22=-276.64 dBFS
-spectrum os=2 drive=-10 H23=-12.0318 dBFS
-spectrum os=2 drive=-10 H24=-279.508 dBFS
-spectrum os=2 drive=-10 H25=-14.0247 dBFS
+spectrum os=2 drive=-10 H15=-71.8737 dBFS
+spectrum os=2 drive=-10 H16=-299.271 dBFS
+spectrum os=2 drive=-10 H17=-72.2175 dBFS
+spectrum os=2 drive=-10 H18=-296.208 dBFS
+spectrum os=2 drive=-10 H19=-74.3814 dBFS
+spectrum os=2 drive=-10 H20=-300 dBFS
+spectrum os=2 drive=-10 H21=-65.0502 dBFS
+spectrum os=2 drive=-10 H22=-300 dBFS
+spectrum os=2 drive=-10 H23=-38.1738 dBFS
+spectrum os=2 drive=-10 H24=-295.847 dBFS
+spectrum os=2 drive=-10 H25=-14.025 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
-spectrum os=2 drive=10 H2=7.97626 dBFS
-spectrum os=2 drive=10 H3=-152.991 dBFS
-spectrum os=2 drive=10 H4=5.97573 dBFS
-spectrum os=2 drive=10 H5=-150.652 dBFS
-spectrum os=2 drive=10 H6=3.97526 dBFS
-spectrum os=2 drive=10 H7=-161.113 dBFS
-spectrum os=2 drive=10 H8=1.97487 dBFS
-spectrum os=2 drive=10 H9=-151.901 dBFS
-spectrum os=2 drive=10 H10=-0.0254206 dBFS
-spectrum os=2 drive=10 H11=-157.653 dBFS
-spectrum os=2 drive=10 H12=-2.02558 dBFS
-spectrum os=2 drive=10 H13=-161.835 dBFS
-spectrum os=2 drive=10 H14=-4.02558 dBFS
-spectrum os=2 drive=10 H15=-154.153 dBFS
-spectrum os=2 drive=10 H16=-6.02538 dBFS
-spectrum os=2 drive=10 H17=-157.514 dBFS
-spectrum os=2 drive=10 H18=-8.02494 dBFS
-spectrum os=2 drive=10 H19=-159.634 dBFS
-spectrum os=2 drive=10 H20=-10.0242 dBFS
-spectrum os=2 drive=10 H21=-161.722 dBFS
-spectrum os=2 drive=10 H22=-12.0231 dBFS
-spectrum os=2 drive=10 H23=-159.241 dBFS
+spectrum os=2 drive=10 H2=-84.8839 dBFS
+spectrum os=2 drive=10 H3=-167.411 dBFS
+spectrum os=2 drive=10 H4=-84.9178 dBFS
+spectrum os=2 drive=10 H5=-166.189 dBFS
+spectrum os=2 drive=10 H6=-84.9761 dBFS
+spectrum os=2 drive=10 H7=-172.598 dBFS
+spectrum os=2 drive=10 H8=-85.0585 dBFS
+spectrum os=2 drive=10 H9=-173.185 dBFS
+spectrum os=2 drive=10 H10=-85.1628 dBFS
+spectrum os=2 drive=10 H11=-175.122 dBFS
+spectrum os=2 drive=10 H12=-85.2883 dBFS
+spectrum os=2 drive=10 H13=-172.277 dBFS
+spectrum os=2 drive=10 H14=-85.4573 dBFS
+spectrum os=2 drive=10 H15=-177.502 dBFS
+spectrum os=2 drive=10 H16=-86.1251 dBFS
+spectrum os=2 drive=10 H17=-174.357 dBFS
+spectrum os=2 drive=10 H18=-116.303 dBFS
+spectrum os=2 drive=10 H19=-172.502 dBFS
+spectrum os=2 drive=10 H20=-62.592 dBFS
+spectrum os=2 drive=10 H21=-166.774 dBFS
+spectrum os=2 drive=10 H22=-38.0539 dBFS
+spectrum os=2 drive=10 H23=-173.517 dBFS
 spectrum os=2 drive=10 H24=-14.0216 dBFS
-spectrum os=2 drive=10 H25=-165.471 dBFS
+spectrum os=2 drive=10 H25=-174.306 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
 PASS Digital silence stays exactly silent
-spectrum os=3 drive=-10 H2=-151.822 dBFS
-spectrum os=3 drive=-10 H3=7.95004 dBFS
-spectrum os=3 drive=-10 H4=-161.567 dBFS
-spectrum os=3 drive=-10 H5=5.94558 dBFS
-spectrum os=3 drive=-10 H6=-178.919 dBFS
-spectrum os=3 drive=-10 H7=3.94167 dBFS
-spectrum os=3 drive=-10 H8=-167.832 dBFS
-spectrum os=3 drive=-10 H9=1.93843 dBFS
-spectrum os=3 drive=-10 H10=-169.073 dBFS
-spectrum os=3 drive=-10 H11=-0.0639425 dBFS
-spectrum os=3 drive=-10 H12=-165.689 dBFS
-spectrum os=3 drive=-10 H13=-2.06523 dBFS
-spectrum os=3 drive=-10 H14=-163.569 dBFS
-spectrum os=3 drive=-10 H15=-4.06516 dBFS
-spectrum os=3 drive=-10 H16=-163.165 dBFS
-spectrum os=3 drive=-10 H17=-6.06339 dBFS
-spectrum os=3 drive=-10 H18=-161.365 dBFS
-spectrum os=3 drive=-10 H19=-8.0595 dBFS
-spectrum os=3 drive=-10 H20=-165.198 dBFS
-spectrum os=3 drive=-10 H21=-10.053 dBFS
-spectrum os=3 drive=-10 H22=-164.818 dBFS
-spectrum os=3 drive=-10 H23=-12.0432 dBFS
-spectrum os=3 drive=-10 H24=-161.327 dBFS
-spectrum os=3 drive=-10 H25=-14.0294 dBFS
+spectrum os=3 drive=-10 H2=-200.851 dBFS
+spectrum os=3 drive=-10 H3=-66.5029 dBFS
+spectrum os=3 drive=-10 H4=-187.147 dBFS
+spectrum os=3 drive=-10 H5=-66.5201 dBFS
+spectrum os=3 drive=-10 H6=-179.732 dBFS
+spectrum os=3 drive=-10 H7=-66.5457 dBFS
+spectrum os=3 drive=-10 H8=-178.578 dBFS
+spectrum os=3 drive=-10 H9=-66.5819 dBFS
+spectrum os=3 drive=-10 H10=-178.827 dBFS
+spectrum os=3 drive=-10 H11=-66.6265 dBFS
+spectrum os=3 drive=-10 H12=-190.066 dBFS
+spectrum os=3 drive=-10 H13=-66.6783 dBFS
+spectrum os=3 drive=-10 H14=-186.105 dBFS
+spectrum os=3 drive=-10 H15=-66.7406 dBFS
+spectrum os=3 drive=-10 H16=-185.64 dBFS
+spectrum os=3 drive=-10 H17=-66.8638 dBFS
+spectrum os=3 drive=-10 H18=-186.374 dBFS
+spectrum os=3 drive=-10 H19=-67.8951 dBFS
+spectrum os=3 drive=-10 H20=-178.95 dBFS
+spectrum os=3 drive=-10 H21=-69.2596 dBFS
+spectrum os=3 drive=-10 H22=-182.183 dBFS
+spectrum os=3 drive=-10 H23=-38.3237 dBFS
+spectrum os=3 drive=-10 H24=-178.967 dBFS
+spectrum os=3 drive=-10 H25=-14.0295 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
-spectrum os=3 drive=10 H2=7.97458 dBFS
-spectrum os=3 drive=10 H3=-143.596 dBFS
-spectrum os=3 drive=10 H4=5.97376 dBFS
-spectrum os=3 drive=10 H5=-154.249 dBFS
-spectrum os=3 drive=10 H6=3.97302 dBFS
-spectrum os=3 drive=10 H7=-154.934 dBFS
-spectrum os=3 drive=10 H8=1.97241 dBFS
-spectrum os=3 drive=10 H9=-156.899 dBFS
-spectrum os=3 drive=10 H10=-0.0280473 dBFS
-spectrum os=3 drive=10 H11=-155.688 dBFS
-spectrum os=3 drive=10 H12=-2.02832 dBFS
-spectrum os=3 drive=10 H13=-162.6 dBFS
-spectrum os=3 drive=10 H14=-4.02835 dBFS
-spectrum os=3 drive=10 H15=-157.069 dBFS
-spectrum os=3 drive=10 H16=-6.02809 dBFS
-spectrum os=3 drive=10 H17=-169.173 dBFS
-spectrum os=3 drive=10 H18=-8.02745 dBFS
-spectrum os=3 drive=10 H19=-175.249 dBFS
-spectrum os=3 drive=10 H20=-10.0263 dBFS
-spectrum os=3 drive=10 H21=-159.631 dBFS
-spectrum os=3 drive=10 H22=-12.0247 dBFS
-spectrum os=3 drive=10 H23=-167.982 dBFS
+spectrum os=3 drive=10 H2=-81.74 dBFS
+spectrum os=3 drive=10 H3=-167.64 dBFS
+spectrum os=3 drive=10 H4=-81.744 dBFS
+spectrum os=3 drive=10 H5=-169.317 dBFS
+spectrum os=3 drive=10 H6=-81.7597 dBFS
+spectrum os=3 drive=10 H7=-171.486 dBFS
+spectrum os=3 drive=10 H8=-81.7818 dBFS
+spectrum os=3 drive=10 H9=-166.94 dBFS
+spectrum os=3 drive=10 H10=-81.8062 dBFS
+spectrum os=3 drive=10 H11=-175.392 dBFS
+spectrum os=3 drive=10 H12=-81.8392 dBFS
+spectrum os=3 drive=10 H13=-179.442 dBFS
+spectrum os=3 drive=10 H14=-81.8976 dBFS
+spectrum os=3 drive=10 H15=-169.696 dBFS
+spectrum os=3 drive=10 H16=-82.2699 dBFS
+spectrum os=3 drive=10 H17=-172.947 dBFS
+spectrum os=3 drive=10 H18=-90.5533 dBFS
+spectrum os=3 drive=10 H19=-188.294 dBFS
+spectrum os=3 drive=10 H20=-62.9334 dBFS
+spectrum os=3 drive=10 H21=-171.539 dBFS
+spectrum os=3 drive=10 H22=-38.0735 dBFS
+spectrum os=3 drive=10 H23=-169.384 dBFS
 spectrum os=3 drive=10 H24=-14.0222 dBFS
-spectrum os=3 drive=10 H25=-164.246 dBFS
+spectrum os=3 drive=10 H25=-175.77 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
 PASS Digital silence stays exactly silent
-PASS Harmonic energy increases with Drive
-PASS Harmonic energy increases with Drive
-PASS Harmonic energy increases with Drive
-PASS Harmonic energy increases with Drive
-PASS Harmonic energy increases with Drive
-PASS Harmonic energy increases with Drive
-PASS Harmonic energy increases with Drive
-PASS Harmonic energy increases with Drive
-PASS Harmonic energy increases with Drive
-PASS Harmonic energy increases with Drive
-PASS Harmonic energy increases with Drive
-PASS Harmonic energy increases with Drive
-PASS Harmonic energy increases with Drive
-PASS Harmonic energy increases with Drive
-PASS Harmonic energy increases with Drive
-PASS Harmonic energy increases with Drive
-PASS Harmonic energy increases with Drive
-PASS Harmonic energy increases with Drive
-PASS Harmonic energy increases with Drive
-PASS Harmonic energy increases with Drive
-PASS Harmonic energy increases with Drive
-PASS Harmonic energy increases with Drive
-PASS Low Drive introduces only the first selected harmonic
-stage middle active=0.0997279 waiting=1.3787e-07
-PASS Higher orders enter at successive Drive thresholds
-PASS Successive harmonics retain descending volume steps at full Drive
-PASS Low Drive introduces only the first selected harmonic
-stage middle active=0.0997559 waiting=3.83488e-08
-PASS Higher orders enter at successive Drive thresholds
-PASS Successive harmonics retain descending volume steps at full Drive
-stage=1 sign=-1 target=-7.99653 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-waiting residual=-140.134 dBc
-PASS Following harmonic remains at least 80 dB below the active stage
-stage=2 sign=-1 target=-9.99632 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-waiting residual=-137.112 dBc
-PASS Following harmonic remains at least 80 dB below the active stage
-stage=3 sign=-1 target=-11.996 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-waiting residual=-134.799 dBc
-PASS Following harmonic remains at least 80 dB below the active stage
-stage=4 sign=-1 target=-13.9957 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-waiting residual=-122.32 dBc
-PASS Following harmonic remains at least 80 dB below the active stage
-stage=5 sign=-1 target=-15.9954 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-waiting residual=-113.643 dBc
-PASS Following harmonic remains at least 80 dB below the active stage
-stage=6 sign=-1 target=-17.9951 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-waiting residual=-107.921 dBc
-PASS Following harmonic remains at least 80 dB below the active stage
-stage=7 sign=-1 target=-19.9949 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-waiting residual=-103.32 dBc
-PASS Following harmonic remains at least 80 dB below the active stage
-stage=8 sign=-1 target=-21.9947 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-waiting residual=-99.1855 dBc
-PASS Following harmonic remains at least 80 dB below the active stage
-stage=9 sign=-1 target=-23.9945 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-waiting residual=-95.4267 dBc
-PASS Following harmonic remains at least 80 dB below the active stage
-stage=10 sign=-1 target=-25.9943 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-waiting residual=-92.0493 dBc
-PASS Following harmonic remains at least 80 dB below the active stage
-stage=11 sign=-1 target=-27.9942 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-waiting residual=-89.1357 dBc
-PASS Following harmonic remains at least 80 dB below the active stage
-stage=12 sign=-1 target=-29.9942 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-PASS Highest harmonic reaches -8 dBc at maximum Drive
-PASS Adjacent selected harmonics remain two dB apart
-PASS Adjacent selected harmonics remain two dB apart
-PASS Adjacent selected harmonics remain two dB apart
-PASS Adjacent selected harmonics remain two dB apart
-PASS Adjacent selected harmonics remain two dB apart
-PASS Adjacent selected harmonics remain two dB apart
-PASS Adjacent selected harmonics remain two dB apart
-PASS Adjacent selected harmonics remain two dB apart
-PASS Adjacent selected harmonics remain two dB apart
-PASS Adjacent selected harmonics remain two dB apart
-PASS Adjacent selected harmonics remain two dB apart
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
-stage=1 sign=1 target=-7.99664 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-waiting residual=-145.453 dBc
-PASS Following harmonic remains at least 80 dB below the active stage
+PASS First harmonic rises alone through its initial ramp
+PASS Next harmonic waits until first ramp completes
+floor sign=-1 level=-125.306 dBc
+PASS First harmonic starts near -125 dBc
+PASS First harmonic rises alone through its initial ramp
+PASS Next harmonic waits until first ramp completes
+PASS First harmonic rises alone through its initial ramp
+PASS Next harmonic waits until first ramp completes
+PASS First harmonic rises alone through its initial ramp
+PASS Next harmonic waits until first ramp completes
+PASS First harmonic rises alone through its initial ramp
+PASS Next harmonic waits until first ramp completes
+PASS First harmonic rises alone through its initial ramp
+PASS Next harmonic waits until first ramp completes
+PASS Previous leader falls while next harmonic rises
+PASS Next leader rises during the handoff
+stage=1 sign=-1 target=-9.99662 dBc
+PASS New leader lands at -10 dBc
+PASS Unintroduced harmonic stays at least 80 dB below leader
+stage=2 sign=-1 target=-9.99673 dBc
+PASS New leader lands at -10 dBc
+staircase gap=24.0286 dB
+PASS Previous harmonic sits 24 dB below the new leader
+PASS Unintroduced harmonic stays at least 80 dB below leader
+stage=3 sign=-1 target=-9.99684 dBc
+PASS New leader lands at -10 dBc
+staircase gap=24.0404 dB
+PASS Previous harmonic sits 24 dB below the new leader
+PASS Unintroduced harmonic stays at least 80 dB below leader
+stage=4 sign=-1 target=-9.99693 dBc
+PASS New leader lands at -10 dBc
+staircase gap=24.0523 dB
+PASS Previous harmonic sits 24 dB below the new leader
+PASS Unintroduced harmonic stays at least 80 dB below leader
+stage=5 sign=-1 target=-9.99701 dBc
+PASS New leader lands at -10 dBc
+staircase gap=24.0643 dB
+PASS Previous harmonic sits 24 dB below the new leader
+PASS Unintroduced harmonic stays at least 80 dB below leader
+stage=6 sign=-1 target=-9.99708 dBc
+PASS New leader lands at -10 dBc
+staircase gap=24.0762 dB
+PASS Previous harmonic sits 24 dB below the new leader
+PASS Unintroduced harmonic stays at least 80 dB below leader
+stage=7 sign=-1 target=-9.99713 dBc
+PASS New leader lands at -10 dBc
+staircase gap=24.0883 dB
+PASS Previous harmonic sits 24 dB below the new leader
+PASS Unintroduced harmonic stays at least 80 dB below leader
+stage=8 sign=-1 target=-9.99715 dBc
+PASS New leader lands at -10 dBc
+staircase gap=24.1004 dB
+PASS Previous harmonic sits 24 dB below the new leader
+PASS Unintroduced harmonic stays at least 80 dB below leader
+stage=9 sign=-1 target=-9.99716 dBc
+PASS New leader lands at -10 dBc
+staircase gap=24.1124 dB
+PASS Previous harmonic sits 24 dB below the new leader
+PASS Unintroduced harmonic stays at least 80 dB below leader
+stage=10 sign=-1 target=-9.99715 dBc
+PASS New leader lands at -10 dBc
+staircase gap=24.1246 dB
+PASS Previous harmonic sits 24 dB below the new leader
+PASS Unintroduced harmonic stays at least 80 dB below leader
+stage=11 sign=-1 target=-9.99711 dBc
+PASS New leader lands at -10 dBc
+staircase gap=24.1367 dB
+PASS Previous harmonic sits 24 dB below the new leader
+PASS Unintroduced harmonic stays at least 80 dB below leader
+stage=12 sign=-1 target=-9.99705 dBc
+PASS New leader lands at -10 dBc
+staircase gap=24.1488 dB
+PASS Previous harmonic sits 24 dB below the new leader
+PASS Final squeeze takes the highest harmonic to -8 dBc
+PASS Final squeeze raises the visible staircase together by 2 dB
+PASS Final squeeze raises the visible staircase together by 2 dB
+PASS Final squeeze raises the visible staircase together by 2 dB
+PASS First harmonic rises alone through its initial ramp
+PASS Next harmonic waits until first ramp completes
+floor sign=1 level=-124.871 dBc
+PASS First harmonic starts near -125 dBc
+PASS First harmonic rises alone through its initial ramp
+PASS Next harmonic waits until first ramp completes
+PASS First harmonic rises alone through its initial ramp
+PASS Next harmonic waits until first ramp completes
+PASS First harmonic rises alone through its initial ramp
+PASS Next harmonic waits until first ramp completes
+PASS First harmonic rises alone through its initial ramp
+PASS Next harmonic waits until first ramp completes
+PASS First harmonic rises alone through its initial ramp
+PASS Next harmonic waits until first ramp completes
+PASS Previous leader falls while next harmonic rises
+PASS Next leader rises during the handoff
+stage=1 sign=1 target=-9.99664 dBc
+PASS New leader lands at -10 dBc
+PASS Unintroduced harmonic stays at least 80 dB below leader
 stage=2 sign=1 target=-9.99672 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-waiting residual=-140.038 dBc
-PASS Following harmonic remains at least 80 dB below the active stage
-stage=3 sign=1 target=-11.9968 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-waiting residual=-134.499 dBc
-PASS Following harmonic remains at least 80 dB below the active stage
-stage=4 sign=1 target=-13.9969 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-waiting residual=-127.744 dBc
-PASS Following harmonic remains at least 80 dB below the active stage
-stage=5 sign=1 target=-15.997 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-waiting residual=-124.582 dBc
-PASS Following harmonic remains at least 80 dB below the active stage
-stage=6 sign=1 target=-17.9971 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-waiting residual=-122.849 dBc
-PASS Following harmonic remains at least 80 dB below the active stage
-stage=7 sign=1 target=-19.9972 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-waiting residual=-120.886 dBc
-PASS Following harmonic remains at least 80 dB below the active stage
-stage=8 sign=1 target=-21.9972 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-waiting residual=-117.827 dBc
-PASS Following harmonic remains at least 80 dB below the active stage
-stage=9 sign=1 target=-23.9973 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-waiting residual=-115.448 dBc
-PASS Following harmonic remains at least 80 dB below the active stage
-stage=10 sign=1 target=-25.9974 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-waiting residual=-113.49 dBc
-PASS Following harmonic remains at least 80 dB below the active stage
-stage=11 sign=1 target=-27.9975 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-waiting residual=-112.227 dBc
-PASS Following harmonic remains at least 80 dB below the active stage
-stage=12 sign=1 target=-29.9976 dBc
-PASS Each harmonic reaches its two-dB staircase target before the next stage
-PASS Highest harmonic reaches -8 dBc at maximum Drive
-PASS Adjacent selected harmonics remain two dB apart
-PASS Adjacent selected harmonics remain two dB apart
-PASS Adjacent selected harmonics remain two dB apart
-PASS Adjacent selected harmonics remain two dB apart
-PASS Adjacent selected harmonics remain two dB apart
-PASS Adjacent selected harmonics remain two dB apart
-PASS Adjacent selected harmonics remain two dB apart
-PASS Adjacent selected harmonics remain two dB apart
-PASS Adjacent selected harmonics remain two dB apart
-PASS Adjacent selected harmonics remain two dB apart
-PASS Adjacent selected harmonics remain two dB apart
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
-PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+PASS New leader lands at -10 dBc
+staircase gap=24.0052 dB
+PASS Previous harmonic sits 24 dB below the new leader
+PASS Unintroduced harmonic stays at least 80 dB below leader
+stage=3 sign=1 target=-9.99681 dBc
+PASS New leader lands at -10 dBc
+staircase gap=24.0079 dB
+PASS Previous harmonic sits 24 dB below the new leader
+PASS Unintroduced harmonic stays at least 80 dB below leader
+stage=4 sign=1 target=-9.99689 dBc
+PASS New leader lands at -10 dBc
+staircase gap=24.0106 dB
+PASS Previous harmonic sits 24 dB below the new leader
+PASS Unintroduced harmonic stays at least 80 dB below leader
+stage=5 sign=1 target=-9.99698 dBc
+PASS New leader lands at -10 dBc
+staircase gap=24.0133 dB
+PASS Previous harmonic sits 24 dB below the new leader
+PASS Unintroduced harmonic stays at least 80 dB below leader
+stage=6 sign=1 target=-9.99706 dBc
+PASS New leader lands at -10 dBc
+staircase gap=24.016 dB
+PASS Previous harmonic sits 24 dB below the new leader
+PASS Unintroduced harmonic stays at least 80 dB below leader
+stage=7 sign=1 target=-9.99714 dBc
+PASS New leader lands at -10 dBc
+staircase gap=24.0187 dB
+PASS Previous harmonic sits 24 dB below the new leader
+PASS Unintroduced harmonic stays at least 80 dB below leader
+stage=8 sign=1 target=-9.99723 dBc
+PASS New leader lands at -10 dBc
+staircase gap=24.0214 dB
+PASS Previous harmonic sits 24 dB below the new leader
+PASS Unintroduced harmonic stays at least 80 dB below leader
+stage=9 sign=1 target=-9.99731 dBc
+PASS New leader lands at -10 dBc
+staircase gap=24.0242 dB
+PASS Previous harmonic sits 24 dB below the new leader
+PASS Unintroduced harmonic stays at least 80 dB below leader
+stage=10 sign=1 target=-9.9974 dBc
+PASS New leader lands at -10 dBc
+staircase gap=24.0269 dB
+PASS Previous harmonic sits 24 dB below the new leader
+PASS Unintroduced harmonic stays at least 80 dB below leader
+stage=11 sign=1 target=-9.99748 dBc
+PASS New leader lands at -10 dBc
+staircase gap=24.0296 dB
+PASS Previous harmonic sits 24 dB below the new leader
+PASS Unintroduced harmonic stays at least 80 dB below leader
+stage=12 sign=1 target=-9.99757 dBc
+PASS New leader lands at -10 dBc
+staircase gap=24.0323 dB
+PASS Previous harmonic sits 24 dB below the new leader
+PASS Final squeeze takes the highest harmonic to -8 dBc
+PASS Final squeeze raises the visible staircase together by 2 dB
+PASS Final squeeze raises the visible staircase together by 2 dB
+PASS Final squeeze raises the visible staircase together by 2 dB
 PASS HEAT Tone coefficients change Harmonix spectrum
 PASS Overload remains finite at all sample rates and oversampling settings
 PASS Meter pulses with input audio even at zero Drive

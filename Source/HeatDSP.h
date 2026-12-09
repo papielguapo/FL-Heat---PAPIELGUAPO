@@ -354,22 +354,25 @@ public:
         const double magnitude = std::abs (drive);
         const double progress = std::min (12.0, magnitude * 1.5); // Twelve consecutive ramps over 0..8.
         const double squeeze = juce::jlimit (0.0, 1.0, (magnitude - 8.0) * 0.5);
-        shape.injectionGain = std::pow (10.0, 22.0 / 20.0 * squeeze * squeeze * (3.0 - 2.0 * squeeze));
-        constexpr double newestLevel = 0.3981071705534972; // -8 dB relative to the fundamental.
-        constexpr double stepDB = 2.0; // At 8: -8,-10,...,-30 dBc; squeeze adds 22 dB.
-        const double stepRatio = std::pow (10.0, stepDB / 20.0);
-        double ladder = 1.0;
-        for (int stage = 0; stage < kHarmonicStages; ++stage)
+        // A final 2 dB push takes the latest leader from -10 to -8 dBc.
+        shape.injectionGain = std::pow (10.0, 2.0 / 20.0 * squeeze * squeeze * (3.0 - 2.0 * squeeze));
+        if (progress <= 0.0)
+            return shape;
+        const int current = std::min (kHarmonicStages - 1, static_cast<int> (std::ceil (progress)) - 1);
+        const double phase = juce::jlimit (0.0, 1.0, progress - current);
+        const double fade = phase * phase * (3.0 - 2.0 * phase);
+        // The new leader rises in dB from -125 to -10 while each previous
+        // order drops another 24 dB. At each landing the staircase is exact.
+        const double newLevel = std::pow (10.0, (-125.0 + 115.0 * fade) / 20.0);
+        double previousLevel = std::pow (10.0, (-10.0 - 24.0 * (current - 1) - 24.0 * fade) / 20.0);
+        constexpr double stepRatio = 15.848931924611133; // +24 dB towards the leader.
+        for (int stage = 0; stage <= current; ++stage)
         {
-            const double position = juce::jlimit (0.0, 1.0, progress - stage);
-            if (position <= 0.0)
-                break;
-            const double fade = position * position * (3.0 - 2.0 * position);
             shape.weights[static_cast<size_t> (stage)] = calibration[static_cast<size_t> (stage)]
-                * newestLevel * fade * ladder;
-            shape.count = stage + 1;
-            ladder /= stepRatio;
+                * (stage == current ? newLevel : previousLevel);
+            previousLevel *= stepRatio;
         }
+        shape.count = current + 1;
         return shape;
     }
 
