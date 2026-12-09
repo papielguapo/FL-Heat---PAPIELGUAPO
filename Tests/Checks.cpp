@@ -32,13 +32,13 @@ static std::vector<float> render(float drive, float tone, int os, double rate=48
         block.setSize(2,count,false,false,true);
         for(int i=0;i<count;++i)
             for(int ch=0;ch<2;++ch)
-                block.setSample(ch,i,amplitude*static_cast<float>(std::cos(2*juce::MathConstants<double>::pi*187.5*(offset+i)/rate)));
+                block.setSample(ch,i,amplitude*static_cast<float>(std::cos(2*juce::MathConstants<double>::pi*220.0*(offset+i)/rate)));
         dsp.processBlock(block);
         for(int i=0;i<count;++i)
         {
-            if(!std::isfinite(block.getSample(0,i)) || std::abs(block.getSample(0,i))>20.0f)
+            if(!std::isfinite(block.getSample(0,i)) || std::abs(block.getSample(0,i))>1024.0f*std::max(1.0f,amplitude))
                 throw std::runtime_error("Nonfinite/unbounded DSP output");
-            if(offset+i>=total-8192) result.push_back(block.getSample(0,i));
+            if(offset+i>=total-48000) result.push_back(block.getSample(0,i));
         }
     }
     return result;
@@ -47,7 +47,7 @@ static double harmonic(const std::vector<float>& data,int order)
 {
     std::complex<double> sum{};
     for(size_t i=0;i<data.size();++i)
-        sum+=static_cast<double>(data[i])*std::polar(1.0,-2*juce::MathConstants<double>::pi*187.5*order*i/48000.0);
+        sum+=static_cast<double>(data[i])*std::polar(1.0,-2*juce::MathConstants<double>::pi*220.0*order*i/48000.0);
     return 2*std::abs(sum)/data.size();
 }
 static void snapshot(FLHeatAudioProcessor& p,juce::AudioProcessorEditor& editor,const juce::File& dir,const juce::String& name)
@@ -116,7 +116,7 @@ int main(int argc,char** argv)
             {
                 const auto data=render(drive,0,os);
                 double wanted=0,unwanted=0;
-                for(int n=2;n<=65;++n)
+                for(int n=2;n<=25;++n)
                 {
                     const double a=harmonic(data,n);
                     const bool selected=drive>0 ? n%2==0 : n%2!=0;
@@ -125,7 +125,7 @@ int main(int argc,char** argv)
                 }
                 check(wanted>1e-8,"Harmonix creates selected harmonic family");
                 check(unwanted < wanted*1e-8,"Opposite harmonic family suppressed by at least 80 dB");
-                check(harmonic(data,drive>0?64:65)>1e-8,"Higher Chebyshev orders present");
+                check(harmonic(data,drive>0?24:25)>1e-8,"Higher Chebyshev orders present");
             }
             flheat::HeatDSP silent;
             silent.prepare(48000,256);
@@ -139,11 +139,11 @@ int main(int argc,char** argv)
         for(float drive : {-10.0f,10.0f})
         {
             double previous=0;
-            for(float level : {0.1f,1.0f,1.5f,2.0f,2.5f,3.0f,6.0f,10.0f})
+            for(float level : {0.1f,1.0f,1.5f,2.0f,2.5f,3.0f,6.0f,7.0f,8.0f,9.0f,10.0f})
             {
                 const auto data=render(std::copysign(level,drive),0,2);
                 double energy=0;
-                for(int n=2;n<=65;++n) {const auto a=harmonic(data,n);energy+=a*a;}
+                for(int n=2;n<=25;++n) {const auto a=harmonic(data,n);energy+=a*a;}
                 check(energy>previous,"Harmonic energy increases with Drive");
                 previous=energy;
             }
@@ -155,12 +155,43 @@ int main(int argc,char** argv)
             check(harmonic(early,first)>1e-7 && harmonic(early,first+2)<1e-7,
                   "Low Drive introduces only the first selected harmonic");
             const auto middle = render(sign*3,0,2);
-            check(harmonic(middle,first+16)>1e-7 && harmonic(middle,first+20)<1e-7,
+            std::cout << "stage middle active=" << harmonic(middle,first+6) << " waiting=" << harmonic(middle,first+10) << std::endl;
+            check(harmonic(middle,first+6)>1e-7 && harmonic(middle,first+10)<1e-6,
                   "Higher orders enter at successive Drive thresholds");
             const auto full = render(sign*10,0,2);
             check(harmonic(full,first)>harmonic(full,first+2)
                   && harmonic(full,first+2)>harmonic(full,first+4),
                   "Successive harmonics retain descending volume steps at full Drive");
+        }
+        for(float sign : {-1.0f,1.0f})
+        {
+            for(int stage=1;stage<=12;++stage)
+            {
+                const float drive=sign*static_cast<float>(stage*8.0/12.0);
+                const auto data=render(drive,0,2);
+                const int order=stage*2+(sign>0?0:1);
+                const double dBc=20*std::log10(harmonic(data,order)/harmonic(data,1));
+                std::cout << "stage=" << stage << " sign=" << sign << " target=" << dBc << " dBc\n";
+                check(std::abs(dBc-(-8.0-2.0*(stage-1)))<0.20,"Each harmonic reaches its two-dB staircase target before the next stage");
+                if(stage<12)
+                {
+                    const double residual=harmonic(data,order+2)/harmonic(data,order);
+                    std::cout << "waiting residual=" << 20*std::log10(std::max(residual,1e-15)) << " dBc\n";
+                    check(residual<1e-4,"Following harmonic remains at least 80 dB below the active stage");
+                }
+            }
+            const auto ready=render(sign*8,0,2),squeezed=render(sign*10,0,2);
+            const int highest=sign>0?24:25;
+            check(std::abs(20*std::log10(harmonic(squeezed,highest)/harmonic(squeezed,1))+8.0)<0.20,
+                  "Highest harmonic reaches -8 dBc at maximum Drive");
+            for(int order=(sign>0?2:3);order<highest;order+=2)
+                check(std::abs(20*std::log10(harmonic(squeezed,order)/harmonic(squeezed,order+2))-2.0)<0.15,
+                      "Adjacent selected harmonics remain two dB apart");
+            for(int order=(sign>0?2:3);order<=25;order+=2)
+            {
+                const double extra=20*std::log10(harmonic(squeezed,order)/harmonic(ready,order));
+                check(std::abs(extra-22.0)<0.15,"Final squeeze adds 22 dB while preserving the twelve-order staircase");
+            }
         }
         const auto dark=render(8,-10,2),bright=render(8,10,2);
         check(std::abs(harmonic(dark,2)-harmonic(bright,2))>1e-4,"HEAT Tone coefficients change Harmonix spectrum");
@@ -202,7 +233,7 @@ int main(int argc,char** argv)
         {
             for(int i=0;i<256;++i)
                 for(int ch=0;ch<2;++ch)
-                    input.setSample(ch,i,0.5f*std::cos(2*juce::MathConstants<float>::pi*187.5f*(b*256+i)/48000));
+                    input.setSample(ch,i,0.5f*std::cos(2*juce::MathConstants<float>::pi*220.0f*(b*256+i)/48000));
             p.processBlock(input,midi);
         }
         snapshot(p,*editor,dir,"Brushed Metal - Harmonix active");

@@ -1,0 +1,25 @@
+FL HEAT — 12 armónicos por lado, escalera de 2 dB y apretón
+2026-12-09
+Drive 0–8: doce rampas consecutivas a −8,−10,−12…−30 dBc.
+Los anteriores se mantienen mientras se forma el siguiente.
+Drive 8–10: aumento conjunto de hasta +22 dB, manteniendo los 2 dB de separación.
+Al máximo el último llega aproximadamente a −8 dBc; la fundamental directa no recibe esa ganancia.
+Referencia: senoide 220 Hz, Tone 0, 48 kHz, sobremuestreo 4x.
+Máxima desviación medida de los 24 objetivos de nivel: 0.00580 dB.
+Peor residuo del siguiente armónico, aún inactivo: -89.136 dBc.
+Pruebas de escalones de 2 dB, último a −8 dBc, apretón de +22 dB, pares/impares, silencio, sobrecarga, pulso, estado y enlace: superadas.
+
+CPU: mediana de 3 pasadas de 8 segundos; estéreo, bloques 256, controles quietos, sin interfaz.
+Porcentaje de tiempo de proceso de un hilo respecto al tiempo de audio; depende del equipo.
+HEAT, 1x, Drive 1: 0.309 %
+HEAT, 1x, Drive 8: 0.326 %
+HEAT, 4x, Drive 1: 1.859 %
+HEAT, 4x, Drive 8: 1.693 %
+HEAT, 8x, Drive 1: 3.452 %
+HEAT, 8x, Drive 8: 3.587 %
+Harmonix, 1x, Drive 1: 0.257 %
+Harmonix, 1x, Drive 8: 0.558 %
+Harmonix, 4x, Drive 1: 1.457 %
+Harmonix, 4x, Drive 8: 2.681 %
+Harmonix, 8x, Drive 1: 3.038 %
+Harmonix, 8x, Drive 8: 4.306 %

@@ -4,6 +4,7 @@
 #include <juce_dsp/juce_dsp.h>
 #include "OcelotLUT.h"
 #include <cmath>
+#include <complex>
 #include <array>
 #include <algorithm>
 #include <atomic>
@@ -336,30 +337,38 @@ public:
         return yOut * unityComp;
     }
 
-    static constexpr int kHarmonicStages = 32;
+    static constexpr int kHarmonicStages = 12;
 
     struct HarmonicShape
     {
         std::array<double, kHarmonicStages> weights {};
+        double injectionGain = 1.0;
         int count = 0;
         bool even = true;
     };
 
-    static HarmonicShape makeHarmonicShape (float drive) noexcept
+    static HarmonicShape makeHarmonicShape (float drive, const std::array<double, kHarmonicStages>& calibration) noexcept
     {
         HarmonicShape shape;
         shape.even = drive >= 0.0f;
-        const double amount = std::abs (drive) * 0.1f;
-        double attenuation = 1.0;
+        const double magnitude = std::abs (drive);
+        const double progress = std::min (12.0, magnitude * 1.5); // Twelve consecutive ramps over 0..8.
+        const double squeeze = juce::jlimit (0.0, 1.0, (magnitude - 8.0) * 0.5);
+        shape.injectionGain = std::pow (10.0, 22.0 / 20.0 * squeeze * squeeze * (3.0 - 2.0 * squeeze));
+        constexpr double newestLevel = 0.3981071705534972; // -8 dB relative to the fundamental.
+        constexpr double stepDB = 2.0; // At 8: -8,-10,...,-30 dBc; squeeze adds 22 dB.
+        const double stepRatio = std::pow (10.0, stepDB / 20.0);
+        double ladder = 1.0;
         for (int stage = 0; stage < kHarmonicStages; ++stage)
         {
-            const double onset = stage / static_cast<double> (kHarmonicStages);
-            if (amount <= onset)
+            const double position = juce::jlimit (0.0, 1.0, progress - stage);
+            if (position <= 0.0)
                 break;
-            const double position = juce::jlimit (0.0, 1.0, (amount - onset) / (1.0 - onset));
-            shape.weights[static_cast<size_t> (stage)] = attenuation * position * position * (3.0 - 2.0 * position);
+            const double fade = position * position * (3.0 - 2.0 * position);
+            shape.weights[static_cast<size_t> (stage)] = calibration[static_cast<size_t> (stage)]
+                * newestLevel * fade * ladder;
             shape.count = stage + 1;
-            attenuation *= 0.90;
+            ladder /= stepRatio;
         }
         return shape;
     }
@@ -402,7 +411,7 @@ public:
                 previous = current;
                 current = next;
             }
-            generated = static_cast<float> (sum * peak * 0.30);
+            generated = static_cast<float> (sum * peak * shape.injectionGain);
         }
         harmonixPost[ch] = harmonixPost[ch] * (1.0f - c.preDiffCoef)
                            + generated * c.preDiffCoef;
@@ -471,7 +480,7 @@ public:
         const float fixedTone = toneSmoothed.getCurrentValue();
         const auto fixedCoef = computeOcelotCoefficients (fixedDrive, fixedTone, oversampledRate, false);
         const auto fixedHarmonicCoef = computeOcelotCoefficients (fixedDrive < 0 ? -10.0f : 10.0f, fixedTone, oversampledRate, false);
-        auto activeShape = makeHarmonicShape (fixedDrive);
+        auto activeShape = makeHarmonicShape (fixedDrive, fixedDrive < 0 ? oddCalibration : evenCalibration);
 
         for (int i = 0; i < procNumSamples; ++i)
         {
@@ -485,7 +494,7 @@ public:
             const auto harmonicCoef = controlsMoving && engineMix > 0
                 ? computeOcelotCoefficients (drive < 0 ? -10.0f : 10.0f, tone, oversampledRate, false) : fixedHarmonicCoef;
             if (controlsMoving && engineMix > 0)
-                activeShape = makeHarmonicShape (drive);
+                activeShape = makeHarmonicShape (drive, drive < 0 ? oddCalibration : evenCalibration);
             const auto& shape = activeShape;
 
             for (int ch = 0; ch < activeChannels; ++ch)
@@ -582,6 +591,26 @@ private:
 
         const double dcR = std::exp (-2.0 * juce::MathConstants<double>::pi * 7.0 / oversampledRate);
         dcBlockerR = static_cast<float> (dcR);
+        // Calibrate the HEAT pre/post network once per sample-rate/OS change.
+        // The level targets use a 220 Hz sinusoid and Tone 0; Tone remains free to colour the bank.
+        constexpr double referenceHz = 220.0;
+        for (int bank = 0; bank < 2; ++bank)
+        {
+            const auto c = computeOcelotCoefficients (bank == 0 ? 10.0f : -10.0f, 0.0f, oversampledRate, false);
+            auto& target = bank == 0 ? evenCalibration : oddCalibration;
+            const auto fundamentalZ = std::polar (1.0, -2.0 * juce::MathConstants<double>::pi * referenceHz / oversampledRate);
+            const double pre = std::abs (static_cast<double> (c.preScaleCoef) - fundamentalZ);
+            for (int stage = 0; stage < kHarmonicStages; ++stage)
+            {
+                const int order = 2 * stage + (bank == 0 ? 2 : 3);
+                const auto z = std::polar (1.0, -2.0 * juce::MathConstants<double>::pi * referenceHz * order / oversampledRate);
+                const auto low = static_cast<double> (c.preDiffCoef) / (1.0 - (1.0 - c.preDiffCoef) * z);
+                const double post = std::abs ((static_cast<double> (c.preCoef1) * c.postMix1 + static_cast<double> (c.postG) * low) * static_cast<double> (c.postA1));
+                const double dc = std::abs ((1.0 - z) / (1.0 - static_cast<double> (dcBlockerR) * z));
+                const double dcMagnitude = currentOSMode == 0 ? dc : dc * dc;
+                target[static_cast<size_t> (stage)] = 1.0 / std::max (1.0e-6, pre * post * dcMagnitude);
+            }
+        }
     }
 
     double baseSampleRate  = 44100.0;
@@ -590,6 +619,7 @@ private:
 
     std::array<std::unique_ptr<juce::dsp::Oversampling<float>>, 3> oversamplers;
 
+    std::array<double, kHarmonicStages> evenCalibration {}, oddCalibration {};
     float harmonixPre[2] {}, harmonixPost[2] {}, harmonixPeak[2] {};
     float harmonixDCX[2] {}, harmonixDCY[2] {};
     int harmonixHold[2] {};

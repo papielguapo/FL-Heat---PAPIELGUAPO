@@ -1,543 +1,229 @@
-spectrum os=0 drive=-10 H2=-174.239 dBFS
-spectrum os=0 drive=-10 H3=-34.1851 dBFS
-spectrum os=0 drive=-10 H4=-182.29 dBFS
-spectrum os=0 drive=-10 H5=-35.1112 dBFS
-spectrum os=0 drive=-10 H6=-174.363 dBFS
-spectrum os=0 drive=-10 H7=-36.0472 dBFS
-spectrum os=0 drive=-10 H8=-174.666 dBFS
-spectrum os=0 drive=-10 H9=-36.9924 dBFS
-spectrum os=0 drive=-10 H10=-184.041 dBFS
-spectrum os=0 drive=-10 H11=-37.9467 dBFS
-spectrum os=0 drive=-10 H12=-183.673 dBFS
-spectrum os=0 drive=-10 H13=-38.9098 dBFS
-spectrum os=0 drive=-10 H14=-180.056 dBFS
-spectrum os=0 drive=-10 H15=-39.8813 dBFS
-spectrum os=0 drive=-10 H16=-176.902 dBFS
-spectrum os=0 drive=-10 H17=-40.8608 dBFS
-spectrum os=0 drive=-10 H18=-177.604 dBFS
-spectrum os=0 drive=-10 H19=-41.8479 dBFS
-spectrum os=0 drive=-10 H20=-176.372 dBFS
-spectrum os=0 drive=-10 H21=-42.8422 dBFS
-spectrum os=0 drive=-10 H22=-187.252 dBFS
-spectrum os=0 drive=-10 H23=-43.8432 dBFS
-spectrum os=0 drive=-10 H24=-182.542 dBFS
-spectrum os=0 drive=-10 H25=-44.8505 dBFS
-spectrum os=0 drive=-10 H26=-182.006 dBFS
-spectrum os=0 drive=-10 H27=-45.8636 dBFS
-spectrum os=0 drive=-10 H28=-185.219 dBFS
-spectrum os=0 drive=-10 H29=-46.882 dBFS
-spectrum os=0 drive=-10 H30=-185.602 dBFS
-spectrum os=0 drive=-10 H31=-47.9054 dBFS
-spectrum os=0 drive=-10 H32=-183.264 dBFS
-spectrum os=0 drive=-10 H33=-48.9332 dBFS
-spectrum os=0 drive=-10 H34=-183.547 dBFS
-spectrum os=0 drive=-10 H35=-49.965 dBFS
-spectrum os=0 drive=-10 H36=-174.37 dBFS
-spectrum os=0 drive=-10 H37=-51.0006 dBFS
-spectrum os=0 drive=-10 H38=-184.784 dBFS
-spectrum os=0 drive=-10 H39=-52.0394 dBFS
-spectrum os=0 drive=-10 H40=-184.362 dBFS
-spectrum os=0 drive=-10 H41=-53.0812 dBFS
-spectrum os=0 drive=-10 H42=-176.029 dBFS
-spectrum os=0 drive=-10 H43=-54.1256 dBFS
-spectrum os=0 drive=-10 H44=-176.409 dBFS
-spectrum os=0 drive=-10 H45=-55.1724 dBFS
-spectrum os=0 drive=-10 H46=-193.212 dBFS
-spectrum os=0 drive=-10 H47=-56.2214 dBFS
-spectrum os=0 drive=-10 H48=-181.014 dBFS
-spectrum os=0 drive=-10 H49=-57.2724 dBFS
-spectrum os=0 drive=-10 H50=-175.958 dBFS
-spectrum os=0 drive=-10 H51=-58.3251 dBFS
-spectrum os=0 drive=-10 H52=-175.045 dBFS
-spectrum os=0 drive=-10 H53=-59.3796 dBFS
-spectrum os=0 drive=-10 H54=-178.085 dBFS
-spectrum os=0 drive=-10 H55=-60.4356 dBFS
-spectrum os=0 drive=-10 H56=-188.301 dBFS
-spectrum os=0 drive=-10 H57=-61.4932 dBFS
-spectrum os=0 drive=-10 H58=-181.655 dBFS
-spectrum os=0 drive=-10 H59=-62.5524 dBFS
-spectrum os=0 drive=-10 H60=-175.014 dBFS
-spectrum os=0 drive=-10 H61=-63.6132 dBFS
-spectrum os=0 drive=-10 H62=-172.935 dBFS
-spectrum os=0 drive=-10 H63=-64.6757 dBFS
-spectrum os=0 drive=-10 H64=-180.253 dBFS
-spectrum os=0 drive=-10 H65=-65.7402 dBFS
+spectrum os=0 drive=-10 H2=-295.833 dBFS
+spectrum os=0 drive=-10 H3=7.9797 dBFS
+spectrum os=0 drive=-10 H4=-289.145 dBFS
+spectrum os=0 drive=-10 H5=5.97975 dBFS
+spectrum os=0 drive=-10 H6=-285.255 dBFS
+spectrum os=0 drive=-10 H7=3.97979 dBFS
+spectrum os=0 drive=-10 H8=-285.565 dBFS
+spectrum os=0 drive=-10 H9=1.97982 dBFS
+spectrum os=0 drive=-10 H10=-281.916 dBFS
+spectrum os=0 drive=-10 H11=-0.0201613 dBFS
+spectrum os=0 drive=-10 H12=-278.897 dBFS
+spectrum os=0 drive=-10 H13=-2.02015 dBFS
+spectrum os=0 drive=-10 H14=-291.959 dBFS
+spectrum os=0 drive=-10 H15=-4.02016 dBFS
+spectrum os=0 drive=-10 H16=-286.035 dBFS
+spectrum os=0 drive=-10 H17=-6.02019 dBFS
+spectrum os=0 drive=-10 H18=-296.876 dBFS
+spectrum os=0 drive=-10 H19=-8.02025 dBFS
+spectrum os=0 drive=-10 H20=-281.637 dBFS
+spectrum os=0 drive=-10 H21=-10.0203 dBFS
+spectrum os=0 drive=-10 H22=-274.087 dBFS
+spectrum os=0 drive=-10 H23=-12.0205 dBFS
+spectrum os=0 drive=-10 H24=-272.17 dBFS
+spectrum os=0 drive=-10 H25=-14.0206 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
-spectrum os=0 drive=10 H2=-24.8259 dBFS
-spectrum os=0 drive=10 H3=-185.842 dBFS
-spectrum os=0 drive=10 H4=-25.7403 dBFS
-spectrum os=0 drive=10 H5=-175.477 dBFS
-spectrum os=0 drive=10 H6=-26.6582 dBFS
-spectrum os=0 drive=10 H7=-188.808 dBFS
-spectrum os=0 drive=10 H8=-27.5789 dBFS
-spectrum os=0 drive=10 H9=-173.878 dBFS
-spectrum os=0 drive=10 H10=-28.5022 dBFS
-spectrum os=0 drive=10 H11=-178.978 dBFS
-spectrum os=0 drive=10 H12=-29.4281 dBFS
-spectrum os=0 drive=10 H13=-182.481 dBFS
-spectrum os=0 drive=10 H14=-30.3565 dBFS
-spectrum os=0 drive=10 H15=-179.189 dBFS
-spectrum os=0 drive=10 H16=-31.2873 dBFS
-spectrum os=0 drive=10 H17=-180.342 dBFS
-spectrum os=0 drive=10 H18=-32.2204 dBFS
-spectrum os=0 drive=10 H19=-171.677 dBFS
-spectrum os=0 drive=10 H20=-33.1558 dBFS
-spectrum os=0 drive=10 H21=-173.233 dBFS
-spectrum os=0 drive=10 H22=-34.0932 dBFS
-spectrum os=0 drive=10 H23=-183.895 dBFS
-spectrum os=0 drive=10 H24=-35.0327 dBFS
-spectrum os=0 drive=10 H25=-177.706 dBFS
-spectrum os=0 drive=10 H26=-35.974 dBFS
-spectrum os=0 drive=10 H27=-175.706 dBFS
-spectrum os=0 drive=10 H28=-36.9172 dBFS
-spectrum os=0 drive=10 H29=-180.685 dBFS
-spectrum os=0 drive=10 H30=-37.862 dBFS
-spectrum os=0 drive=10 H31=-171.082 dBFS
-spectrum os=0 drive=10 H32=-38.8084 dBFS
-spectrum os=0 drive=10 H33=-184.847 dBFS
-spectrum os=0 drive=10 H34=-39.7562 dBFS
-spectrum os=0 drive=10 H35=-178.312 dBFS
-spectrum os=0 drive=10 H36=-40.7054 dBFS
-spectrum os=0 drive=10 H37=-181.521 dBFS
-spectrum os=0 drive=10 H38=-41.6559 dBFS
-spectrum os=0 drive=10 H39=-181.694 dBFS
-spectrum os=0 drive=10 H40=-42.6075 dBFS
-spectrum os=0 drive=10 H41=-174.204 dBFS
-spectrum os=0 drive=10 H42=-43.5603 dBFS
-spectrum os=0 drive=10 H43=-175.051 dBFS
-spectrum os=0 drive=10 H44=-44.514 dBFS
-spectrum os=0 drive=10 H45=-176.438 dBFS
-spectrum os=0 drive=10 H46=-45.4688 dBFS
-spectrum os=0 drive=10 H47=-181.484 dBFS
-spectrum os=0 drive=10 H48=-46.4244 dBFS
-spectrum os=0 drive=10 H49=-184.451 dBFS
-spectrum os=0 drive=10 H50=-47.3809 dBFS
-spectrum os=0 drive=10 H51=-176.144 dBFS
-spectrum os=0 drive=10 H52=-48.3383 dBFS
-spectrum os=0 drive=10 H53=-195.439 dBFS
-spectrum os=0 drive=10 H54=-49.2966 dBFS
-spectrum os=0 drive=10 H55=-179.861 dBFS
-spectrum os=0 drive=10 H56=-50.2557 dBFS
-spectrum os=0 drive=10 H57=-181.371 dBFS
-spectrum os=0 drive=10 H58=-51.2157 dBFS
-spectrum os=0 drive=10 H59=-178.33 dBFS
-spectrum os=0 drive=10 H60=-52.1767 dBFS
-spectrum os=0 drive=10 H61=-175.823 dBFS
-spectrum os=0 drive=10 H62=-53.1387 dBFS
-spectrum os=0 drive=10 H63=-179.253 dBFS
-spectrum os=0 drive=10 H64=-54.1019 dBFS
-spectrum os=0 drive=10 H65=-173.597 dBFS
+spectrum os=0 drive=10 H2=7.97968 dBFS
+spectrum os=0 drive=10 H3=-184.561 dBFS
+spectrum os=0 drive=10 H4=5.97972 dBFS
+spectrum os=0 drive=10 H5=-180.956 dBFS
+spectrum os=0 drive=10 H6=3.97977 dBFS
+spectrum os=0 drive=10 H7=-173.103 dBFS
+spectrum os=0 drive=10 H8=1.9798 dBFS
+spectrum os=0 drive=10 H9=-182.678 dBFS
+spectrum os=0 drive=10 H10=-0.020172 dBFS
+spectrum os=0 drive=10 H11=-171.121 dBFS
+spectrum os=0 drive=10 H12=-2.02016 dBFS
+spectrum os=0 drive=10 H13=-177.588 dBFS
+spectrum os=0 drive=10 H14=-4.02015 dBFS
+spectrum os=0 drive=10 H15=-166.455 dBFS
+spectrum os=0 drive=10 H16=-6.02017 dBFS
+spectrum os=0 drive=10 H17=-170.093 dBFS
+spectrum os=0 drive=10 H18=-8.0202 dBFS
+spectrum os=0 drive=10 H19=-175.208 dBFS
+spectrum os=0 drive=10 H20=-10.0203 dBFS
+spectrum os=0 drive=10 H21=-166.856 dBFS
+spectrum os=0 drive=10 H22=-12.0204 dBFS
+spectrum os=0 drive=10 H23=-169.641 dBFS
+spectrum os=0 drive=10 H24=-14.0205 dBFS
+spectrum os=0 drive=10 H25=-172.28 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
 PASS Digital silence stays exactly silent
-spectrum os=1 drive=-10 H2=-168.363 dBFS
-spectrum os=1 drive=-10 H3=-40.3206 dBFS
-spectrum os=1 drive=-10 H4=-167.011 dBFS
-spectrum os=1 drive=-10 H5=-41.2813 dBFS
-spectrum os=1 drive=-10 H6=-171.118 dBFS
-spectrum os=1 drive=-10 H7=-42.2646 dBFS
-spectrum os=1 drive=-10 H8=-175.191 dBFS
-spectrum os=1 drive=-10 H9=-43.269 dBFS
-spectrum os=1 drive=-10 H10=-181.33 dBFS
-spectrum os=1 drive=-10 H11=-44.2933 dBFS
-spectrum os=1 drive=-10 H12=-176.74 dBFS
-spectrum os=1 drive=-10 H13=-45.3361 dBFS
-spectrum os=1 drive=-10 H14=-165.438 dBFS
-spectrum os=1 drive=-10 H15=-46.3957 dBFS
-spectrum os=1 drive=-10 H16=-179.655 dBFS
-spectrum os=1 drive=-10 H17=-47.4707 dBFS
-spectrum os=1 drive=-10 H18=-168.236 dBFS
-spectrum os=1 drive=-10 H19=-48.5593 dBFS
-spectrum os=1 drive=-10 H20=-172.199 dBFS
-spectrum os=1 drive=-10 H21=-49.66 dBFS
-spectrum os=1 drive=-10 H22=-178.599 dBFS
-spectrum os=1 drive=-10 H23=-50.7711 dBFS
-spectrum os=1 drive=-10 H24=-186.86 dBFS
-spectrum os=1 drive=-10 H25=-51.891 dBFS
-spectrum os=1 drive=-10 H26=-179.217 dBFS
-spectrum os=1 drive=-10 H27=-53.0185 dBFS
-spectrum os=1 drive=-10 H28=-175.696 dBFS
-spectrum os=1 drive=-10 H29=-54.1522 dBFS
-spectrum os=1 drive=-10 H30=-171.878 dBFS
-spectrum os=1 drive=-10 H31=-55.291 dBFS
-spectrum os=1 drive=-10 H32=-174.83 dBFS
-spectrum os=1 drive=-10 H33=-56.4337 dBFS
-spectrum os=1 drive=-10 H34=-173.729 dBFS
-spectrum os=1 drive=-10 H35=-57.5795 dBFS
-spectrum os=1 drive=-10 H36=-169.952 dBFS
-spectrum os=1 drive=-10 H37=-58.7274 dBFS
-spectrum os=1 drive=-10 H38=-175.444 dBFS
-spectrum os=1 drive=-10 H39=-59.8768 dBFS
-spectrum os=1 drive=-10 H40=-170.347 dBFS
-spectrum os=1 drive=-10 H41=-61.027 dBFS
-spectrum os=1 drive=-10 H42=-174.428 dBFS
-spectrum os=1 drive=-10 H43=-62.1775 dBFS
-spectrum os=1 drive=-10 H44=-178.778 dBFS
-spectrum os=1 drive=-10 H45=-63.3277 dBFS
-spectrum os=1 drive=-10 H46=-177.11 dBFS
-spectrum os=1 drive=-10 H47=-64.4773 dBFS
-spectrum os=1 drive=-10 H48=-171.994 dBFS
-spectrum os=1 drive=-10 H49=-65.626 dBFS
-spectrum os=1 drive=-10 H50=-176.39 dBFS
-spectrum os=1 drive=-10 H51=-66.7734 dBFS
-spectrum os=1 drive=-10 H52=-184.737 dBFS
-spectrum os=1 drive=-10 H53=-67.9195 dBFS
-spectrum os=1 drive=-10 H54=-170.139 dBFS
-spectrum os=1 drive=-10 H55=-69.0637 dBFS
-spectrum os=1 drive=-10 H56=-172.958 dBFS
-spectrum os=1 drive=-10 H57=-70.2063 dBFS
-spectrum os=1 drive=-10 H58=-177.098 dBFS
-spectrum os=1 drive=-10 H59=-71.3471 dBFS
-spectrum os=1 drive=-10 H60=-176.892 dBFS
-spectrum os=1 drive=-10 H61=-72.4859 dBFS
-spectrum os=1 drive=-10 H62=-177.183 dBFS
-spectrum os=1 drive=-10 H63=-73.6228 dBFS
-spectrum os=1 drive=-10 H64=-186.859 dBFS
-spectrum os=1 drive=-10 H65=-74.7576 dBFS
+spectrum os=1 drive=-10 H2=-300 dBFS
+spectrum os=1 drive=-10 H3=7.97501 dBFS
+spectrum os=1 drive=-10 H4=-292.059 dBFS
+spectrum os=1 drive=-10 H5=5.97435 dBFS
+spectrum os=1 drive=-10 H6=-286.985 dBFS
+spectrum os=1 drive=-10 H7=3.97377 dBFS
+spectrum os=1 drive=-10 H8=-288.364 dBFS
+spectrum os=1 drive=-10 H9=1.9733 dBFS
+spectrum os=1 drive=-10 H10=-282.457 dBFS
+spectrum os=1 drive=-10 H11=-0.0270223 dBFS
+spectrum os=1 drive=-10 H12=-283.391 dBFS
+spectrum os=1 drive=-10 H13=-2.02718 dBFS
+spectrum os=1 drive=-10 H14=-293.119 dBFS
+spectrum os=1 drive=-10 H15=-4.02712 dBFS
+spectrum os=1 drive=-10 H16=-277.514 dBFS
+spectrum os=1 drive=-10 H17=-6.02681 dBFS
+spectrum os=1 drive=-10 H18=-285.585 dBFS
+spectrum os=1 drive=-10 H19=-8.02618 dBFS
+spectrum os=1 drive=-10 H20=-300 dBFS
+spectrum os=1 drive=-10 H21=-10.0252 dBFS
+spectrum os=1 drive=-10 H22=-276.021 dBFS
+spectrum os=1 drive=-10 H23=-12.0237 dBFS
+spectrum os=1 drive=-10 H24=-276.157 dBFS
+spectrum os=1 drive=-10 H25=-14.0217 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
-spectrum os=1 drive=10 H2=-30.878 dBFS
-spectrum os=1 drive=10 H3=-151.44 dBFS
-spectrum os=1 drive=10 H4=-31.808 dBFS
-spectrum os=1 drive=10 H5=-161.027 dBFS
-spectrum os=1 drive=10 H6=-32.7519 dBFS
-spectrum os=1 drive=10 H7=-155.711 dBFS
-spectrum os=1 drive=10 H8=-33.7079 dBFS
-spectrum os=1 drive=10 H9=-160.311 dBFS
-spectrum os=1 drive=10 H10=-34.6751 dBFS
-spectrum os=1 drive=10 H11=-163.493 dBFS
-spectrum os=1 drive=10 H12=-35.6528 dBFS
-spectrum os=1 drive=10 H13=-169.193 dBFS
-spectrum os=1 drive=10 H14=-36.6402 dBFS
-spectrum os=1 drive=10 H15=-169.852 dBFS
-spectrum os=1 drive=10 H16=-37.6365 dBFS
-spectrum os=1 drive=10 H17=-166.009 dBFS
-spectrum os=1 drive=10 H18=-38.6407 dBFS
-spectrum os=1 drive=10 H19=-167.091 dBFS
-spectrum os=1 drive=10 H20=-39.6519 dBFS
-spectrum os=1 drive=10 H21=-167.644 dBFS
-spectrum os=1 drive=10 H22=-40.6692 dBFS
-spectrum os=1 drive=10 H23=-175.515 dBFS
-spectrum os=1 drive=10 H24=-41.6916 dBFS
-spectrum os=1 drive=10 H25=-167.285 dBFS
-spectrum os=1 drive=10 H26=-42.7182 dBFS
-spectrum os=1 drive=10 H27=-163.714 dBFS
-spectrum os=1 drive=10 H28=-43.7482 dBFS
-spectrum os=1 drive=10 H29=-168.25 dBFS
-spectrum os=1 drive=10 H30=-44.7809 dBFS
-spectrum os=1 drive=10 H31=-178.677 dBFS
-spectrum os=1 drive=10 H32=-45.8154 dBFS
-spectrum os=1 drive=10 H33=-166.695 dBFS
-spectrum os=1 drive=10 H34=-46.8511 dBFS
-spectrum os=1 drive=10 H35=-165.307 dBFS
-spectrum os=1 drive=10 H36=-47.8874 dBFS
-spectrum os=1 drive=10 H37=-182.832 dBFS
-spectrum os=1 drive=10 H38=-48.9239 dBFS
-spectrum os=1 drive=10 H39=-175.764 dBFS
-spectrum os=1 drive=10 H40=-49.9599 dBFS
-spectrum os=1 drive=10 H41=-170.063 dBFS
-spectrum os=1 drive=10 H42=-50.9952 dBFS
-spectrum os=1 drive=10 H43=-167.344 dBFS
-spectrum os=1 drive=10 H44=-52.0294 dBFS
-spectrum os=1 drive=10 H45=-166.771 dBFS
-spectrum os=1 drive=10 H46=-53.0622 dBFS
-spectrum os=1 drive=10 H47=-165.446 dBFS
-spectrum os=1 drive=10 H48=-54.0934 dBFS
-spectrum os=1 drive=10 H49=-171.728 dBFS
-spectrum os=1 drive=10 H50=-55.1228 dBFS
-spectrum os=1 drive=10 H51=-172.382 dBFS
-spectrum os=1 drive=10 H52=-56.1502 dBFS
-spectrum os=1 drive=10 H53=-170.592 dBFS
-spectrum os=1 drive=10 H54=-57.1756 dBFS
-spectrum os=1 drive=10 H55=-170.055 dBFS
-spectrum os=1 drive=10 H56=-58.199 dBFS
-spectrum os=1 drive=10 H57=-169.41 dBFS
-spectrum os=1 drive=10 H58=-59.2201 dBFS
-spectrum os=1 drive=10 H59=-166.913 dBFS
-spectrum os=1 drive=10 H60=-60.2392 dBFS
-spectrum os=1 drive=10 H61=-171.118 dBFS
-spectrum os=1 drive=10 H62=-61.2562 dBFS
-spectrum os=1 drive=10 H63=-166.176 dBFS
-spectrum os=1 drive=10 H64=-62.2713 dBFS
-spectrum os=1 drive=10 H65=-191.031 dBFS
+spectrum os=1 drive=10 H2=7.97949 dBFS
+spectrum os=1 drive=10 H3=-152.916 dBFS
+spectrum os=1 drive=10 H4=5.97951 dBFS
+spectrum os=1 drive=10 H5=-149.623 dBFS
+spectrum os=1 drive=10 H6=3.97952 dBFS
+spectrum os=1 drive=10 H7=-157.972 dBFS
+spectrum os=1 drive=10 H8=1.97953 dBFS
+spectrum os=1 drive=10 H9=-158.942 dBFS
+spectrum os=1 drive=10 H10=-0.0204657 dBFS
+spectrum os=1 drive=10 H11=-164.446 dBFS
+spectrum os=1 drive=10 H12=-2.02047 dBFS
+spectrum os=1 drive=10 H13=-160.936 dBFS
+spectrum os=1 drive=10 H14=-4.02047 dBFS
+spectrum os=1 drive=10 H15=-158.317 dBFS
+spectrum os=1 drive=10 H16=-6.02049 dBFS
+spectrum os=1 drive=10 H17=-161.464 dBFS
+spectrum os=1 drive=10 H18=-8.02051 dBFS
+spectrum os=1 drive=10 H19=-161.246 dBFS
+spectrum os=1 drive=10 H20=-10.0205 dBFS
+spectrum os=1 drive=10 H21=-159.076 dBFS
+spectrum os=1 drive=10 H22=-12.0206 dBFS
+spectrum os=1 drive=10 H23=-164.08 dBFS
+spectrum os=1 drive=10 H24=-14.0206 dBFS
+spectrum os=1 drive=10 H25=-163.661 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
 PASS Digital silence stays exactly silent
-spectrum os=2 drive=-10 H2=-164.645 dBFS
-spectrum os=2 drive=-10 H3=-46.3515 dBFS
-spectrum os=2 drive=-10 H4=-162.538 dBFS
-spectrum os=2 drive=-10 H5=-47.3233 dBFS
-spectrum os=2 drive=-10 H6=-170.007 dBFS
-spectrum os=2 drive=-10 H7=-48.323 dBFS
-spectrum os=2 drive=-10 H8=-167.8 dBFS
-spectrum os=2 drive=-10 H9=-49.3483 dBFS
-spectrum os=2 drive=-10 H10=-168.059 dBFS
-spectrum os=2 drive=-10 H11=-50.3973 dBFS
-spectrum os=2 drive=-10 H12=-167.571 dBFS
-spectrum os=2 drive=-10 H13=-51.4678 dBFS
-spectrum os=2 drive=-10 H14=-170.033 dBFS
-spectrum os=2 drive=-10 H15=-52.5575 dBFS
-spectrum os=2 drive=-10 H16=-171.259 dBFS
-spectrum os=2 drive=-10 H17=-53.6638 dBFS
-spectrum os=2 drive=-10 H18=-172.776 dBFS
-spectrum os=2 drive=-10 H19=-54.7844 dBFS
-spectrum os=2 drive=-10 H20=-174.92 dBFS
-spectrum os=2 drive=-10 H21=-55.917 dBFS
-spectrum os=2 drive=-10 H22=-174.879 dBFS
-spectrum os=2 drive=-10 H23=-57.0594 dBFS
-spectrum os=2 drive=-10 H24=-186.647 dBFS
-spectrum os=2 drive=-10 H25=-58.2097 dBFS
-spectrum os=2 drive=-10 H26=-179.666 dBFS
-spectrum os=2 drive=-10 H27=-59.366 dBFS
-spectrum os=2 drive=-10 H28=-170.917 dBFS
-spectrum os=2 drive=-10 H29=-60.5268 dBFS
-spectrum os=2 drive=-10 H30=-166.442 dBFS
-spectrum os=2 drive=-10 H31=-61.6907 dBFS
-spectrum os=2 drive=-10 H32=-171.05 dBFS
-spectrum os=2 drive=-10 H33=-62.8563 dBFS
-spectrum os=2 drive=-10 H34=-174.911 dBFS
-spectrum os=2 drive=-10 H35=-64.0227 dBFS
-spectrum os=2 drive=-10 H36=-174.105 dBFS
-spectrum os=2 drive=-10 H37=-65.1891 dBFS
-spectrum os=2 drive=-10 H38=-170.041 dBFS
-spectrum os=2 drive=-10 H39=-66.3546 dBFS
-spectrum os=2 drive=-10 H40=-174.454 dBFS
-spectrum os=2 drive=-10 H41=-67.5187 dBFS
-spectrum os=2 drive=-10 H42=-184.716 dBFS
-spectrum os=2 drive=-10 H43=-68.6808 dBFS
-spectrum os=2 drive=-10 H44=-191.272 dBFS
-spectrum os=2 drive=-10 H45=-69.8405 dBFS
-spectrum os=2 drive=-10 H46=-175.822 dBFS
-spectrum os=2 drive=-10 H47=-70.9972 dBFS
-spectrum os=2 drive=-10 H48=-175.252 dBFS
-spectrum os=2 drive=-10 H49=-72.1509 dBFS
-spectrum os=2 drive=-10 H50=-173.453 dBFS
-spectrum os=2 drive=-10 H51=-73.3016 dBFS
-spectrum os=2 drive=-10 H52=-170.882 dBFS
-spectrum os=2 drive=-10 H53=-74.4491 dBFS
-spectrum os=2 drive=-10 H54=-182.835 dBFS
-spectrum os=2 drive=-10 H55=-75.5926 dBFS
-spectrum os=2 drive=-10 H56=-179.061 dBFS
-spectrum os=2 drive=-10 H57=-76.7328 dBFS
-spectrum os=2 drive=-10 H58=-177.431 dBFS
-spectrum os=2 drive=-10 H59=-77.8696 dBFS
-spectrum os=2 drive=-10 H60=-187.273 dBFS
-spectrum os=2 drive=-10 H61=-79.0028 dBFS
-spectrum os=2 drive=-10 H62=-174.718 dBFS
-spectrum os=2 drive=-10 H63=-80.1326 dBFS
-spectrum os=2 drive=-10 H64=-168.564 dBFS
-spectrum os=2 drive=-10 H65=-81.2586 dBFS
+spectrum os=2 drive=-10 H2=-300 dBFS
+spectrum os=2 drive=-10 H3=7.96361 dBFS
+spectrum os=2 drive=-10 H4=-294.567 dBFS
+spectrum os=2 drive=-10 H5=5.96123 dBFS
+spectrum os=2 drive=-10 H6=-288.842 dBFS
+spectrum os=2 drive=-10 H7=3.95917 dBFS
+spectrum os=2 drive=-10 H8=-289.257 dBFS
+spectrum os=2 drive=-10 H9=1.95752 dBFS
+spectrum os=2 drive=-10 H10=-283.612 dBFS
+spectrum os=2 drive=-10 H11=-0.0436338 dBFS
+spectrum os=2 drive=-10 H12=-286.222 dBFS
+spectrum os=2 drive=-10 H13=-2.04416 dBFS
+spectrum os=2 drive=-10 H14=-300 dBFS
+spectrum os=2 drive=-10 H15=-4.04394 dBFS
+spectrum os=2 drive=-10 H16=-275.543 dBFS
+spectrum os=2 drive=-10 H17=-6.0428 dBFS
+spectrum os=2 drive=-10 H18=-284.391 dBFS
+spectrum os=2 drive=-10 H19=-8.04056 dBFS
+spectrum os=2 drive=-10 H20=-288.313 dBFS
+spectrum os=2 drive=-10 H21=-10.037 dBFS
+spectrum os=2 drive=-10 H22=-276.64 dBFS
+spectrum os=2 drive=-10 H23=-12.0318 dBFS
+spectrum os=2 drive=-10 H24=-279.508 dBFS
+spectrum os=2 drive=-10 H25=-14.0247 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
-spectrum os=2 drive=10 H2=-36.927 dBFS
-spectrum os=2 drive=10 H3=-156.372 dBFS
-spectrum os=2 drive=10 H4=-37.8676 dBFS
-spectrum os=2 drive=10 H5=-156.554 dBFS
-spectrum os=2 drive=10 H6=-38.8277 dBFS
-spectrum os=2 drive=10 H7=-173.046 dBFS
-spectrum os=2 drive=10 H8=-39.8049 dBFS
-spectrum os=2 drive=10 H9=-167.631 dBFS
-spectrum os=2 drive=10 H10=-40.798 dBFS
-spectrum os=2 drive=10 H11=-160.849 dBFS
-spectrum os=2 drive=10 H12=-41.8056 dBFS
-spectrum os=2 drive=10 H13=-159.259 dBFS
-spectrum os=2 drive=10 H14=-42.8264 dBFS
-spectrum os=2 drive=10 H15=-167.466 dBFS
-spectrum os=2 drive=10 H16=-43.8589 dBFS
-spectrum os=2 drive=10 H17=-176.223 dBFS
-spectrum os=2 drive=10 H18=-44.9015 dBFS
-spectrum os=2 drive=10 H19=-164.222 dBFS
-spectrum os=2 drive=10 H20=-45.9527 dBFS
-spectrum os=2 drive=10 H21=-164.828 dBFS
-spectrum os=2 drive=10 H22=-47.011 dBFS
-spectrum os=2 drive=10 H23=-167.056 dBFS
-spectrum os=2 drive=10 H24=-48.0749 dBFS
-spectrum os=2 drive=10 H25=-168.404 dBFS
-spectrum os=2 drive=10 H26=-49.1431 dBFS
-spectrum os=2 drive=10 H27=-171.873 dBFS
-spectrum os=2 drive=10 H28=-50.2143 dBFS
-spectrum os=2 drive=10 H29=-176.317 dBFS
-spectrum os=2 drive=10 H30=-51.2875 dBFS
-spectrum os=2 drive=10 H31=-171.183 dBFS
-spectrum os=2 drive=10 H32=-52.3615 dBFS
-spectrum os=2 drive=10 H33=-173.574 dBFS
-spectrum os=2 drive=10 H34=-53.4356 dBFS
-spectrum os=2 drive=10 H35=-163.429 dBFS
-spectrum os=2 drive=10 H36=-54.5089 dBFS
-spectrum os=2 drive=10 H37=-171.031 dBFS
-spectrum os=2 drive=10 H38=-55.5808 dBFS
-spectrum os=2 drive=10 H39=-170.139 dBFS
-spectrum os=2 drive=10 H40=-56.6508 dBFS
-spectrum os=2 drive=10 H41=-166.167 dBFS
-spectrum os=2 drive=10 H42=-57.7183 dBFS
-spectrum os=2 drive=10 H43=-178.763 dBFS
-spectrum os=2 drive=10 H44=-58.7829 dBFS
-spectrum os=2 drive=10 H45=-163.036 dBFS
-spectrum os=2 drive=10 H46=-59.8443 dBFS
-spectrum os=2 drive=10 H47=-162.01 dBFS
-spectrum os=2 drive=10 H48=-60.9024 dBFS
-spectrum os=2 drive=10 H49=-172.453 dBFS
-spectrum os=2 drive=10 H50=-61.9569 dBFS
-spectrum os=2 drive=10 H51=-169.01 dBFS
-spectrum os=2 drive=10 H52=-63.0075 dBFS
-spectrum os=2 drive=10 H53=-184.22 dBFS
-spectrum os=2 drive=10 H54=-64.0543 dBFS
-spectrum os=2 drive=10 H55=-170.292 dBFS
-spectrum os=2 drive=10 H56=-65.0971 dBFS
-spectrum os=2 drive=10 H57=-165.773 dBFS
-spectrum os=2 drive=10 H58=-66.136 dBFS
-spectrum os=2 drive=10 H59=-168.056 dBFS
-spectrum os=2 drive=10 H60=-67.1708 dBFS
-spectrum os=2 drive=10 H61=-170.466 dBFS
-spectrum os=2 drive=10 H62=-68.2017 dBFS
-spectrum os=2 drive=10 H63=-168.86 dBFS
-spectrum os=2 drive=10 H64=-69.2285 dBFS
-spectrum os=2 drive=10 H65=-171.256 dBFS
+spectrum os=2 drive=10 H2=7.97626 dBFS
+spectrum os=2 drive=10 H3=-152.991 dBFS
+spectrum os=2 drive=10 H4=5.97573 dBFS
+spectrum os=2 drive=10 H5=-150.652 dBFS
+spectrum os=2 drive=10 H6=3.97526 dBFS
+spectrum os=2 drive=10 H7=-161.113 dBFS
+spectrum os=2 drive=10 H8=1.97487 dBFS
+spectrum os=2 drive=10 H9=-151.901 dBFS
+spectrum os=2 drive=10 H10=-0.0254206 dBFS
+spectrum os=2 drive=10 H11=-157.653 dBFS
+spectrum os=2 drive=10 H12=-2.02558 dBFS
+spectrum os=2 drive=10 H13=-161.835 dBFS
+spectrum os=2 drive=10 H14=-4.02558 dBFS
+spectrum os=2 drive=10 H15=-154.153 dBFS
+spectrum os=2 drive=10 H16=-6.02538 dBFS
+spectrum os=2 drive=10 H17=-157.514 dBFS
+spectrum os=2 drive=10 H18=-8.02494 dBFS
+spectrum os=2 drive=10 H19=-159.634 dBFS
+spectrum os=2 drive=10 H20=-10.0242 dBFS
+spectrum os=2 drive=10 H21=-161.722 dBFS
+spectrum os=2 drive=10 H22=-12.0231 dBFS
+spectrum os=2 drive=10 H23=-159.241 dBFS
+spectrum os=2 drive=10 H24=-14.0216 dBFS
+spectrum os=2 drive=10 H25=-165.471 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
 PASS Digital silence stays exactly silent
-spectrum os=3 drive=-10 H2=-160.969 dBFS
-spectrum os=3 drive=-10 H3=-46.398 dBFS
-spectrum os=3 drive=-10 H4=-170.214 dBFS
-spectrum os=3 drive=-10 H5=-47.3295 dBFS
-spectrum os=3 drive=-10 H6=-167.78 dBFS
-spectrum os=3 drive=-10 H7=-48.2686 dBFS
-spectrum os=3 drive=-10 H8=-176.369 dBFS
-spectrum os=3 drive=-10 H9=-49.2148 dBFS
-spectrum os=3 drive=-10 H10=-165.992 dBFS
-spectrum os=3 drive=-10 H11=-50.1678 dBFS
-spectrum os=3 drive=-10 H12=-169.787 dBFS
-spectrum os=3 drive=-10 H13=-51.1274 dBFS
-spectrum os=3 drive=-10 H14=-171.317 dBFS
-spectrum os=3 drive=-10 H15=-52.0935 dBFS
-spectrum os=3 drive=-10 H16=-166.57 dBFS
-spectrum os=3 drive=-10 H17=-53.0658 dBFS
-spectrum os=3 drive=-10 H18=-168.634 dBFS
-spectrum os=3 drive=-10 H19=-54.044 dBFS
-spectrum os=3 drive=-10 H20=-176.761 dBFS
-spectrum os=3 drive=-10 H21=-55.0279 dBFS
-spectrum os=3 drive=-10 H22=-173.673 dBFS
-spectrum os=3 drive=-10 H23=-56.0171 dBFS
-spectrum os=3 drive=-10 H24=-174.115 dBFS
-spectrum os=3 drive=-10 H25=-57.0113 dBFS
-spectrum os=3 drive=-10 H26=-178.943 dBFS
-spectrum os=3 drive=-10 H27=-58.0103 dBFS
-spectrum os=3 drive=-10 H28=-176.381 dBFS
-spectrum os=3 drive=-10 H29=-59.0139 dBFS
-spectrum os=3 drive=-10 H30=-173.431 dBFS
-spectrum os=3 drive=-10 H31=-60.0214 dBFS
-spectrum os=3 drive=-10 H32=-185.41 dBFS
-spectrum os=3 drive=-10 H33=-61.0327 dBFS
-spectrum os=3 drive=-10 H34=-193.977 dBFS
-spectrum os=3 drive=-10 H35=-62.0475 dBFS
-spectrum os=3 drive=-10 H36=-172.568 dBFS
-spectrum os=3 drive=-10 H37=-63.0655 dBFS
-spectrum os=3 drive=-10 H38=-172.732 dBFS
-spectrum os=3 drive=-10 H39=-64.0862 dBFS
-spectrum os=3 drive=-10 H40=-176.799 dBFS
-spectrum os=3 drive=-10 H41=-65.1096 dBFS
-spectrum os=3 drive=-10 H42=-173.588 dBFS
-spectrum os=3 drive=-10 H43=-66.135 dBFS
-spectrum os=3 drive=-10 H44=-172.108 dBFS
-spectrum os=3 drive=-10 H45=-67.1624 dBFS
-spectrum os=3 drive=-10 H46=-187.923 dBFS
-spectrum os=3 drive=-10 H47=-68.1916 dBFS
-spectrum os=3 drive=-10 H48=-182.56 dBFS
-spectrum os=3 drive=-10 H49=-69.2218 dBFS
-spectrum os=3 drive=-10 H50=-187.655 dBFS
-spectrum os=3 drive=-10 H51=-70.2532 dBFS
-spectrum os=3 drive=-10 H52=-197.353 dBFS
-spectrum os=3 drive=-10 H53=-71.2855 dBFS
-spectrum os=3 drive=-10 H54=-171.805 dBFS
-spectrum os=3 drive=-10 H55=-72.3186 dBFS
-spectrum os=3 drive=-10 H56=-174.593 dBFS
-spectrum os=3 drive=-10 H57=-73.3516 dBFS
-spectrum os=3 drive=-10 H58=-169.601 dBFS
-spectrum os=3 drive=-10 H59=-74.3844 dBFS
-spectrum os=3 drive=-10 H60=-171.155 dBFS
-spectrum os=3 drive=-10 H61=-75.4173 dBFS
-spectrum os=3 drive=-10 H62=-171.657 dBFS
-spectrum os=3 drive=-10 H63=-76.4495 dBFS
-spectrum os=3 drive=-10 H64=-171.493 dBFS
-spectrum os=3 drive=-10 H65=-77.4812 dBFS
+spectrum os=3 drive=-10 H2=-151.822 dBFS
+spectrum os=3 drive=-10 H3=7.95004 dBFS
+spectrum os=3 drive=-10 H4=-161.567 dBFS
+spectrum os=3 drive=-10 H5=5.94558 dBFS
+spectrum os=3 drive=-10 H6=-178.919 dBFS
+spectrum os=3 drive=-10 H7=3.94167 dBFS
+spectrum os=3 drive=-10 H8=-167.832 dBFS
+spectrum os=3 drive=-10 H9=1.93843 dBFS
+spectrum os=3 drive=-10 H10=-169.073 dBFS
+spectrum os=3 drive=-10 H11=-0.0639425 dBFS
+spectrum os=3 drive=-10 H12=-165.689 dBFS
+spectrum os=3 drive=-10 H13=-2.06523 dBFS
+spectrum os=3 drive=-10 H14=-163.569 dBFS
+spectrum os=3 drive=-10 H15=-4.06516 dBFS
+spectrum os=3 drive=-10 H16=-163.165 dBFS
+spectrum os=3 drive=-10 H17=-6.06339 dBFS
+spectrum os=3 drive=-10 H18=-161.365 dBFS
+spectrum os=3 drive=-10 H19=-8.0595 dBFS
+spectrum os=3 drive=-10 H20=-165.198 dBFS
+spectrum os=3 drive=-10 H21=-10.053 dBFS
+spectrum os=3 drive=-10 H22=-164.818 dBFS
+spectrum os=3 drive=-10 H23=-12.0432 dBFS
+spectrum os=3 drive=-10 H24=-161.327 dBFS
+spectrum os=3 drive=-10 H25=-14.0294 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
-spectrum os=3 drive=10 H2=-36.9257 dBFS
-spectrum os=3 drive=10 H3=-153.96 dBFS
-spectrum os=3 drive=10 H4=-37.8457 dBFS
-spectrum os=3 drive=10 H5=-149.278 dBFS
-spectrum os=3 drive=10 H6=-38.7722 dBFS
-spectrum os=3 drive=10 H7=-157.272 dBFS
-spectrum os=3 drive=10 H8=-39.7033 dBFS
-spectrum os=3 drive=10 H9=-153.98 dBFS
-spectrum os=3 drive=10 H10=-40.6389 dBFS
-spectrum os=3 drive=10 H11=-163.55 dBFS
-spectrum os=3 drive=10 H12=-41.5789 dBFS
-spectrum os=3 drive=10 H13=-161.177 dBFS
-spectrum os=3 drive=10 H14=-42.5231 dBFS
-spectrum os=3 drive=10 H15=-157.674 dBFS
-spectrum os=3 drive=10 H16=-43.4713 dBFS
-spectrum os=3 drive=10 H17=-160.818 dBFS
-spectrum os=3 drive=10 H18=-44.4236 dBFS
-spectrum os=3 drive=10 H19=-173.476 dBFS
-spectrum os=3 drive=10 H20=-45.3796 dBFS
-spectrum os=3 drive=10 H21=-163.436 dBFS
-spectrum os=3 drive=10 H22=-46.3392 dBFS
-spectrum os=3 drive=10 H23=-167.095 dBFS
-spectrum os=3 drive=10 H24=-47.3023 dBFS
-spectrum os=3 drive=10 H25=-176.513 dBFS
-spectrum os=3 drive=10 H26=-48.2686 dBFS
-spectrum os=3 drive=10 H27=-172.247 dBFS
-spectrum os=3 drive=10 H28=-49.2381 dBFS
-spectrum os=3 drive=10 H29=-177.317 dBFS
-spectrum os=3 drive=10 H30=-50.2104 dBFS
-spectrum os=3 drive=10 H31=-169.285 dBFS
-spectrum os=3 drive=10 H32=-51.1854 dBFS
-spectrum os=3 drive=10 H33=-164.527 dBFS
-spectrum os=3 drive=10 H34=-52.163 dBFS
-spectrum os=3 drive=10 H35=-165.942 dBFS
-spectrum os=3 drive=10 H36=-53.1428 dBFS
-spectrum os=3 drive=10 H37=-175.219 dBFS
-spectrum os=3 drive=10 H38=-54.1248 dBFS
-spectrum os=3 drive=10 H39=-160.471 dBFS
-spectrum os=3 drive=10 H40=-55.1087 dBFS
-spectrum os=3 drive=10 H41=-166.961 dBFS
-spectrum os=3 drive=10 H42=-56.0943 dBFS
-spectrum os=3 drive=10 H43=-164.737 dBFS
-spectrum os=3 drive=10 H44=-57.0815 dBFS
-spectrum os=3 drive=10 H45=-169.823 dBFS
-spectrum os=3 drive=10 H46=-58.0701 dBFS
-spectrum os=3 drive=10 H47=-169.608 dBFS
-spectrum os=3 drive=10 H48=-59.0598 dBFS
-spectrum os=3 drive=10 H49=-166.862 dBFS
-spectrum os=3 drive=10 H50=-60.0505 dBFS
-spectrum os=3 drive=10 H51=-168.463 dBFS
-spectrum os=3 drive=10 H52=-61.0421 dBFS
-spectrum os=3 drive=10 H53=-178.335 dBFS
-spectrum os=3 drive=10 H54=-62.0344 dBFS
-spectrum os=3 drive=10 H55=-173.329 dBFS
-spectrum os=3 drive=10 H56=-63.0272 dBFS
-spectrum os=3 drive=10 H57=-166.442 dBFS
-spectrum os=3 drive=10 H58=-64.0204 dBFS
-spectrum os=3 drive=10 H59=-169.144 dBFS
-spectrum os=3 drive=10 H60=-65.0138 dBFS
-spectrum os=3 drive=10 H61=-167.126 dBFS
-spectrum os=3 drive=10 H62=-66.0075 dBFS
-spectrum os=3 drive=10 H63=-169.427 dBFS
-spectrum os=3 drive=10 H64=-67.0011 dBFS
-spectrum os=3 drive=10 H65=-163.54 dBFS
+spectrum os=3 drive=10 H2=7.97458 dBFS
+spectrum os=3 drive=10 H3=-143.596 dBFS
+spectrum os=3 drive=10 H4=5.97376 dBFS
+spectrum os=3 drive=10 H5=-154.249 dBFS
+spectrum os=3 drive=10 H6=3.97302 dBFS
+spectrum os=3 drive=10 H7=-154.934 dBFS
+spectrum os=3 drive=10 H8=1.97241 dBFS
+spectrum os=3 drive=10 H9=-156.899 dBFS
+spectrum os=3 drive=10 H10=-0.0280473 dBFS
+spectrum os=3 drive=10 H11=-155.688 dBFS
+spectrum os=3 drive=10 H12=-2.02832 dBFS
+spectrum os=3 drive=10 H13=-162.6 dBFS
+spectrum os=3 drive=10 H14=-4.02835 dBFS
+spectrum os=3 drive=10 H15=-157.069 dBFS
+spectrum os=3 drive=10 H16=-6.02809 dBFS
+spectrum os=3 drive=10 H17=-169.173 dBFS
+spectrum os=3 drive=10 H18=-8.02745 dBFS
+spectrum os=3 drive=10 H19=-175.249 dBFS
+spectrum os=3 drive=10 H20=-10.0263 dBFS
+spectrum os=3 drive=10 H21=-159.631 dBFS
+spectrum os=3 drive=10 H22=-12.0247 dBFS
+spectrum os=3 drive=10 H23=-167.982 dBFS
+spectrum os=3 drive=10 H24=-14.0222 dBFS
+spectrum os=3 drive=10 H25=-164.246 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
 PASS Digital silence stays exactly silent
+PASS Harmonic energy increases with Drive
+PASS Harmonic energy increases with Drive
+PASS Harmonic energy increases with Drive
+PASS Harmonic energy increases with Drive
+PASS Harmonic energy increases with Drive
+PASS Harmonic energy increases with Drive
 PASS Harmonic energy increases with Drive
 PASS Harmonic energy increases with Drive
 PASS Harmonic energy increases with Drive
@@ -555,11 +241,153 @@ PASS Harmonic energy increases with Drive
 PASS Harmonic energy increases with Drive
 PASS Harmonic energy increases with Drive
 PASS Low Drive introduces only the first selected harmonic
+stage middle active=0.0997279 waiting=1.3787e-07
 PASS Higher orders enter at successive Drive thresholds
 PASS Successive harmonics retain descending volume steps at full Drive
 PASS Low Drive introduces only the first selected harmonic
+stage middle active=0.0997559 waiting=3.83488e-08
 PASS Higher orders enter at successive Drive thresholds
 PASS Successive harmonics retain descending volume steps at full Drive
+stage=1 sign=-1 target=-7.99653 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+waiting residual=-140.134 dBc
+PASS Following harmonic remains at least 80 dB below the active stage
+stage=2 sign=-1 target=-9.99632 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+waiting residual=-137.112 dBc
+PASS Following harmonic remains at least 80 dB below the active stage
+stage=3 sign=-1 target=-11.996 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+waiting residual=-134.799 dBc
+PASS Following harmonic remains at least 80 dB below the active stage
+stage=4 sign=-1 target=-13.9957 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+waiting residual=-122.32 dBc
+PASS Following harmonic remains at least 80 dB below the active stage
+stage=5 sign=-1 target=-15.9954 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+waiting residual=-113.643 dBc
+PASS Following harmonic remains at least 80 dB below the active stage
+stage=6 sign=-1 target=-17.9951 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+waiting residual=-107.921 dBc
+PASS Following harmonic remains at least 80 dB below the active stage
+stage=7 sign=-1 target=-19.9949 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+waiting residual=-103.32 dBc
+PASS Following harmonic remains at least 80 dB below the active stage
+stage=8 sign=-1 target=-21.9947 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+waiting residual=-99.1855 dBc
+PASS Following harmonic remains at least 80 dB below the active stage
+stage=9 sign=-1 target=-23.9945 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+waiting residual=-95.4267 dBc
+PASS Following harmonic remains at least 80 dB below the active stage
+stage=10 sign=-1 target=-25.9943 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+waiting residual=-92.0493 dBc
+PASS Following harmonic remains at least 80 dB below the active stage
+stage=11 sign=-1 target=-27.9942 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+waiting residual=-89.1357 dBc
+PASS Following harmonic remains at least 80 dB below the active stage
+stage=12 sign=-1 target=-29.9942 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+PASS Highest harmonic reaches -8 dBc at maximum Drive
+PASS Adjacent selected harmonics remain two dB apart
+PASS Adjacent selected harmonics remain two dB apart
+PASS Adjacent selected harmonics remain two dB apart
+PASS Adjacent selected harmonics remain two dB apart
+PASS Adjacent selected harmonics remain two dB apart
+PASS Adjacent selected harmonics remain two dB apart
+PASS Adjacent selected harmonics remain two dB apart
+PASS Adjacent selected harmonics remain two dB apart
+PASS Adjacent selected harmonics remain two dB apart
+PASS Adjacent selected harmonics remain two dB apart
+PASS Adjacent selected harmonics remain two dB apart
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+stage=1 sign=1 target=-7.99664 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+waiting residual=-145.453 dBc
+PASS Following harmonic remains at least 80 dB below the active stage
+stage=2 sign=1 target=-9.99672 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+waiting residual=-140.038 dBc
+PASS Following harmonic remains at least 80 dB below the active stage
+stage=3 sign=1 target=-11.9968 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+waiting residual=-134.499 dBc
+PASS Following harmonic remains at least 80 dB below the active stage
+stage=4 sign=1 target=-13.9969 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+waiting residual=-127.744 dBc
+PASS Following harmonic remains at least 80 dB below the active stage
+stage=5 sign=1 target=-15.997 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+waiting residual=-124.582 dBc
+PASS Following harmonic remains at least 80 dB below the active stage
+stage=6 sign=1 target=-17.9971 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+waiting residual=-122.849 dBc
+PASS Following harmonic remains at least 80 dB below the active stage
+stage=7 sign=1 target=-19.9972 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+waiting residual=-120.886 dBc
+PASS Following harmonic remains at least 80 dB below the active stage
+stage=8 sign=1 target=-21.9972 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+waiting residual=-117.827 dBc
+PASS Following harmonic remains at least 80 dB below the active stage
+stage=9 sign=1 target=-23.9973 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+waiting residual=-115.448 dBc
+PASS Following harmonic remains at least 80 dB below the active stage
+stage=10 sign=1 target=-25.9974 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+waiting residual=-113.49 dBc
+PASS Following harmonic remains at least 80 dB below the active stage
+stage=11 sign=1 target=-27.9975 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+waiting residual=-112.227 dBc
+PASS Following harmonic remains at least 80 dB below the active stage
+stage=12 sign=1 target=-29.9976 dBc
+PASS Each harmonic reaches its two-dB staircase target before the next stage
+PASS Highest harmonic reaches -8 dBc at maximum Drive
+PASS Adjacent selected harmonics remain two dB apart
+PASS Adjacent selected harmonics remain two dB apart
+PASS Adjacent selected harmonics remain two dB apart
+PASS Adjacent selected harmonics remain two dB apart
+PASS Adjacent selected harmonics remain two dB apart
+PASS Adjacent selected harmonics remain two dB apart
+PASS Adjacent selected harmonics remain two dB apart
+PASS Adjacent selected harmonics remain two dB apart
+PASS Adjacent selected harmonics remain two dB apart
+PASS Adjacent selected harmonics remain two dB apart
+PASS Adjacent selected harmonics remain two dB apart
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
+PASS Final squeeze adds 22 dB while preserving the twelve-order staircase
 PASS HEAT Tone coefficients change Harmonix spectrum
 PASS Overload remains finite at all sample rates and oversampling settings
 PASS Meter pulses with input audio even at zero Drive
