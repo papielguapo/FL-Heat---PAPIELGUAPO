@@ -145,9 +145,9 @@ int main(int argc,char** argv)
                 const auto data=render(sign*drive,0,2);
                 for(int stage=0;stage<12;++stage)
                 {
-                    const double level=harmonic(data,first+2*stage);
+                    const double level=harmonic(data,first+2*stage)/harmonic(data,1);
                     if(previous[stage]>3e-6)
-                        check(level>=previous[stage]*0.998,"Existing harmonic never falls as Drive rises");
+                        check(level>=previous[stage]*0.998,"Relative harmonic strength never falls as Drive rises");
                     if(level>3e-6) previous[stage]=level;
                 }
                 const double firstLevel=harmonic(data,first);
@@ -189,6 +189,25 @@ int main(int argc,char** argv)
                     render(drive,10,os,rate,4.0f);
         check(true,"Overload remains finite at all sample rates and oversampling settings");
 
+        for(int os : {0,2,3})
+            for(float sign : {-1.0f,1.0f})
+                for(float drive : {4.0f,8.0f,10.0f})
+                    for(float tone : {-10.0f,0.0f,10.0f})
+                    {
+                        const auto data=render(sign*drive,tone,os);
+                        double energy=0; for(float value:data) energy+=value*value;
+                        const double rms=std::sqrt(energy/data.size());
+                        const double error=20*std::log10(rms/(0.5/std::sqrt(2.0)));
+                        std::cout << "autogain os="<<os<<" drive="<<sign*drive<<" tone="<<tone<<" error="<<error<<" dB\n";
+                        check(std::abs(error)<0.30,"Harmonix RMS remains within 0.3 dB of input on calibration reference");
+                    }
+        for(float level : {0.05f,0.8f})
+        {
+            const auto data=render(10,0,2,48000,level);
+            double energy=0;for(float value:data) energy+=value*value;
+            check(std::abs(20*std::log10(std::sqrt(energy/data.size())/(level/std::sqrt(2.0))))<0.30,
+                  "Auto compensation remains consistent at quiet and loud input levels");
+        }
         flheat::HeatDSP pulse;
         pulse.prepare(48000,256);pulse.setHarmonix(true);pulse.setParameters(0,0,false,2);
         juce::AudioBuffer<float> pulseInput(2,256);

@@ -1,0 +1,24 @@
+FL HEAT — Autocompensación de Harmonix
+2026-12-10
+Compensación calculada desde la energía del banco armónico, Drive y Tone.
+Ganancia compartida entre canales; suavizado 50 ms; atenuación de 0 a −40 dB.
+No es compresión, limitación ni un seguidor de volumen de la señal.
+La referencia de cálculo es una senoide de 220 Hz; con música la igualación es aproximada.
+54 combinaciones de Drive, Tone y sobremuestreo: error RMS -0.188536 a 0.000371 dB respecto a entrada.
+También se comprobaron entradas de 0,05 y 0,8 de amplitud, silencio digital, crecimiento relativo y familias armónicas.
+HEAT: los doce renders de referencia permanecen idénticos muestra por muestra.
+
+CPU: mediana de 3 pasadas de 8 segundos; estéreo, bloques 256, controles quietos, sin interfaz.
+Porcentaje de tiempo de proceso de un hilo respecto al tiempo de audio; depende del equipo.
+HEAT, 1x, Drive 1: 0.248 %
+HEAT, 1x, Drive 8: 0.243 %
+HEAT, 4x, Drive 1: 1.421 %
+HEAT, 4x, Drive 8: 1.791 %
+HEAT, 8x, Drive 1: 3.093 %
+HEAT, 8x, Drive 8: 3.542 %
+Harmonix, 1x, Drive 1: 0.267 %
+Harmonix, 1x, Drive 8: 0.278 %
+Harmonix, 4x, Drive 1: 1.618 %
+Harmonix, 4x, Drive 8: 1.727 %
+Harmonix, 8x, Drive 1: 3.673 %
+Harmonix, 8x, Drive 8: 3.795 %

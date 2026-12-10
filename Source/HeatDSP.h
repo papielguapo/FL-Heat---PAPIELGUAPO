@@ -95,6 +95,9 @@ public:
     void reset() noexcept
     {
         hasProcessed = false;
+        harmonixAutoGain.setCurrentAndTargetValue (1.0f);
+        autoGainDrive = autoGainTone = 1000.0f;
+        autoGainOS = -1;
         for (auto& os : oversamplers)
             if (os != nullptr)
                 os->reset();
@@ -147,6 +150,17 @@ public:
         targetDrive  = juce::jlimit (-10.0f, 10.0f, driveValue);
         targetTone   = juce::jlimit (-10.0f, 10.0f, toneValue);
         targetBypass = isBypassed;
+        if (targetDrive != autoGainDrive || targetTone != autoGainTone || currentOSMode != autoGainOS)
+        {
+            const float gain = computeHarmonixAutoGain (targetDrive, targetTone);
+            if (! hasProcessed)
+                harmonixAutoGain.setCurrentAndTargetValue (gain);
+            else
+                harmonixAutoGain.setTargetValue (gain);
+            autoGainDrive = targetDrive;
+            autoGainTone = targetTone;
+            autoGainOS = currentOSMode;
+        }
 
         driveSmoothed.setTargetValue (targetDrive);
         toneSmoothed.setTargetValue (targetTone);
@@ -491,6 +505,7 @@ public:
             const float tone  = toneSmoothed.getNextValue();
             lastDriveVal = drive;
             const float engineMix = harmonixMix.getNextValue();
+            const float compensation = harmonixAutoGain.getNextValue();
 
             const auto coef = controlsMoving
                 ? computeOcelotCoefficients (drive, tone, oversampledRate, false) : fixedCoef;
@@ -504,10 +519,10 @@ public:
             {
                 const float x = chPtr[ch][i];
                 // Run both engines only during a mode crossfade.
-                float y = engineMix >= 1.0f ? processHarmonixSample (ch, x, shape, harmonicCoef)
+                float y = engineMix >= 1.0f ? processHarmonixSample (ch, x, shape, harmonicCoef) * compensation
                                           : processOcelotSample (ch, x, coef);
                 if (engineMix > 0.0f && engineMix < 1.0f)
-                    y += engineMix * (processHarmonixSample (ch, x, shape, harmonicCoef) - y);
+                    y += engineMix * (processHarmonixSample (ch, x, shape, harmonicCoef) * compensation - y);
 
                 const float delta = std::abs (y - x);
                 if (delta > blockPeakActivity)
@@ -573,6 +588,35 @@ public:
     }
 
 private:
+    float computeHarmonixAutoGain (float drive, float tone) const noexcept
+    {
+        const auto shape = makeHarmonicShape (drive, drive < 0 ? oddCalibration : evenCalibration);
+        if (shape.count == 0)
+            return 1.0f;
+        // Energy of orthogonal harmonics at the same calibration reference as the bank.
+        // This is a parameter-based gain: it does not follow audio transients or raise noise.
+        const auto c = computeOcelotCoefficients (drive < 0 ? -10.0f : 10.0f, tone, oversampledRate, false);
+        constexpr double referenceHz = 220.0;
+        const auto fundamentalZ = std::polar (1.0, -2.0 * juce::MathConstants<double>::pi * referenceHz / oversampledRate);
+        const double pre = std::abs (static_cast<double> (c.preScaleCoef) - fundamentalZ);
+        const double dryDC = currentOSMode == 0 ? 1.0
+            : std::abs ((1.0 - fundamentalZ) / (1.0 - static_cast<double> (dcBlockerR) * fundamentalZ));
+        double energy = dryDC * dryDC;
+        for (int stage = 0; stage < shape.count; ++stage)
+        {
+            const int order = 2 * stage + (drive < 0 ? 3 : 2);
+            const auto z = std::polar (1.0, -2.0 * juce::MathConstants<double>::pi * referenceHz * order / oversampledRate);
+            const auto low = static_cast<double> (c.preDiffCoef) / (1.0 - (1.0 - c.preDiffCoef) * z);
+            const double post = std::abs ((static_cast<double> (c.preCoef1) * c.postMix1
+                                          + static_cast<double> (c.postG) * low) * static_cast<double> (c.postA1));
+            const double dc = std::abs ((1.0 - z) / (1.0 - static_cast<double> (dcBlockerR) * z));
+            const double dcMagnitude = currentOSMode == 0 ? dc : dc * dc;
+            const double amplitude = shape.weights[static_cast<size_t> (stage)] * shape.injectionGain * pre * post * dcMagnitude;
+            energy += amplitude * amplitude;
+        }
+        return static_cast<float> (juce::jlimit (0.01, 1.0, 1.0 / std::sqrt (std::max (1.0, energy))));
+    }
+
     void updateRatesForMode (int osMode) noexcept
     {
         static constexpr double kFactors[4] = { 1.0, 2.0, 4.0, 8.0 };
@@ -586,6 +630,11 @@ private:
         harmonixMix.reset (oversampledRate, 0.025);
         harmonixMix.setCurrentAndTargetValue (modeMix);
         harmonixMix.setTargetValue (modeTarget);
+        const float compensation = harmonixAutoGain.getCurrentValue();
+        const float compensationTarget = harmonixAutoGain.getTargetValue();
+        harmonixAutoGain.reset (oversampledRate, 0.050);
+        harmonixAutoGain.setCurrentAndTargetValue (compensation);
+        harmonixAutoGain.setTargetValue (compensationTarget);
         harmonixRelease = static_cast<float> (std::exp (-1.0 / (0.3 * oversampledRate)));
         driveSmoothed.reset (oversampledRate, 0.020);
         toneSmoothed.reset (oversampledRate, 0.020);
@@ -628,6 +677,9 @@ private:
     int harmonixHold[2] {};
     float harmonixRelease = 0.9999f;
     juce::SmoothedValue<float, juce::ValueSmoothingTypes::Linear> harmonixMix;
+    juce::SmoothedValue<float, juce::ValueSmoothingTypes::Linear> harmonixAutoGain { 1.0f };
+    float autoGainDrive = 1000.0f, autoGainTone = 1000.0f;
+    int autoGainOS = -1;
     float stateZ0[2] = { 0.0f, 0.0f };
     float stateZ1[2] = { 0.0f, 0.0f };
     float dcX1[2]    = { 0.0f, 0.0f };

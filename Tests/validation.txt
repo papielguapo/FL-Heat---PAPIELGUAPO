@@ -1,219 +1,219 @@
-spectrum os=0 drive=-10 H2=-295.833 dBFS
-spectrum os=0 drive=-10 H3=7.9797 dBFS
-spectrum os=0 drive=-10 H4=-289.145 dBFS
-spectrum os=0 drive=-10 H5=5.97975 dBFS
-spectrum os=0 drive=-10 H6=-285.255 dBFS
-spectrum os=0 drive=-10 H7=3.97979 dBFS
-spectrum os=0 drive=-10 H8=-285.565 dBFS
-spectrum os=0 drive=-10 H9=1.97982 dBFS
-spectrum os=0 drive=-10 H10=-281.916 dBFS
-spectrum os=0 drive=-10 H11=-0.0201613 dBFS
-spectrum os=0 drive=-10 H12=-278.897 dBFS
-spectrum os=0 drive=-10 H13=-2.02015 dBFS
-spectrum os=0 drive=-10 H14=-291.959 dBFS
-spectrum os=0 drive=-10 H15=-4.02016 dBFS
-spectrum os=0 drive=-10 H16=-286.035 dBFS
-spectrum os=0 drive=-10 H17=-6.02019 dBFS
-spectrum os=0 drive=-10 H18=-296.876 dBFS
-spectrum os=0 drive=-10 H19=-8.02025 dBFS
-spectrum os=0 drive=-10 H20=-281.637 dBFS
-spectrum os=0 drive=-10 H21=-10.0203 dBFS
-spectrum os=0 drive=-10 H22=-274.087 dBFS
-spectrum os=0 drive=-10 H23=-12.0205 dBFS
-spectrum os=0 drive=-10 H24=-272.17 dBFS
-spectrum os=0 drive=-10 H25=-14.0206 dBFS
+spectrum os=0 drive=-10 H2=-300 dBFS
+spectrum os=0 drive=-10 H3=-10.3958 dBFS
+spectrum os=0 drive=-10 H4=-300 dBFS
+spectrum os=0 drive=-10 H5=-12.3958 dBFS
+spectrum os=0 drive=-10 H6=-300 dBFS
+spectrum os=0 drive=-10 H7=-14.3957 dBFS
+spectrum os=0 drive=-10 H8=-300 dBFS
+spectrum os=0 drive=-10 H9=-16.3957 dBFS
+spectrum os=0 drive=-10 H10=-300 dBFS
+spectrum os=0 drive=-10 H11=-18.3957 dBFS
+spectrum os=0 drive=-10 H12=-297.268 dBFS
+spectrum os=0 drive=-10 H13=-20.3957 dBFS
+spectrum os=0 drive=-10 H14=-300 dBFS
+spectrum os=0 drive=-10 H15=-22.3957 dBFS
+spectrum os=0 drive=-10 H16=-300 dBFS
+spectrum os=0 drive=-10 H17=-24.3957 dBFS
+spectrum os=0 drive=-10 H18=-300 dBFS
+spectrum os=0 drive=-10 H19=-26.3958 dBFS
+spectrum os=0 drive=-10 H20=-300 dBFS
+spectrum os=0 drive=-10 H21=-28.3958 dBFS
+spectrum os=0 drive=-10 H22=-292.463 dBFS
+spectrum os=0 drive=-10 H23=-30.396 dBFS
+spectrum os=0 drive=-10 H24=-290.546 dBFS
+spectrum os=0 drive=-10 H25=-32.3961 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
-spectrum os=0 drive=10 H2=7.97968 dBFS
-spectrum os=0 drive=10 H3=-184.561 dBFS
-spectrum os=0 drive=10 H4=5.97972 dBFS
-spectrum os=0 drive=10 H5=-180.956 dBFS
-spectrum os=0 drive=10 H6=3.97977 dBFS
-spectrum os=0 drive=10 H7=-173.103 dBFS
-spectrum os=0 drive=10 H8=1.9798 dBFS
-spectrum os=0 drive=10 H9=-182.678 dBFS
-spectrum os=0 drive=10 H10=-0.020172 dBFS
-spectrum os=0 drive=10 H11=-171.121 dBFS
-spectrum os=0 drive=10 H12=-2.02016 dBFS
-spectrum os=0 drive=10 H13=-177.588 dBFS
-spectrum os=0 drive=10 H14=-4.02015 dBFS
-spectrum os=0 drive=10 H15=-166.455 dBFS
-spectrum os=0 drive=10 H16=-6.02017 dBFS
-spectrum os=0 drive=10 H17=-170.093 dBFS
-spectrum os=0 drive=10 H18=-8.0202 dBFS
-spectrum os=0 drive=10 H19=-175.208 dBFS
-spectrum os=0 drive=10 H20=-10.0203 dBFS
-spectrum os=0 drive=10 H21=-166.856 dBFS
-spectrum os=0 drive=10 H22=-12.0204 dBFS
-spectrum os=0 drive=10 H23=-169.641 dBFS
-spectrum os=0 drive=10 H24=-14.0205 dBFS
-spectrum os=0 drive=10 H25=-172.28 dBFS
-PASS Harmonix creates selected harmonic family
-PASS Opposite harmonic family suppressed by at least 80 dB
-PASS Higher Chebyshev orders present
-PASS Digital silence stays exactly silent
-spectrum os=1 drive=-10 H2=-300 dBFS
-spectrum os=1 drive=-10 H3=7.97501 dBFS
-spectrum os=1 drive=-10 H4=-292.059 dBFS
-spectrum os=1 drive=-10 H5=5.97435 dBFS
-spectrum os=1 drive=-10 H6=-286.985 dBFS
-spectrum os=1 drive=-10 H7=3.97377 dBFS
-spectrum os=1 drive=-10 H8=-288.364 dBFS
-spectrum os=1 drive=-10 H9=1.9733 dBFS
-spectrum os=1 drive=-10 H10=-282.457 dBFS
-spectrum os=1 drive=-10 H11=-0.0270223 dBFS
-spectrum os=1 drive=-10 H12=-283.391 dBFS
-spectrum os=1 drive=-10 H13=-2.02718 dBFS
-spectrum os=1 drive=-10 H14=-293.119 dBFS
-spectrum os=1 drive=-10 H15=-4.02712 dBFS
-spectrum os=1 drive=-10 H16=-277.514 dBFS
-spectrum os=1 drive=-10 H17=-6.02681 dBFS
-spectrum os=1 drive=-10 H18=-285.585 dBFS
-spectrum os=1 drive=-10 H19=-8.02618 dBFS
-spectrum os=1 drive=-10 H20=-300 dBFS
-spectrum os=1 drive=-10 H21=-10.0252 dBFS
-spectrum os=1 drive=-10 H22=-276.021 dBFS
-spectrum os=1 drive=-10 H23=-12.0237 dBFS
-spectrum os=1 drive=-10 H24=-276.157 dBFS
-spectrum os=1 drive=-10 H25=-14.0217 dBFS
-PASS Harmonix creates selected harmonic family
-PASS Opposite harmonic family suppressed by at least 80 dB
-PASS Higher Chebyshev orders present
-spectrum os=1 drive=10 H2=7.97949 dBFS
-spectrum os=1 drive=10 H3=-152.916 dBFS
-spectrum os=1 drive=10 H4=5.97951 dBFS
-spectrum os=1 drive=10 H5=-149.623 dBFS
-spectrum os=1 drive=10 H6=3.97952 dBFS
-spectrum os=1 drive=10 H7=-157.972 dBFS
-spectrum os=1 drive=10 H8=1.97953 dBFS
-spectrum os=1 drive=10 H9=-158.942 dBFS
-spectrum os=1 drive=10 H10=-0.0204657 dBFS
-spectrum os=1 drive=10 H11=-164.446 dBFS
-spectrum os=1 drive=10 H12=-2.02047 dBFS
-spectrum os=1 drive=10 H13=-160.936 dBFS
-spectrum os=1 drive=10 H14=-4.02047 dBFS
-spectrum os=1 drive=10 H15=-158.317 dBFS
-spectrum os=1 drive=10 H16=-6.02049 dBFS
-spectrum os=1 drive=10 H17=-161.464 dBFS
-spectrum os=1 drive=10 H18=-8.02051 dBFS
-spectrum os=1 drive=10 H19=-161.246 dBFS
-spectrum os=1 drive=10 H20=-10.0205 dBFS
-spectrum os=1 drive=10 H21=-159.076 dBFS
-spectrum os=1 drive=10 H22=-12.0206 dBFS
-spectrum os=1 drive=10 H23=-164.08 dBFS
-spectrum os=1 drive=10 H24=-14.0206 dBFS
-spectrum os=1 drive=10 H25=-163.661 dBFS
+spectrum os=0 drive=10 H2=-10.3958 dBFS
+spectrum os=0 drive=10 H3=-186.129 dBFS
+spectrum os=0 drive=10 H4=-12.3958 dBFS
+spectrum os=0 drive=10 H5=-186.804 dBFS
+spectrum os=0 drive=10 H6=-14.3957 dBFS
+spectrum os=0 drive=10 H7=-191.821 dBFS
+spectrum os=0 drive=10 H8=-16.3957 dBFS
+spectrum os=0 drive=10 H9=-185.567 dBFS
+spectrum os=0 drive=10 H10=-18.3957 dBFS
+spectrum os=0 drive=10 H11=-192.657 dBFS
+spectrum os=0 drive=10 H12=-20.3957 dBFS
+spectrum os=0 drive=10 H13=-186.867 dBFS
+spectrum os=0 drive=10 H14=-22.3957 dBFS
+spectrum os=0 drive=10 H15=-184.133 dBFS
+spectrum os=0 drive=10 H16=-24.3957 dBFS
+spectrum os=0 drive=10 H17=-182.774 dBFS
+spectrum os=0 drive=10 H18=-26.3957 dBFS
+spectrum os=0 drive=10 H19=-191.775 dBFS
+spectrum os=0 drive=10 H20=-28.3958 dBFS
+spectrum os=0 drive=10 H21=-181.218 dBFS
+spectrum os=0 drive=10 H22=-30.3959 dBFS
+spectrum os=0 drive=10 H23=-180.864 dBFS
+spectrum os=0 drive=10 H24=-32.396 dBFS
+spectrum os=0 drive=10 H25=-183.994 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
 PASS Digital silence stays exactly silent
-spectrum os=2 drive=-10 H2=-300 dBFS
-spectrum os=2 drive=-10 H3=7.96361 dBFS
-spectrum os=2 drive=-10 H4=-294.567 dBFS
-spectrum os=2 drive=-10 H5=5.96123 dBFS
-spectrum os=2 drive=-10 H6=-288.842 dBFS
-spectrum os=2 drive=-10 H7=3.95917 dBFS
-spectrum os=2 drive=-10 H8=-289.257 dBFS
-spectrum os=2 drive=-10 H9=1.95752 dBFS
-spectrum os=2 drive=-10 H10=-283.612 dBFS
-spectrum os=2 drive=-10 H11=-0.0436338 dBFS
-spectrum os=2 drive=-10 H12=-286.222 dBFS
-spectrum os=2 drive=-10 H13=-2.04416 dBFS
-spectrum os=2 drive=-10 H14=-300 dBFS
-spectrum os=2 drive=-10 H15=-4.04394 dBFS
-spectrum os=2 drive=-10 H16=-275.543 dBFS
-spectrum os=2 drive=-10 H17=-6.0428 dBFS
-spectrum os=2 drive=-10 H18=-284.391 dBFS
-spectrum os=2 drive=-10 H19=-8.04056 dBFS
-spectrum os=2 drive=-10 H20=-288.313 dBFS
-spectrum os=2 drive=-10 H21=-10.037 dBFS
-spectrum os=2 drive=-10 H22=-276.64 dBFS
-spectrum os=2 drive=-10 H23=-12.0318 dBFS
-spectrum os=2 drive=-10 H24=-279.508 dBFS
-spectrum os=2 drive=-10 H25=-14.0247 dBFS
+spectrum os=1 drive=-10 H2=-167.836 dBFS
+spectrum os=1 drive=-10 H3=-10.4005 dBFS
+spectrum os=1 drive=-10 H4=-177.677 dBFS
+spectrum os=1 drive=-10 H5=-12.4011 dBFS
+spectrum os=1 drive=-10 H6=-179.225 dBFS
+spectrum os=1 drive=-10 H7=-14.4017 dBFS
+spectrum os=1 drive=-10 H8=-179.778 dBFS
+spectrum os=1 drive=-10 H9=-16.4022 dBFS
+spectrum os=1 drive=-10 H10=-182.623 dBFS
+spectrum os=1 drive=-10 H11=-18.4025 dBFS
+spectrum os=1 drive=-10 H12=-184.036 dBFS
+spectrum os=1 drive=-10 H13=-20.4026 dBFS
+spectrum os=1 drive=-10 H14=-188.336 dBFS
+spectrum os=1 drive=-10 H15=-22.4026 dBFS
+spectrum os=1 drive=-10 H16=-185.001 dBFS
+spectrum os=1 drive=-10 H17=-24.4023 dBFS
+spectrum os=1 drive=-10 H18=-185.499 dBFS
+spectrum os=1 drive=-10 H19=-26.4017 dBFS
+spectrum os=1 drive=-10 H20=-184.991 dBFS
+spectrum os=1 drive=-10 H21=-28.4006 dBFS
+spectrum os=1 drive=-10 H22=-189.818 dBFS
+spectrum os=1 drive=-10 H23=-30.3992 dBFS
+spectrum os=1 drive=-10 H24=-188.153 dBFS
+spectrum os=1 drive=-10 H25=-32.3972 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
-spectrum os=2 drive=10 H2=7.97626 dBFS
-spectrum os=2 drive=10 H3=-152.991 dBFS
-spectrum os=2 drive=10 H4=5.97573 dBFS
-spectrum os=2 drive=10 H5=-150.652 dBFS
-spectrum os=2 drive=10 H6=3.97526 dBFS
-spectrum os=2 drive=10 H7=-161.113 dBFS
-spectrum os=2 drive=10 H8=1.97487 dBFS
-spectrum os=2 drive=10 H9=-151.901 dBFS
-spectrum os=2 drive=10 H10=-0.0254206 dBFS
-spectrum os=2 drive=10 H11=-157.653 dBFS
-spectrum os=2 drive=10 H12=-2.02558 dBFS
-spectrum os=2 drive=10 H13=-161.835 dBFS
-spectrum os=2 drive=10 H14=-4.02558 dBFS
-spectrum os=2 drive=10 H15=-154.153 dBFS
-spectrum os=2 drive=10 H16=-6.02538 dBFS
-spectrum os=2 drive=10 H17=-157.514 dBFS
-spectrum os=2 drive=10 H18=-8.02494 dBFS
-spectrum os=2 drive=10 H19=-159.634 dBFS
-spectrum os=2 drive=10 H20=-10.0242 dBFS
-spectrum os=2 drive=10 H21=-161.722 dBFS
-spectrum os=2 drive=10 H22=-12.0231 dBFS
-spectrum os=2 drive=10 H23=-159.241 dBFS
-spectrum os=2 drive=10 H24=-14.0216 dBFS
-spectrum os=2 drive=10 H25=-165.471 dBFS
+spectrum os=1 drive=10 H2=-10.396 dBFS
+spectrum os=1 drive=10 H3=-170.206 dBFS
+spectrum os=1 drive=10 H4=-12.396 dBFS
+spectrum os=1 drive=10 H5=-174.071 dBFS
+spectrum os=1 drive=10 H6=-14.3959 dBFS
+spectrum os=1 drive=10 H7=-181.829 dBFS
+spectrum os=1 drive=10 H8=-16.3959 dBFS
+spectrum os=1 drive=10 H9=-201.949 dBFS
+spectrum os=1 drive=10 H10=-18.3959 dBFS
+spectrum os=1 drive=10 H11=-175.652 dBFS
+spectrum os=1 drive=10 H12=-20.3959 dBFS
+spectrum os=1 drive=10 H13=-184.265 dBFS
+spectrum os=1 drive=10 H14=-22.3959 dBFS
+spectrum os=1 drive=10 H15=-175.865 dBFS
+spectrum os=1 drive=10 H16=-24.396 dBFS
+spectrum os=1 drive=10 H17=-181.655 dBFS
+spectrum os=1 drive=10 H18=-26.396 dBFS
+spectrum os=1 drive=10 H19=-180.867 dBFS
+spectrum os=1 drive=10 H20=-28.396 dBFS
+spectrum os=1 drive=10 H21=-187.101 dBFS
+spectrum os=1 drive=10 H22=-30.3961 dBFS
+spectrum os=1 drive=10 H23=-194.922 dBFS
+spectrum os=1 drive=10 H24=-32.3961 dBFS
+spectrum os=1 drive=10 H25=-183.408 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
 PASS Digital silence stays exactly silent
-spectrum os=3 drive=-10 H2=-151.822 dBFS
-spectrum os=3 drive=-10 H3=7.95004 dBFS
-spectrum os=3 drive=-10 H4=-161.567 dBFS
-spectrum os=3 drive=-10 H5=5.94558 dBFS
-spectrum os=3 drive=-10 H6=-178.919 dBFS
-spectrum os=3 drive=-10 H7=3.94167 dBFS
-spectrum os=3 drive=-10 H8=-167.832 dBFS
-spectrum os=3 drive=-10 H9=1.93843 dBFS
-spectrum os=3 drive=-10 H10=-169.073 dBFS
-spectrum os=3 drive=-10 H11=-0.0639425 dBFS
-spectrum os=3 drive=-10 H12=-165.689 dBFS
-spectrum os=3 drive=-10 H13=-2.06523 dBFS
-spectrum os=3 drive=-10 H14=-163.569 dBFS
-spectrum os=3 drive=-10 H15=-4.06516 dBFS
-spectrum os=3 drive=-10 H16=-163.165 dBFS
-spectrum os=3 drive=-10 H17=-6.06339 dBFS
-spectrum os=3 drive=-10 H18=-161.365 dBFS
-spectrum os=3 drive=-10 H19=-8.0595 dBFS
-spectrum os=3 drive=-10 H20=-165.198 dBFS
-spectrum os=3 drive=-10 H21=-10.053 dBFS
-spectrum os=3 drive=-10 H22=-164.818 dBFS
-spectrum os=3 drive=-10 H23=-12.0432 dBFS
-spectrum os=3 drive=-10 H24=-161.327 dBFS
-spectrum os=3 drive=-10 H25=-14.0294 dBFS
+spectrum os=2 drive=-10 H2=-164.339 dBFS
+spectrum os=2 drive=-10 H3=-10.4118 dBFS
+spectrum os=2 drive=-10 H4=-171.194 dBFS
+spectrum os=2 drive=-10 H5=-12.4142 dBFS
+spectrum os=2 drive=-10 H6=-173.803 dBFS
+spectrum os=2 drive=-10 H7=-14.4163 dBFS
+spectrum os=2 drive=-10 H8=-174.45 dBFS
+spectrum os=2 drive=-10 H9=-16.4179 dBFS
+spectrum os=2 drive=-10 H10=-174.288 dBFS
+spectrum os=2 drive=-10 H11=-18.4191 dBFS
+spectrum os=2 drive=-10 H12=-179.718 dBFS
+spectrum os=2 drive=-10 H13=-20.4196 dBFS
+spectrum os=2 drive=-10 H14=-184.37 dBFS
+spectrum os=2 drive=-10 H15=-22.4194 dBFS
+spectrum os=2 drive=-10 H16=-176.114 dBFS
+spectrum os=2 drive=-10 H17=-24.4183 dBFS
+spectrum os=2 drive=-10 H18=-178.477 dBFS
+spectrum os=2 drive=-10 H19=-26.416 dBFS
+spectrum os=2 drive=-10 H20=-182.373 dBFS
+spectrum os=2 drive=-10 H21=-28.4125 dBFS
+spectrum os=2 drive=-10 H22=-180.072 dBFS
+spectrum os=2 drive=-10 H23=-30.4073 dBFS
+spectrum os=2 drive=-10 H24=-179.644 dBFS
+spectrum os=2 drive=-10 H25=-32.4002 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
-spectrum os=3 drive=10 H2=7.97458 dBFS
-spectrum os=3 drive=10 H3=-143.596 dBFS
-spectrum os=3 drive=10 H4=5.97376 dBFS
-spectrum os=3 drive=10 H5=-154.249 dBFS
-spectrum os=3 drive=10 H6=3.97302 dBFS
-spectrum os=3 drive=10 H7=-154.934 dBFS
-spectrum os=3 drive=10 H8=1.97241 dBFS
-spectrum os=3 drive=10 H9=-156.899 dBFS
-spectrum os=3 drive=10 H10=-0.0280473 dBFS
-spectrum os=3 drive=10 H11=-155.688 dBFS
-spectrum os=3 drive=10 H12=-2.02832 dBFS
-spectrum os=3 drive=10 H13=-162.6 dBFS
-spectrum os=3 drive=10 H14=-4.02835 dBFS
-spectrum os=3 drive=10 H15=-157.069 dBFS
-spectrum os=3 drive=10 H16=-6.02809 dBFS
-spectrum os=3 drive=10 H17=-169.173 dBFS
-spectrum os=3 drive=10 H18=-8.02745 dBFS
-spectrum os=3 drive=10 H19=-175.249 dBFS
-spectrum os=3 drive=10 H20=-10.0263 dBFS
-spectrum os=3 drive=10 H21=-159.631 dBFS
-spectrum os=3 drive=10 H22=-12.0247 dBFS
-spectrum os=3 drive=10 H23=-167.982 dBFS
-spectrum os=3 drive=10 H24=-14.0222 dBFS
-spectrum os=3 drive=10 H25=-164.246 dBFS
+spectrum os=2 drive=10 H2=-10.3992 dBFS
+spectrum os=2 drive=10 H3=-183.073 dBFS
+spectrum os=2 drive=10 H4=-12.3997 dBFS
+spectrum os=2 drive=10 H5=-170.181 dBFS
+spectrum os=2 drive=10 H6=-14.4002 dBFS
+spectrum os=2 drive=10 H7=-169.359 dBFS
+spectrum os=2 drive=10 H8=-16.4006 dBFS
+spectrum os=2 drive=10 H9=-171.776 dBFS
+spectrum os=2 drive=10 H10=-18.4009 dBFS
+spectrum os=2 drive=10 H11=-170.455 dBFS
+spectrum os=2 drive=10 H12=-20.401 dBFS
+spectrum os=2 drive=10 H13=-171.546 dBFS
+spectrum os=2 drive=10 H14=-22.401 dBFS
+spectrum os=2 drive=10 H15=-169.271 dBFS
+spectrum os=2 drive=10 H16=-24.4008 dBFS
+spectrum os=2 drive=10 H17=-173.625 dBFS
+spectrum os=2 drive=10 H18=-26.4004 dBFS
+spectrum os=2 drive=10 H19=-171.608 dBFS
+spectrum os=2 drive=10 H20=-28.3997 dBFS
+spectrum os=2 drive=10 H21=-173.865 dBFS
+spectrum os=2 drive=10 H22=-30.3986 dBFS
+spectrum os=2 drive=10 H23=-172.799 dBFS
+spectrum os=2 drive=10 H24=-32.397 dBFS
+spectrum os=2 drive=10 H25=-174.748 dBFS
+PASS Harmonix creates selected harmonic family
+PASS Opposite harmonic family suppressed by at least 80 dB
+PASS Higher Chebyshev orders present
+PASS Digital silence stays exactly silent
+spectrum os=3 drive=-10 H2=-165.111 dBFS
+spectrum os=3 drive=-10 H3=-10.4254 dBFS
+spectrum os=3 drive=-10 H4=-172.094 dBFS
+spectrum os=3 drive=-10 H5=-12.4299 dBFS
+spectrum os=3 drive=-10 H6=-174.057 dBFS
+spectrum os=3 drive=-10 H7=-14.4338 dBFS
+spectrum os=3 drive=-10 H8=-175.073 dBFS
+spectrum os=3 drive=-10 H9=-16.437 dBFS
+spectrum os=3 drive=-10 H10=-179.452 dBFS
+spectrum os=3 drive=-10 H11=-18.4394 dBFS
+spectrum os=3 drive=-10 H12=-178.17 dBFS
+spectrum os=3 drive=-10 H13=-20.4407 dBFS
+spectrum os=3 drive=-10 H14=-177.869 dBFS
+spectrum os=3 drive=-10 H15=-22.4406 dBFS
+spectrum os=3 drive=-10 H16=-178.605 dBFS
+spectrum os=3 drive=-10 H17=-24.4388 dBFS
+spectrum os=3 drive=-10 H18=-182.948 dBFS
+spectrum os=3 drive=-10 H19=-26.4349 dBFS
+spectrum os=3 drive=-10 H20=-186.091 dBFS
+spectrum os=3 drive=-10 H21=-28.4284 dBFS
+spectrum os=3 drive=-10 H22=-184.861 dBFS
+spectrum os=3 drive=-10 H23=-30.4187 dBFS
+spectrum os=3 drive=-10 H24=-181.399 dBFS
+spectrum os=3 drive=-10 H25=-32.4049 dBFS
+PASS Harmonix creates selected harmonic family
+PASS Opposite harmonic family suppressed by at least 80 dB
+PASS Higher Chebyshev orders present
+spectrum os=3 drive=10 H2=-10.4009 dBFS
+spectrum os=3 drive=10 H3=-165.476 dBFS
+spectrum os=3 drive=10 H4=-12.4017 dBFS
+spectrum os=3 drive=10 H5=-171.479 dBFS
+spectrum os=3 drive=10 H6=-14.4024 dBFS
+spectrum os=3 drive=10 H7=-172.024 dBFS
+spectrum os=3 drive=10 H8=-16.403 dBFS
+spectrum os=3 drive=10 H9=-177.457 dBFS
+spectrum os=3 drive=10 H10=-18.4035 dBFS
+spectrum os=3 drive=10 H11=-178.006 dBFS
+spectrum os=3 drive=10 H12=-20.4038 dBFS
+spectrum os=3 drive=10 H13=-196.563 dBFS
+spectrum os=3 drive=10 H14=-22.4038 dBFS
+spectrum os=3 drive=10 H15=-173.03 dBFS
+spectrum os=3 drive=10 H16=-24.4035 dBFS
+spectrum os=3 drive=10 H17=-176.956 dBFS
+spectrum os=3 drive=10 H18=-26.4029 dBFS
+spectrum os=3 drive=10 H19=-178.784 dBFS
+spectrum os=3 drive=10 H20=-28.4018 dBFS
+spectrum os=3 drive=10 H21=-193.851 dBFS
+spectrum os=3 drive=10 H22=-30.4001 dBFS
+spectrum os=3 drive=10 H23=-189.977 dBFS
+spectrum os=3 drive=10 H24=-32.3977 dBFS
+spectrum os=3 drive=10 H25=-178.607 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
@@ -243,7 +243,8 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -255,8 +256,8 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -268,8 +269,9 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -281,9 +283,9 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -295,9 +297,10 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -309,10 +312,10 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -324,10 +327,10 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -339,10 +342,11 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -354,11 +358,11 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -370,11 +374,12 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -386,15 +391,15 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -406,18 +411,18 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -431,7 +436,7 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 gentle gap=24.0004 dB
 PASS Gentle range retains a descending 24 dB staircase
-gentle gap=24.0005 dB
+gentle gap=24.0004 dB
 PASS Gentle range retains a descending 24 dB staircase
 pushed gap=2.00238 dB
 PASS Pushed bank retains a descending staircase with all twelve present
@@ -485,7 +490,8 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -497,8 +503,8 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -510,8 +516,9 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -523,9 +530,9 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -537,9 +544,10 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -551,10 +559,10 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -566,10 +574,10 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -581,10 +589,11 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -596,11 +605,11 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -612,11 +621,12 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -628,15 +638,15 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -648,18 +658,18 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
-PASS Existing harmonic never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
+PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -673,7 +683,7 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 gentle gap=24.0001 dB
 PASS Gentle range retains a descending 24 dB staircase
-gentle gap=24.0002 dB
+gentle gap=24 dB
 PASS Gentle range retains a descending 24 dB staircase
 pushed gap=2.00054 dB
 PASS Pushed bank retains a descending staircase with all twelve present
@@ -704,6 +714,116 @@ PASS Push increases both lower and higher harmonics together
 PASS Push increases both lower and higher harmonics together
 PASS HEAT Tone coefficients change Harmonix spectrum
 PASS Overload remains finite at all sample rates and oversampling settings
+autogain os=0 drive=-4 tone=-10 error=6.71523e-07 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=0 drive=-4 tone=0 error=1.91723e-06 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=0 drive=-4 tone=10 error=2.12339e-06 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=0 drive=-8 tone=-10 error=3.17636e-06 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=0 drive=-8 tone=0 error=7.68701e-06 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=0 drive=-8 tone=10 error=8.42032e-06 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=0 drive=-10 tone=-10 error=0.000357199 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=0 drive=-10 tone=0 error=0.000371225 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=0 drive=-10 tone=10 error=0.000303679 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=0 drive=4 tone=-10 error=2.21577e-07 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=0 drive=4 tone=0 error=-1.95228e-08 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=0 drive=4 tone=10 error=1.89574e-07 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=0 drive=8 tone=-10 error=-1.83236e-07 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=0 drive=8 tone=0 error=3.62912e-07 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=0 drive=8 tone=10 error=5.96904e-07 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=0 drive=10 tone=-10 error=0.000332486 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=0 drive=10 tone=0 error=0.000329673 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=0 drive=10 tone=10 error=0.000148604 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=2 drive=-4 tone=-10 error=-0.000206131 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=2 drive=-4 tone=0 error=-9.78722e-05 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=2 drive=-4 tone=10 error=-6.00655e-05 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=2 drive=-8 tone=-10 error=-0.00084366 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=2 drive=-8 tone=0 error=-0.000391566 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=2 drive=-8 tone=10 error=-0.000229522 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=2 drive=-10 tone=-10 error=-0.0970836 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=2 drive=-10 tone=0 error=-0.0194731 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=2 drive=-10 tone=10 error=-0.00872789 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=2 drive=4 tone=-10 error=-0.00110006 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=2 drive=4 tone=0 error=-1.2483e-07 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=2 drive=4 tone=10 error=-1.09014e-06 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=2 drive=8 tone=-10 error=-1.9959e-06 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=2 drive=8 tone=0 error=-6.02973e-06 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=2 drive=8 tone=10 error=-9.32663e-06 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=2 drive=10 tone=-10 error=-0.0120489 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=2 drive=10 tone=0 error=-0.00372618 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=2 drive=10 tone=10 error=-0.00232344 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=3 drive=-4 tone=-10 error=-0.000419668 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=3 drive=-4 tone=0 error=-0.000196511 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=3 drive=-4 tone=10 error=-0.000135824 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=3 drive=-8 tone=-10 error=-0.00171624 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=3 drive=-8 tone=0 error=-0.000783026 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=3 drive=-8 tone=10 error=-0.000523406 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=3 drive=-10 tone=-10 error=-0.188536 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=3 drive=-10 tone=0 error=-0.0364138 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=3 drive=-10 tone=10 error=-0.0185768 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=3 drive=4 tone=-10 error=-0.00158529 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=3 drive=4 tone=0 error=-6.49396e-07 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=3 drive=4 tone=10 error=-1.43884e-06 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=3 drive=8 tone=-10 error=-5.193e-06 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=3 drive=8 tone=0 error=-1.02105e-05 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=3 drive=8 tone=10 error=-1.42957e-05 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=3 drive=10 tone=-10 error=-0.0261387 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=3 drive=10 tone=0 error=-0.00574256 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+autogain os=3 drive=10 tone=10 error=-0.00326009 dB
+PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
+PASS Auto compensation remains consistent at quiet and loud input levels
+PASS Auto compensation remains consistent at quiet and loud input levels
 PASS Meter pulses with input audio even at zero Drive
 PASS Meter light releases smoothly towards silence
 PASS UI snapshot rendered
