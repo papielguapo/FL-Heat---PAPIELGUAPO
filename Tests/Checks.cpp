@@ -17,7 +17,7 @@ static void param (FLHeatAudioProcessor& p, const char* id, float value)
     auto* v = p.getAPVTS().getParameter(id);
     v->setValueNotifyingHost(v->convertTo0to1(value));
 }
-static std::vector<float> render(float drive, float tone, int os, double rate=48000, float amplitude=0.5f, bool harmonix=true)
+static std::vector<float> render(float drive, float tone, int os, double rate=48000, float amplitude=0.5f, bool harmonix=true, double frequency=220.0)
 {
     flheat::HeatDSP dsp;
     dsp.prepare(rate,256);
@@ -32,7 +32,7 @@ static std::vector<float> render(float drive, float tone, int os, double rate=48
         block.setSize(2,count,false,false,true);
         for(int i=0;i<count;++i)
             for(int ch=0;ch<2;++ch)
-                block.setSample(ch,i,amplitude*static_cast<float>(std::cos(2*juce::MathConstants<double>::pi*220.0*(offset+i)/rate)));
+                block.setSample(ch,i,amplitude*static_cast<float>(std::cos(2*juce::MathConstants<double>::pi*frequency*(offset+i)/rate)));
         dsp.processBlock(block);
         for(int i=0;i<count;++i)
         {
@@ -43,11 +43,11 @@ static std::vector<float> render(float drive, float tone, int os, double rate=48
     }
     return result;
 }
-static double harmonic(const std::vector<float>& data,int order)
+static double harmonic(const std::vector<float>& data,int order,double frequency=220.0)
 {
     std::complex<double> sum{};
     for(size_t i=0;i<data.size();++i)
-        sum+=static_cast<double>(data[i])*std::polar(1.0,-2*juce::MathConstants<double>::pi*220.0*order*i/48000.0);
+        sum+=static_cast<double>(data[i])*std::polar(1.0,-2*juce::MathConstants<double>::pi*frequency*order*i/48000.0);
     return 2*std::abs(sum)/data.size();
 }
 static void snapshot(FLHeatAudioProcessor& p,juce::AudioProcessorEditor& editor,const juce::File& dir,const juce::String& name)
@@ -177,7 +177,7 @@ int main(int argc,char** argv)
             const int highest=sign>0?24:25;
             const double lastDB=20*std::log10(harmonic(full,highest)/harmonic(full,1));
             std::cout << "highest sign=" << sign << " level=" << lastDB << " dBc\n";
-            check(std::abs(lastDB+8)<0.20,"Highest harmonic reaches -8 dBc at maximum push");
+            check(lastDB<-36 && lastDB>-45,"Higher harmonics stay subordinate at maximum push");
             for(int stage=0;stage<3;++stage)
                 check(harmonic(full,first+stage*2)>harmonic(ready,first+stage*2),"Push increases both lower and higher harmonics together");
         }
@@ -208,6 +208,30 @@ int main(int argc,char** argv)
             check(std::abs(20*std::log10(std::sqrt(energy/data.size())/(level/std::sqrt(2.0))))<0.30,
                   "Auto compensation remains consistent at quiet and loud input levels");
         }
+        const auto zero=render(0,0,2),zeroHeat=render(0,0,2,48000,0.5f,false);
+        check(zero==zeroHeat,"Harmonix at zero matches the zero-Drive dry processing exactly");
+        for(float drive : {-0.1f,-0.01f,0.01f,0.1f})
+        {
+            const auto nearZero=render(drive,0,2);
+            double difference=0;
+            for(size_t i=0;i<zero.size();++i) difference=std::max(difference,std::abs(static_cast<double>(nearZero[i]-zero[i])));
+            check(difference<2e-5,"Tiny Drive adjustments do not damage or jump the audio");
+        }
+        for(float sign : {-1.0f,1.0f})
+            for(float tone : {-10.0f,0.0f,10.0f})
+                for(double frequency : {100.0,220.0,440.0,880.0,1760.0,4000.0})
+                {
+                    const auto data=render(sign*10,tone,2,48000,0.5f,true,frequency);
+                    const double fundamental=harmonic(data,1,frequency);
+                    double largest=0;
+                    for(int order=(sign>0?2:3);order<=25 && order*frequency<22000;order+=2)
+                        largest=std::max(largest,harmonic(data,order,frequency)/fundamental);
+                    double energy=0;for(float value:data) energy+=value*value;
+                    const double rmsGain=20*std::log10(std::sqrt(energy/data.size())/(0.5/std::sqrt(2.0)));
+                    std::cout << "dominance sign="<<sign<<" tone="<<tone<<" frequency="<<frequency<<" largest="<<20*std::log10(largest)<<" dBc RMS="<<rmsGain<<" dB\n";
+                    check(largest<0.95,"No added harmonic exceeds the fundamental across frequency and Tone sweep");
+                    check(rmsGain<1.0,"Maximum push does not raise RMS by more than one dB across frequency sweep");
+                }
         flheat::HeatDSP pulse;
         pulse.prepare(48000,256);pulse.setHarmonix(true);pulse.setParameters(0,0,false,2);
         juce::AudioBuffer<float> pulseInput(2,256);

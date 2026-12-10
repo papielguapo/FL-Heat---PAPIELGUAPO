@@ -96,6 +96,7 @@ public:
     {
         hasProcessed = false;
         harmonixAutoGain.setCurrentAndTargetValue (1.0f);
+        harmonixBankGain.setCurrentAndTargetValue (1.0f);
         autoGainDrive = autoGainTone = 1000.0f;
         autoGainOS = -1;
         for (auto& os : oversamplers)
@@ -152,11 +153,18 @@ public:
         targetBypass = isBypassed;
         if (targetDrive != autoGainDrive || targetTone != autoGainTone || currentOSMode != autoGainOS)
         {
-            const float gain = computeHarmonixAutoGain (targetDrive, targetTone);
+            float bankGain = 1.0f;
+            const float gain = computeHarmonixAutoGain (targetDrive, targetTone, bankGain);
             if (! hasProcessed)
+            {
                 harmonixAutoGain.setCurrentAndTargetValue (gain);
+                harmonixBankGain.setCurrentAndTargetValue (bankGain);
+            }
             else
+            {
                 harmonixAutoGain.setTargetValue (gain);
+                harmonixBankGain.setTargetValue (bankGain);
+            }
             autoGainDrive = targetDrive;
             autoGainTone = targetTone;
             autoGainOS = currentOSMode;
@@ -374,14 +382,14 @@ public:
         // Accumulative excitation: no existing order ever falls as Drive rises.
         // The lowest selected order stays dominant; pushing harder fills out
         // the higher orders instead of handing the lead from one order to another.
-        const double firstDB = std::max (-125.0, -10.0 + 40.0 * std::log10 (depth));
+        const double firstDB = std::max (-125.0, -24.0 + 40.0 * std::log10 (depth));
         const double gapDB = 24.0 - 22.0 * push;
-        shape.injectionGain = std::pow (10.0, 24.0 * push / 20.0);
+        shape.injectionGain = std::pow (10.0, 6.0 * push / 20.0);
         const double attenuation = std::pow (10.0, -gapDB / 20.0);
         double level = std::pow (10.0, firstDB / 20.0);
         for (int stage = 0; stage < kHarmonicStages; ++stage)
         {
-            if (firstDB + 24.0 * push - gapDB * stage < -125.0)
+            if (firstDB + 6.0 * push - gapDB * stage < -125.0)
                 break;
             shape.weights[static_cast<size_t> (stage)] = calibration[static_cast<size_t> (stage)] * level;
             shape.count = stage + 1;
@@ -394,7 +402,7 @@ public:
     // bounded and follows input level; there is no oscillator, dither or noise source.
     // The zero-input constants of even polynomials are removed before DC filtering.
     // Tone uses HEAT's exact pre-emphasis coefficients and post-emphasis recurrence.
-    float processHarmonixSample (int ch, float input, const HarmonicShape& shape, const OcelotCoefPacket& c) noexcept
+    float processHarmonixSample (int ch, float input, const HarmonicShape& shape, const OcelotCoefPacket& c, float bankGain) noexcept
     {
         const float pre = input * c.preScaleCoef - harmonixPre[ch];
         harmonixPre[ch] = input;
@@ -437,7 +445,7 @@ public:
         const float dc = shaped - harmonixDCX[ch] + dcBlockerR * harmonixDCY[ch];
         harmonixDCX[ch] = shaped;
         harmonixDCY[ch] = dc;
-        return input + dc;
+        return input + dc * bankGain;
     }
 
     void processBlock (juce::AudioBuffer<float>& buffer) noexcept
@@ -506,6 +514,7 @@ public:
             lastDriveVal = drive;
             const float engineMix = harmonixMix.getNextValue();
             const float compensation = harmonixAutoGain.getNextValue();
+            const float bankGain = harmonixBankGain.getNextValue();
 
             const auto coef = controlsMoving
                 ? computeOcelotCoefficients (drive, tone, oversampledRate, false) : fixedCoef;
@@ -519,10 +528,10 @@ public:
             {
                 const float x = chPtr[ch][i];
                 // Run both engines only during a mode crossfade.
-                float y = engineMix >= 1.0f ? processHarmonixSample (ch, x, shape, harmonicCoef) * compensation
+                float y = engineMix >= 1.0f ? processHarmonixSample (ch, x, shape, harmonicCoef, bankGain) * compensation
                                           : processOcelotSample (ch, x, coef);
                 if (engineMix > 0.0f && engineMix < 1.0f)
-                    y += engineMix * (processHarmonixSample (ch, x, shape, harmonicCoef) * compensation - y);
+                    y += engineMix * (processHarmonixSample (ch, x, shape, harmonicCoef, bankGain) * compensation - y);
 
                 const float delta = std::abs (y - x);
                 if (delta > blockPeakActivity)
@@ -588,9 +597,10 @@ public:
     }
 
 private:
-    float computeHarmonixAutoGain (float drive, float tone) const noexcept
+    float computeHarmonixAutoGain (float drive, float tone, float& bankGain) const noexcept
     {
         const auto shape = makeHarmonicShape (drive, drive < 0 ? oddCalibration : evenCalibration);
+        bankGain = 1.0f;
         if (shape.count == 0)
             return 1.0f;
         // Energy of orthogonal harmonics at the same calibration reference as the bank.
@@ -601,7 +611,7 @@ private:
         const double pre = std::abs (static_cast<double> (c.preScaleCoef) - fundamentalZ);
         const double dryDC = currentOSMode == 0 ? 1.0
             : std::abs ((1.0 - fundamentalZ) / (1.0 - static_cast<double> (dcBlockerR) * fundamentalZ));
-        double energy = dryDC * dryDC;
+        double harmonicEnergy = 0.0;
         for (int stage = 0; stage < shape.count; ++stage)
         {
             const int order = 2 * stage + (drive < 0 ? 3 : 2);
@@ -612,8 +622,12 @@ private:
             const double dc = std::abs ((1.0 - z) / (1.0 - static_cast<double> (dcBlockerR) * z));
             const double dcMagnitude = currentOSMode == 0 ? dc : dc * dc;
             const double amplitude = shape.weights[static_cast<size_t> (stage)] * shape.injectionGain * pre * post * dcMagnitude;
-            energy += amplitude * amplitude;
+            harmonicEnergy += amplitude * amplitude;
         }
+        // Keep the entire added bank at most one quarter of dry RMS on the
+        // reference, rather than reducing the fundamental to make room for it.
+        bankGain = static_cast<float> (std::min (1.0, 0.25 / std::sqrt (std::max (1.0e-24, harmonicEnergy))));
+        const double energy = dryDC * dryDC + harmonicEnergy * bankGain * bankGain;
         return static_cast<float> (juce::jlimit (0.01, 1.0, 1.0 / std::sqrt (std::max (1.0, energy))));
     }
 
@@ -635,6 +649,11 @@ private:
         harmonixAutoGain.reset (oversampledRate, 0.050);
         harmonixAutoGain.setCurrentAndTargetValue (compensation);
         harmonixAutoGain.setTargetValue (compensationTarget);
+        const float bankLevel = harmonixBankGain.getCurrentValue();
+        const float bankTarget = harmonixBankGain.getTargetValue();
+        harmonixBankGain.reset (oversampledRate, 0.050);
+        harmonixBankGain.setCurrentAndTargetValue (bankLevel);
+        harmonixBankGain.setTargetValue (bankTarget);
         harmonixRelease = static_cast<float> (std::exp (-1.0 / (0.3 * oversampledRate)));
         driveSmoothed.reset (oversampledRate, 0.020);
         toneSmoothed.reset (oversampledRate, 0.020);
@@ -678,6 +697,7 @@ private:
     float harmonixRelease = 0.9999f;
     juce::SmoothedValue<float, juce::ValueSmoothingTypes::Linear> harmonixMix;
     juce::SmoothedValue<float, juce::ValueSmoothingTypes::Linear> harmonixAutoGain { 1.0f };
+    juce::SmoothedValue<float, juce::ValueSmoothingTypes::Linear> harmonixBankGain { 1.0f };
     float autoGainDrive = 1000.0f, autoGainTone = 1000.0f;
     int autoGainOS = -1;
     float stateZ0[2] = { 0.0f, 0.0f };
