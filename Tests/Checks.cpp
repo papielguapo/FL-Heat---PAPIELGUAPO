@@ -124,11 +124,10 @@ int main(int argc,char** argv)
                     std::cout<<"spectrum os="<<os<<" drive="<<drive<<" H"<<n<<"="<<20*std::log10(std::max(a,1e-15))<<" dBFS\n";
                 }
                 check(wanted>1e-8,"Harmonix creates selected harmonic family");
-                check(unwanted < wanted*1e-8,"Opposite harmonic family suppressed by at least 80 dB");
-                check(harmonic(data,drive>0?24:13)>1e-8,"Last selected Chebyshev order is present");
-                if (drive < 0)
-                    for (int order=15;order<=25;order+=2)
-                        check(harmonic(data,order)<1e-8,"Odd bank stops at six orders (H13)");
+                if (drive>0) check(unwanted>wanted*1e-4,"Ocelot foundation adds its own odd harmonics alongside the even bank");
+                std::array<double,12> unity; unity.fill(1.0);
+                const auto shape=flheat::HeatDSP::makeHarmonicShape(drive,unity);
+                check(shape.count==(drive>0?12:6),"Added bank has twelve even or six odd orders");
             }
             flheat::HeatDSP silent;
             silent.prepare(48000,256);
@@ -141,50 +140,40 @@ int main(int argc,char** argv)
         }
         for(float sign : {-1.0f,1.0f})
         {
-            const int first=sign>0?2:3;
             const int stages=sign>0?12:6;
-            std::array<double,12> previous{};
+            std::array<double,12> calibration,previous{};calibration.fill(1.0);
             for(float drive : {0.01f,0.1f,0.25f,0.5f,1.0f,2.0f,4.0f,6.0f,8.0f,8.25f,8.5f,9.0f,9.5f,10.0f})
             {
-                const auto data=render(sign*drive,0,2);
-                for(int stage=0;stage<stages;++stage)
+                const auto shape=flheat::HeatDSP::makeHarmonicShape(sign*drive,calibration);
+                check(shape.count<=stages,"Added bank respects selected order count");
+                for(int stage=0;stage<shape.count;++stage)
                 {
-                    const double level=harmonic(data,first+2*stage)/harmonic(data,1);
-                    if(previous[stage]>3e-6)
-                        check(level>=previous[stage]*0.998,"Relative harmonic strength never falls as Drive rises");
-                    if(level>3e-6) previous[stage]=level;
+                    const double level=shape.weights[stage]*shape.injectionGain;
+                    check(level>=previous[stage]*0.999999,"Added harmonic weights rise cumulatively");
+                    if(stage>0)check(level<shape.weights[0]*shape.injectionGain,"First added order stays dominant");
+                    previous[stage]=level;
                 }
-                const double firstLevel=harmonic(data,first);
-                for(int stage=1;stage<stages;++stage)
-                    check(harmonic(data,first+stage*2)<firstLevel*1.001+1e-8,"Lowest selected harmonic remains dominant");
                 if(drive==0.01f)
-                {
-                    const double floorDB=20*std::log10(firstLevel/harmonic(data,1));
-                    std::cout << "floor sign=" << sign << " level=" << floorDB << " dBc\n";
-                    check(floorDB>-128 && floorDB<-122,"Initial excitation starts near -125 dBc");
-                    check(harmonic(data,first+2)<1e-8,"Only first harmonic is visible at lowest Drive");
-                }
+                    check(shape.count==1 && std::abs(20*std::log10(shape.weights[0])+125)<1e-6,"Added bank starts with first order near -125 dBc");
             }
-            const auto middle=render(sign*4,0,2),ready=render(sign*8,0,2),full=render(sign*10,0,2);
-            for(int stage=0;stage<2;++stage)
-            {
-                const double gap=20*std::log10(harmonic(middle,first+2*stage)/harmonic(middle,first+2*(stage+1)));
-                std::cout << "gentle gap=" << gap << " dB\n";
-                check(std::abs(gap-24)<0.20,"Gentle range retains a descending 24 dB staircase");
-            }
-            double previousDB=0;
+            const auto full=flheat::HeatDSP::makeHarmonicShape(sign*10,calibration);
             for(int stage=0;stage<stages;++stage)
             {
                 const double t=stage/static_cast<double>(stages-1);
                 const double expected=-8.0-117.0*(t-0.25*t*(1-t));
-                const double measured=20*std::log10(harmonic(full,first+2*stage)/harmonic(full,1));
-                std::cout << "open curve sign="<<sign<<" stage="<<stage<<" target="<<expected<<" measured="<<measured<<" dBc\n";
-                check(std::abs(measured-expected)<(stage==stages-1?1.5:0.4),"Selected bank follows the 25-percent open curve from -8 to -125 dBc");
-                if(stage>0) check(measured<previousDB,"Maximum-drive harmonic curve descends at every order");
-                previousDB=measured;
+                check(std::abs(20*std::log10(full.weights[stage]*full.injectionGain)-expected)<1e-6,
+                      "Added bank retains the -8 to -125 dB curve; hybrid output also includes Ocelot");
             }
-            for(int stage=0;stage<3;++stage)
-                check(harmonic(full,first+stage*2)>harmonic(ready,first+stage*2),"Push increases both lower and higher harmonics together");
+            double distortion[2]{};
+            int index=0;
+            for(float level : {0.05f,0.8f})
+            {
+                const auto data=render(sign*8,0,2,48000,level);
+                double energy=0;for(int order=2;order<=25;++order)energy+=std::pow(harmonic(data,order),2);
+                distortion[index++]=std::sqrt(energy)/harmonic(data,1);
+            }
+            std::cout<<"level response sign="<<sign<<" quiet="<<distortion[0]<<" loud="<<distortion[1]<<"\n";
+            check(distortion[1]>distortion[0]*1.3,"Louder input excites more relative harmonics than quiet input");
         }
         const auto dark=render(8,-10,2),bright=render(8,10,2);
         check(std::abs(harmonic(dark,2)-harmonic(bright,2))>1e-4,"HEAT Tone coefficients change Harmonix spectrum");
@@ -210,8 +199,22 @@ int main(int argc,char** argv)
         {
             const auto data=render(10,0,2,48000,level);
             double energy=0;for(float value:data) energy+=value*value;
-            check(std::abs(20*std::log10(std::sqrt(energy/data.size())/(level/std::sqrt(2.0))))<0.30,
-                  "Auto compensation remains consistent at quiet and loud input levels");
+            const double levelGain=20*std::log10(std::sqrt(energy/data.size())/(level/std::sqrt(2.0)));
+            std::cout<<"input level="<<level<<" hybrid RMS gain="<<levelGain<<" dB"<<std::endl;
+            check(levelGain<2.0 && levelGain>-6.0,
+                  "Quiet and loud signals avoid gain surges while allowing progressive saturation compression");
+        }
+        for(float drive : {-10.0f,10.0f})
+        {
+            flheat::HeatDSP tail;tail.prepare(48000,256);tail.setHarmonix(true);tail.setParameters(drive,0,false,2);
+            juce::AudioBuffer<float> block(2,256);
+            for(int n=0;n<16;++n)
+            {
+                for(int ch=0;ch<2;++ch)for(int i=0;i<256;++i)block.setSample(ch,i,0.5f*std::cos((n*256+i)*0.03f));
+                tail.processBlock(block);
+            }
+            for(int n=0;n<1024;++n){block.clear();tail.processBlock(block);}
+            check(block.getMagnitude(0,256)<1e-7,"Ocelot hybrid tail decays without a persistent DC or noise floor");
         }
         const auto zero=render(0,0,2),zeroHeat=render(0,0,2,48000,0.5f,false);
         check(zero==zeroHeat,"Harmonix at zero matches the zero-Drive dry processing exactly");
@@ -229,7 +232,7 @@ int main(int argc,char** argv)
                     const auto data=render(sign*10,tone,2,48000,0.5f,true,frequency);
                     const double fundamental=harmonic(data,1,frequency);
                     double largest=0;
-                    for(int order=(sign>0?2:3);order<=25 && order*frequency<22000;order+=2)
+                    for(int order=2;order<=25 && order*frequency<22000;++order)
                         largest=std::max(largest,harmonic(data,order,frequency)/fundamental);
                     double energy=0;for(float value:data) energy+=value*value;
                     const double rmsGain=20*std::log10(std::sqrt(energy/data.size())/(0.5/std::sqrt(2.0)));

@@ -1,0 +1,46 @@
+Ocelot-based Harmonix validation
+Foundation: same Ocelot tables and recurrence as HEAT, double precision for Harmonix, independent states.
+Base blend rises as min(abs(Drive)/4,1)^4. Added bank retains 12 even / 6 odd stages.
+Bank excitation = 2*held_pre_peak/(held_pre_peak + reference_peak), with reference from a -6.02 dBFS / 220 Hz sine.
+The final spectrum includes Ocelot harmonics; pure parity and exact output -8..-125 dBc no longer apply.
+Fixed output compensation: parameter-only 64-phase Fourier estimate of combined reference energy; 50 ms smoothing; maximum gain unity.
+All functional, spectral, level-dependence, calibration, overload, zero-Drive, tail, bypass, UI and state checks: PASSED.
+level response sign=-1 quiet=0.00575398 loud=0.0891583
+level response sign=1 quiet=0.0116071 loud=0.196984
+input level=0.05 hybrid RMS gain=1.68062 dB
+input level=0.8 hybrid RMS gain=-2.62852 dB
+Maximum absolute calibration RMS error (all tested OS/Drive/Tone cases): 0.001414 dB.
+HEAT: 12 steady reference renders remain bit-identical; maximum difference 0.0. Harmonix changes intentionally.
+CPU: stereo 48 kHz, block 256, median of three 8-second runs, steady controls, no UI.
+Measured values depend on scheduling, CPU frequency and load. Hybrid runs both components and costs more than pure Harmonix.
+Engine OS Drive Previous realtime% Hybrid realtime%
+HEAT 1 1 0.32745 0.355834
+HEAT 1 8 0.247009 0.292731
+HEAT 1 10 0.242376 0.307169
+HEAT 4 1 1.41396 1.81054
+HEAT 4 8 1.41428 1.78723
+HEAT 4 10 1.6169 1.89582
+HEAT 8 1 2.97278 3.8343
+HEAT 8 8 2.96221 4.14899
+HEAT 8 10 3.0027 3.6587
+Harmonix 1 1 0.266409 0.827806
+Harmonix 1 8 0.371035 0.839151
+Harmonix 1 10 0.363195 0.842631
+Harmonix 4 1 1.50972 3.8465
+Harmonix 4 8 1.65442 4.01768
+Harmonix 4 10 1.89247 3.96994
+Harmonix 8 1 3.21765 7.65821
+Harmonix 8 8 3.34392 7.67855
+Harmonix 8 10 4.01028 8.48129
+Residual reference: coherent FFT 48000 samples, 220 Hz / -6.02 dBFS, Tone 0, max Drive.
+Exclude DC and all in-band integer harmonics of 220 Hz because Ocelot adds its own orders. Values are not the purity of only the selected bank; aliasing remains input/OS dependent.
+OS Side nonharmonic peak dBFS/bin residual RMS dBFS
+1 even -158.570 -143.656
+1 odd -157.816 -141.908
+2 even -160.706 -146.616
+2 odd -161.160 -145.414
+4 even -162.843 -147.670
+4 odd -161.353 -145.764
+8 even -164.816 -150.470
+8 odd -162.070 -147.504
+pluginval strictness level 10: SUCCESS.

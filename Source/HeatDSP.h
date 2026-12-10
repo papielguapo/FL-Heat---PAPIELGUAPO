@@ -110,6 +110,8 @@ public:
             stateZ1[ch] = 0.0f;
             dcX1[ch]    = 0.0f;
             dcY1[ch]    = 0.0f;
+            harmonixBaseZ0[ch] = harmonixBaseZ1[ch] = 0.0;
+            harmonixBaseDCX[ch] = harmonixBaseDCY[ch] = 0.0;
             harmonixPre[ch] = harmonixPost[ch] = 0.0f;
             harmonixPeak[ch] = 0.0f;
             harmonixHold[ch] = 0;
@@ -146,13 +148,16 @@ public:
             {
                 stateZ0[ch] = 0.0f;
                 stateZ1[ch] = 0.0f;
+                harmonixBaseZ0[ch] = harmonixBaseZ1[ch] = 0.0;
+            harmonixBaseDCX[ch] = harmonixBaseDCY[ch] = 0.0;
             }
         }
 
         targetDrive  = juce::jlimit (-10.0f, 10.0f, driveValue);
         targetTone   = juce::jlimit (-10.0f, 10.0f, toneValue);
         targetBypass = isBypassed;
-        if (targetDrive != autoGainDrive || targetTone != autoGainTone || currentOSMode != autoGainOS)
+        if ((harmonixMix.getCurrentValue() > 0.0f || harmonixMix.getTargetValue() > 0.0f)
+            && (targetDrive != autoGainDrive || targetTone != autoGainTone || currentOSMode != autoGainOS))
         {
             float bankGain = 1.0f;
             const float gain = computeHarmonixAutoGain (targetDrive, targetTone, bankGain);
@@ -309,7 +314,9 @@ public:
      * Exact decompiled per-sample Ocelot waveshaper + dual-tap interpolation + post-filter
      * from HEAT.aaxplugin @ 0x500001B70 (`AlgEntry`).
      */
-    inline float processOcelotSample (int ch, float rawIn, const OcelotCoefPacket& c) noexcept
+    template<typename Sample>
+    static Sample processOcelotWithState (Sample rawIn, const OcelotCoefPacket& c,
+                                         Sample& z0, Sample& z1, bool compensate) noexcept
     {
         if (c.bypassFlag != 0)
             return rawIn;
@@ -318,46 +325,51 @@ public:
 
         // Pre-gain input scaling (0x500001CC9: 1.0 - c.driveDepth)
         const float inGain = 1.0f - c.driveDepth;
-        const float x3 = rawIn * inGain;
+        const Sample x3 = rawIn * inGain;
 
         // Stage 1: Pre-emphasis differentiator + First LUT lookup (0x500001E51..0x500001EE9)
         // Note: At 0x500001E6C, `mulss xmm2, xmm11` multiplies by `[rcx+1Ch]` (`c.dryMakeUp`)
-        float u1 = (x3 * c.preScaleCoef - stateZ0[ch]) * c.dryMakeUp - (-1.0f);
-        float idx1 = juce::jlimit (0.0f, 16383.0f, u1 * 8191.5f);
+        Sample u1 = (x3 * c.preScaleCoef - z0) * c.dryMakeUp - (-1.0f);
+        Sample idx1 = juce::jlimit (Sample (0), Sample (16383), u1 * 8191.5f);
 
         const int i1 = std::min (16382, static_cast<int> (idx1));
-        const float frac1 = idx1 - static_cast<float> (i1);
-        const float lut1 = (1.0f - frac1) * tableBase[i1] + frac1 * tableBase[i1 + 1];
+        const Sample frac1 = idx1 - static_cast<Sample> (i1);
+        const Sample lut1 = (1.0f - frac1) * tableBase[i1] + frac1 * tableBase[i1 + 1];
 
-        const float w1 = lut1 * c.driveDepth;
-        const float buf1F30 = w1 * c.preCoef1;
+        const Sample w1 = lut1 * c.driveDepth;
+        const Sample buf1F30 = w1 * c.preCoef1;
 
         // Stage 2: Second LUT lookup with harmonic feedback (0x500001ED5..0x500001F4C)
-        float u2 = (x3 + w1) - (-1.0f);
-        float idx2 = juce::jlimit (0.0f, 16383.0f, u2 * 8191.5f);
+        Sample u2 = (x3 + w1) - (-1.0f);
+        Sample idx2 = juce::jlimit (Sample (0), Sample (16383), u2 * 8191.5f);
 
         const int i2 = std::min (16382, static_cast<int> (idx2));
-        const float frac2 = idx2 - static_cast<float> (i2);
-        const float buf2F2C = (1.0f - frac2) * tableBase[i2] + frac2 * tableBase[i2 + 1];
+        const Sample frac2 = idx2 - static_cast<Sample> (i2);
+        const Sample buf2F2C = (1.0f - frac2) * tableBase[i2] + frac2 * tableBase[i2 + 1];
 
-        stateZ0[ch] = x3;
+        z0 = x3;
 
         // Stage 3: Post-emphasis 1-pole state filter (0x500001F80..0x5000020C5)
         const float fbCoeff = 1.0f - c.preDiffCoef;
-        stateZ1[ch] = stateZ1[ch] * fbCoeff + (buf1F30 + buf2F2C) * c.preDiffCoef;
-        const float buf0F2C = buf1F30 * c.postMix1 + stateZ1[ch] * c.postG;
+        z1 = z1 * fbCoeff + (buf1F30 + buf2F2C) * c.preDiffCoef;
+        const Sample buf0F2C = buf1F30 * c.postMix1 + z1 * c.postG;
 
         // Stage 4: Final harmonic recombination & output scaling (0x50000213E..0x500002163)
         // In HEAT.aaxplugin @ 0x500002157..0x50000215B: yOut = (x3 + (buf0F2C - x3 * postG * postB0)) * postA1
         const float postSub = c.postG * c.postB0;
-        const float wetHarmonic = buf0F2C - x3 * postSub;
-        const float yOut = (x3 + wetHarmonic) * c.postA1;
+        const Sample wetHarmonic = buf0F2C - x3 * postSub;
+        const Sample yOut = (x3 + wetHarmonic) * c.postA1;
 
-        if (currentOSMode == kOS_1x_NativePT)
+        if (! compensate)
             return yOut;
 
         const float unityComp = 1.0f / std::max (0.25f, inGain * c.postA1);
         return yOut * unityComp;
+    }
+
+    inline float processOcelotSample (int ch, float input, const OcelotCoefPacket& c) noexcept
+    {
+        return processOcelotWithState (input, c, stateZ0[ch], stateZ1[ch], currentOSMode != kOS_1x_NativePT);
     }
 
     static constexpr int kHarmonicStages = 12;
@@ -369,6 +381,10 @@ public:
         double injectionGain = 1.0;
         int count = 0;
         bool even = true;
+        double baseMix = 0.0;
+        double referencePeak = 1.0;
+        OcelotCoefPacket baseCoef {};
+        float baseOutputGain = 1.0f;
     };
 
     static HarmonicShape makeHarmonicShape (float drive, const std::array<double, kHarmonicStages>& calibration) noexcept
@@ -376,6 +392,8 @@ public:
         HarmonicShape shape;
         shape.even = drive >= 0.0f;
         const double magnitude = std::abs (drive);
+        const double onset = std::min (1.0, magnitude / 4.0);
+        shape.baseMix = onset * onset * onset * onset;
         if (magnitude <= 0.0)
             return shape;
         const double depth = std::min (1.0, magnitude / 8.0);
@@ -407,6 +425,17 @@ public:
         return shape;
     }
 
+    HarmonicShape makeActiveHarmonicShape (float drive, float tone) const noexcept
+    {
+        auto shape = makeHarmonicShape (drive, drive < 0 ? oddCalibration : evenCalibration);
+        shape.baseCoef = computeOcelotCoefficients (drive, tone, oversampledRate, false);
+        shape.baseOutputGain = 1.0f / std::max (0.25f, (1.0f - shape.baseCoef.driveDepth) * shape.baseCoef.postA1);
+        const auto c = computeOcelotCoefficients (drive < 0 ? -10.0f : 10.0f, tone, oversampledRate, false);
+        shape.referencePeak = 0.5 * std::sqrt (static_cast<double> (c.preScaleCoef) * c.preScaleCoef
+                                              + 1.0 - 2.0 * c.preScaleCoef * referenceCosine);
+        return shape;
+    }
+
     // T_n(cos(theta)) = cos(n*theta). Peak-normalisation keeps the bank
     // bounded and follows input level; there is no oscillator, dither or noise source.
     // The zero-input constants of even polynomials are removed before DC filtering.
@@ -415,7 +444,9 @@ public:
     double processHarmonixSample (int ch, double input, const HarmonicShape& shape, const OcelotCoefPacket& c, float bankGain) noexcept
     {
         if (input == 0.0 && harmonixPre[ch] == 0.0 && harmonixPost[ch] == 0.0
-            && harmonixPeak[ch] == 0.0 && harmonixDCX[ch] == 0.0 && harmonixDCY[ch] == 0.0)
+            && harmonixPeak[ch] == 0.0 && harmonixDCX[ch] == 0.0 && harmonixDCY[ch] == 0.0
+            && harmonixBaseZ0[ch] == 0.0 && harmonixBaseZ1[ch] == 0.0
+            && harmonixBaseDCX[ch] == 0.0 && harmonixBaseDCY[ch] == 0.0)
             return 0.0;
         const double pre = input * c.preScaleCoef - harmonixPre[ch];
         harmonixPre[ch] = input;
@@ -459,7 +490,14 @@ public:
         const double dc = shaped - harmonixDCX[ch] + dcBlockerR * harmonixDCY[ch];
         harmonixDCX[ch] = shaped;
         harmonixDCY[ch] = dc;
-        return input + dc * bankGain;
+        const double excitation = peak > 0.0 ? 2.0 * peak / (peak + shape.referencePeak) : 0.0;
+        const double base = processOcelotWithState (input, shape.baseCoef, harmonixBaseZ0[ch], harmonixBaseZ1[ch], false)
+                            * (shape.baseCoef.bypassFlag != 0 ? 1.0f : shape.baseOutputGain);
+        const double residual = base - input;
+        const double baseDC = residual - harmonixBaseDCX[ch] + dcBlockerR * harmonixBaseDCY[ch];
+        harmonixBaseDCX[ch] = residual;
+        harmonixBaseDCY[ch] = baseDC;
+        return input + shape.baseMix * baseDC + dc * bankGain * excitation;
     }
 
     void processBlock (juce::AudioBuffer<float>& buffer) noexcept
@@ -534,7 +572,7 @@ public:
         if (needsHarmonix && (cachedHarmonicDrive != fixedDrive || cachedHarmonicTone != fixedTone))
         {
             cachedHarmonicCoef = computeOcelotCoefficients (fixedDrive < 0 ? -10.0f : 10.0f, fixedTone, oversampledRate, false);
-            cachedShape = makeHarmonicShape (fixedDrive, fixedDrive < 0 ? oddCalibration : evenCalibration);
+            cachedShape = makeActiveHarmonicShape (fixedDrive, fixedTone);
             cachedHarmonicDrive = fixedDrive;
             cachedHarmonicTone = fixedTone;
         }
@@ -576,7 +614,7 @@ public:
             const auto harmonicCoef = controlsMoving && engineMix > 0
                 ? computeOcelotCoefficients (drive < 0 ? -10.0f : 10.0f, tone, oversampledRate, false) : fixedHarmonicCoef;
             if (controlsMoving && engineMix > 0)
-                activeShape = makeHarmonicShape (drive, drive < 0 ? oddCalibration : evenCalibration);
+                activeShape = makeActiveHarmonicShape (drive, tone);
             const auto& shape = activeShape;
 
             for (int ch = 0; ch < activeChannels; ++ch)
@@ -660,7 +698,7 @@ public:
 private:
     float computeHarmonixAutoGain (float drive, float tone, float& bankGain) const noexcept
     {
-        const auto shape = makeHarmonicShape (drive, drive < 0 ? oddCalibration : evenCalibration);
+        const auto shape = makeActiveHarmonicShape (drive, tone);
         bankGain = 1.0f;
         if (shape.count == 0)
             return 1.0f;
@@ -670,8 +708,6 @@ private:
         constexpr double referenceHz = 220.0;
         const auto fundamentalZ = std::polar (1.0, -2.0 * juce::MathConstants<double>::pi * referenceHz / oversampledRate);
         const double pre = std::abs (static_cast<double> (c.preScaleCoef) - fundamentalZ);
-        const double dryDC = currentOSMode == 0 ? 1.0
-            : std::abs ((1.0 - fundamentalZ) / (1.0 - static_cast<double> (dcBlockerR) * fundamentalZ));
         double harmonicEnergy = 0.0;
         for (int stage = 0; stage < shape.count; ++stage)
         {
@@ -688,8 +724,70 @@ private:
         // Allow the calibrated -8,-10,...,-30 dBc staircase at maximum Drive,
         // while keeping the total harmonic RMS below the dry reference.
         bankGain = static_cast<float> (std::min (1.0, 0.66 / std::sqrt (std::max (1.0e-24, harmonicEnergy))));
-        const double energy = dryDC * dryDC + harmonicEnergy * bankGain * bankGain;
+        const double energy = hybridReferenceEnergy (shape, c, bankGain);
         return static_cast<float> (juce::jlimit (0.01, 1.0, 1.0 / std::sqrt (std::max (1.0, energy))));
+    }
+
+    double hybridReferenceEnergy (const HarmonicShape& shape, const OcelotCoefPacket& bankCoef, float bankGain) const noexcept
+    {
+        // Parameter-only describing function at 220 Hz / -6.02 dBFS. No audio
+        // envelope is used for output gain, so quiet passages are never pumped up.
+        constexpr int points = 64, orders = 31;
+        std::array<std::complex<double>, orders + 1> first {}, second {};
+        const auto& c = shape.baseCoef;
+        const double omega = 2.0 * juce::MathConstants<double>::pi * 220.0 / oversampledRate;
+        const double inGain = 1.0f - c.driveDepth;
+        auto lookup = [&c] (double v)
+        {
+            const double index = juce::jlimit (0.0, 16383.0, v * 8191.5);
+            const int i = std::min (16382, static_cast<int> (index));
+            const double fraction = index - i;
+            const auto* table = kOcelotWaveshaperLUT + c.tableOffset;
+            return (1.0 - fraction) * table[i] + fraction * table[i + 1];
+        };
+        for (int n = 0; n < points; ++n)
+        {
+            const double phase = 2.0 * juce::MathConstants<double>::pi * n / points;
+            const double x = 0.5 * inGain * std::cos (phase);
+            const double previous = 0.5 * inGain * std::cos (phase - omega);
+            const double w = lookup ((x * c.preScaleCoef - previous) * c.dryMakeUp + 1.0) * c.driveDepth;
+            const double v = lookup (x + w + 1.0);
+            const auto step = std::polar (1.0, -phase);
+            auto z = step;
+            for (int k = 1; k <= orders; ++k, z *= step)
+            {
+                first[k] += (2.0 / points) * w * c.preCoef1 * z;
+                second[k] += (2.0 / points) * v * z;
+            }
+        }
+        const auto fundamentalZ = std::polar (1.0, -omega);
+        const auto pre = static_cast<double> (bankCoef.preScaleCoef) - fundamentalZ;
+        const auto prePhase = pre / std::abs (pre);
+        auto phasePower = prePhase;
+        auto z = fundamentalZ;
+        double energy = 0.0;
+        for (int k = 1; k <= orders; ++k, z *= fundamentalZ, phasePower *= prePhase)
+        {
+            const auto low = static_cast<double> (c.preDiffCoef) / (1.0 - (1.0 - c.preDiffCoef) * z);
+            const double dry = k == 1 ? 0.5 : 0.0;
+            auto base = (dry * inGain * (1.0f - c.postG * c.postB0)
+                         + first[k] * static_cast<double> (c.postMix1) + (first[k] + second[k]) * low * static_cast<double> (c.postG))
+                         * static_cast<double> (c.postA1) / static_cast<double> (std::max (0.25f, (1.0f - c.driveDepth) * c.postA1));
+            if (c.bypassFlag != 0) base = dry;
+            auto combined = dry + shape.baseMix * (base - dry) * ((1.0 - z) / (1.0 - dcBlockerR * z));
+            const int initial = shape.even ? 2 : 3;
+            if (k >= initial && (k - initial) % 2 == 0 && (k - initial) / 2 < shape.count)
+            {
+                const int stage = (k - initial) / 2;
+                const auto bankLow = static_cast<double> (bankCoef.preDiffCoef) / (1.0 - (1.0 - bankCoef.preDiffCoef) * z);
+                const auto post = (static_cast<double> (bankCoef.preCoef1) * bankCoef.postMix1 + bankLow * static_cast<double> (bankCoef.postG)) * static_cast<double> (bankCoef.postA1);
+                combined += 0.5 * std::abs (pre) * phasePower * shape.weights[stage] * shape.injectionGain * post
+                            * ((1.0 - z) / (1.0 - dcBlockerR * z)) * static_cast<double> (bankGain);
+            }
+            if (currentOSMode != 0) combined *= (1.0 - z) / (1.0 - dcBlockerR * z);
+            energy += std::norm (combined) / 0.25;
+        }
+        return energy;
     }
 
     template<bool DC>
@@ -742,6 +840,7 @@ private:
         static constexpr double kFactors[4] = { 1.0, 2.0, 4.0, 8.0 };
         const double factor = kFactors[juce::jlimit (0, 3, osMode)];
         oversampledRate = baseSampleRate * factor;
+        referenceCosine = std::cos (2.0 * juce::MathConstants<double>::pi * 220.0 / oversampledRate);
         cachedHeatDrive = cachedHeatTone = cachedHarmonicDrive = cachedHarmonicTone = 1000.0f;
 
         const float curDrive = driveSmoothed.getCurrentValue();
@@ -791,6 +890,7 @@ private:
         }
     }
 
+    double referenceCosine = 1.0;
     double baseSampleRate  = 44100.0;
     double oversampledRate = 176400.0;
     int    currentOSMode   = kOS_4x;
@@ -802,6 +902,8 @@ private:
     float cachedHeatDrive = 1000.0f, cachedHeatTone = 1000.0f;
     float cachedHarmonicDrive = 1000.0f, cachedHarmonicTone = 1000.0f;
     std::array<double, kHarmonicStages> evenCalibration {}, oddCalibration {};
+    double harmonixBaseZ0[2] {}, harmonixBaseZ1[2] {};
+    double harmonixBaseDCX[2] {}, harmonixBaseDCY[2] {};
     double harmonixPre[2] {}, harmonixPost[2] {}, harmonixPeak[2] {};
     double harmonixDCX[2] {}, harmonixDCY[2] {};
     int harmonixHold[2] {};
