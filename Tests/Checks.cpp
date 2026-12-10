@@ -65,7 +65,7 @@ static int benchmark(const char* destination)
     out << "engine,oversampling,drive,seconds,audio_seconds,realtime_percent\n";
     for (bool harmonix : {false,true})
         for (int os : {0,2,3})
-            for (float drive : {1.0f,8.0f})
+            for (float drive : {1.0f,8.0f,10.0f})
             {
                 flheat::HeatDSP dsp; dsp.prepare(48000,256);
                 dsp.setHarmonix(harmonix); dsp.setParameters(drive,3,false,os);
@@ -280,6 +280,23 @@ int main(int argc,char** argv)
         snapshot(p,*editor,dir,"Brushed Metal - Harmonix active");
         p.setSkinIndex(1);
         snapshot(p,*editor,dir,"Pro Tools - Harmonix active");
+        auto* panel=editor->getChildComponent(0);
+        auto* link=dynamic_cast<juce::Button*>(panel->findChildWithID("link"));
+        auto* bypass=dynamic_cast<juce::Button*>(panel->findChildWithID("bypass"));
+        check(link && bypass,"Skin controls have stable component identifiers");
+        check(bypass->getWidth()<link->getWidth(),"Pro Tools small button is bypass and OMITIR is individual");
+        check(link->getToggleState() && !p.isLinkedMode(),"OMITIR is selected when the instance is individual");
+        bypass->triggerClick();juce::MessageManager::getInstance()->runDispatchLoopUntil(80);
+        check(p.getAPVTS().getRawParameterValue(FLHeatAudioProcessor::kParamBypass)->load()>=0.5f && !p.isLinkedMode(),"Small Pro Tools button toggles bypass without changing Individual");
+        bypass->triggerClick();juce::MessageManager::getInstance()->runDispatchLoopUntil(80);
+        link->triggerClick();juce::MessageManager::getInstance()->runDispatchLoopUntil(80);
+        check(p.isLinkedMode() && !link->getToggleState(),"Turning OMITIR off enables linked mode");
+        link->triggerClick();juce::MessageManager::getInstance()->runDispatchLoopUntil(80);
+        check(!p.isLinkedMode() && link->getToggleState(),"Selecting OMITIR sets individual mode");
+        snapshot(p,*editor,dir,"Pro Tools - Individual selected");
+        p.setSkinIndex(0);juce::MessageManager::getInstance()->runDispatchLoopUntil(80);
+        check(!link->getToggleState() && link->getWidth()<bypass->getWidth(),"Metal retains LNK/IND semantics and original button layout");
+        p.setSkinIndex(1);juce::MessageManager::getInstance()->runDispatchLoopUntil(80);
         p.setHarmonix(false);
         snapshot(p,*editor,dir,"Pro Tools - HEAT");
         editor.reset();

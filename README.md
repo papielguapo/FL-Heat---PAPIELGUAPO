@@ -62,7 +62,7 @@ Las comprobaciones ejercitan el motor real: espectro par/impar, órdenes superio
 
 ## CPU
 
-Se cachean los coeficientes cuando los controles están quietos; Harmonix ejecuta únicamente su motor y los polinomios de la familia activa. El medidor actualiza su franja a 30 Hz sin repintar toda la skin.
+Se cachean los coeficientes cuando los controles están quietos; Harmonix ejecuta únicamente su motor y los polinomios de la familia activa. El medidor actualiza su franja a 24 Hz sin repintar toda la skin.
 
 En la prueba histórica del banco inicial de ocho órdenes, a 48 kHz, estéreo, bloques de 256 y 4x, la CPU bajó **27–30 % en HEAT** y **67–79 % en Harmonix** frente a la misma compilación previa a la optimización. Son medidas con controles quietos, sin interfaz; el resultado depende del equipo y de la automatización. HEAT conservó los 12 renders de referencia idénticos; la diferencia máxima de los 12 renders de Harmonix fue de −150,5 dBFS. Véase `Tests/cpu-validation.txt`; esas cifras de Harmonix corresponden al banco inicial, no al banco ampliado. La medición histórica del banco de 32 órdenes se guarda en `Tests/cpu-expanded.txt`. La medición del banco de doce órdenes anterior a autocompensación está en `Tests/cpu-twelve.txt`. La comprobación inicial de la autocompensación está en `Tests/autogain-validation.txt`. La comprobación anterior del banco atenuado está en `Tests/harmonic-balance-validation.txt`. La comprobación anterior de −8 a −30 dB está en `Tests/target-eight-validation.txt`. La curva actual, sus medidas de ruido y CPU están en `Tests/open-curve-validation.txt`.
 
@@ -79,3 +79,9 @@ La curva final usa `−8 − 117 × (t − 0,25 × t × (1 − t))`, con `t` ent
 El botón de enlace muestra **LNK** activado e **IND** desactivado.
 
 La referencia de ruido usa FFT coherente de 1 segundo con senoide de 220 Hz a −6,02 dBFS. En 4x, el pico residual fuera de los órdenes intencionados queda por debajo de −150 dBFS por bin. Ese dato no equivale al RMS agregado del residuo ni garantiza ese suelo con cualquier fuente; el ruido de entrada y la cuantización de 32 bits del host siguen presentes. Los resultados completos, incluidos 1x/2x/8x, están en `Tests/open-curve-validation.txt`.
+
+En **Pro Tools**, el botón pequeño es **Bypass**. **OMITIR seleccionado = Individual**; apagado = Enlazado. En Brushed Metal se conserva LNK/IND y el botón ACTIVE/BYPASS. Las automatizaciones y los identificadores de parámetros se conservan.
+
+La ruta de audio estable usa bucles especializados y evita reconstruir paquetes y consultar rampas por cada muestra cuando los controles están quietos. El silencio inicial de Harmonix evita evaluar el banco. La interfaz actualiza el medidor a 24 Hz y pausa sus consultas cuando el editor nativo no se muestra.
+
+La comparación de CPU de esta versión, con los botones PT reasignados, está en `Tests/pt-cpu-validation.txt`. Los 24 renders de referencia permanecen idénticos muestra por muestra. Las mejoras dependen del modo y ajuste; algunos casos no mejoran.

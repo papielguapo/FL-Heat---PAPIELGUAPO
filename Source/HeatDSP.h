@@ -410,6 +410,9 @@ public:
     // Tone uses HEAT's exact pre-emphasis coefficients and post-emphasis recurrence.
     double processHarmonixSample (int ch, double input, const HarmonicShape& shape, const OcelotCoefPacket& c, float bankGain) noexcept
     {
+        if (input == 0.0 && harmonixPre[ch] == 0.0 && harmonixPost[ch] == 0.0
+            && harmonixPeak[ch] == 0.0 && harmonixDCX[ch] == 0.0 && harmonixDCY[ch] == 0.0)
+            return 0.0;
         const double pre = input * c.preScaleCoef - harmonixPre[ch];
         harmonixPre[ch] = input;
         const double magnitude = std::abs (pre);
@@ -513,9 +516,31 @@ public:
         const bool controlsMoving = driveSmoothed.isSmoothing() || toneSmoothed.isSmoothing();
         const float fixedDrive = driveSmoothed.getCurrentValue();
         const float fixedTone = toneSmoothed.getCurrentValue();
-        const auto fixedCoef = computeOcelotCoefficients (fixedDrive, fixedTone, oversampledRate, false);
-        const auto fixedHarmonicCoef = computeOcelotCoefficients (fixedDrive < 0 ? -10.0f : 10.0f, fixedTone, oversampledRate, false);
-        auto activeShape = makeHarmonicShape (fixedDrive, fixedDrive < 0 ? oddCalibration : evenCalibration);
+        const bool needsHeat = harmonixMix.getCurrentValue() < 1.0f || harmonixMix.getTargetValue() < 1.0f;
+        const bool needsHarmonix = harmonixMix.getCurrentValue() > 0.0f || harmonixMix.getTargetValue() > 0.0f;
+        const auto fixedCoef = needsHeat ? computeOcelotCoefficients (fixedDrive, fixedTone, oversampledRate, false) : OcelotCoefPacket {};
+        const auto fixedHarmonicCoef = needsHarmonix ? computeOcelotCoefficients (fixedDrive < 0 ? -10.0f : 10.0f, fixedTone, oversampledRate, false) : OcelotCoefPacket {};
+        auto activeShape = needsHarmonix ? makeHarmonicShape (fixedDrive, fixedDrive < 0 ? oddCalibration : evenCalibration) : HarmonicShape {};
+        const bool steady = !controlsMoving && !harmonixMix.isSmoothing()
+                            && !harmonixAutoGain.isSmoothing() && !harmonixBankGain.isSmoothing();
+        if (steady)
+        {
+            lastDriveVal = fixedDrive;
+            const float gain = harmonixAutoGain.getCurrentValue();
+            const float bank = harmonixBankGain.getCurrentValue();
+            if (needsHarmonix)
+            {
+                if (currentOSMode == 0) renderSteady<true, false> (chPtr, activeChannels, procNumSamples, fixedHarmonicCoef, activeShape, gain, bank, blockPeakActivity);
+                else renderSteady<true, true> (chPtr, activeChannels, procNumSamples, fixedHarmonicCoef, activeShape, gain, bank, blockPeakActivity);
+            }
+            else
+            {
+                if (currentOSMode == 0) renderSteady<false, false> (chPtr, activeChannels, procNumSamples, fixedCoef, activeShape, gain, bank, blockPeakActivity);
+                else renderSteady<false, true> (chPtr, activeChannels, procNumSamples, fixedCoef, activeShape, gain, bank, blockPeakActivity);
+            }
+        }
+        else
+        {
 
         for (int i = 0; i < procNumSamples; ++i)
         {
@@ -526,7 +551,7 @@ public:
             const float compensation = harmonixAutoGain.getNextValue();
             const float bankGain = harmonixBankGain.getNextValue();
 
-            const auto coef = controlsMoving
+            const auto coef = controlsMoving && needsHeat
                 ? computeOcelotCoefficients (drive, tone, oversampledRate, false) : fixedCoef;
             const auto harmonicCoef = controlsMoving && engineMix > 0
                 ? computeOcelotCoefficients (drive < 0 ? -10.0f : 10.0f, tone, oversampledRate, false) : fixedHarmonicCoef;
@@ -563,6 +588,7 @@ public:
             }
         }
 
+        }
         if (activeOS != nullptr)
             activeOS->processSamplesDown (stereoBlock);
 
@@ -644,6 +670,32 @@ private:
         bankGain = static_cast<float> (std::min (1.0, 0.66 / std::sqrt (std::max (1.0e-24, harmonicEnergy))));
         const double energy = dryDC * dryDC + harmonicEnergy * bankGain * bankGain;
         return static_cast<float> (juce::jlimit (0.01, 1.0, 1.0 / std::sqrt (std::max (1.0, energy))));
+    }
+
+    template<bool Harmonic, bool DC>
+    void renderSteady (double* const channels[2], int channelCount, int samples,
+                       const OcelotCoefPacket& c, const HarmonicShape& shape,
+                       float gain, float bank, float& activity) noexcept
+    {
+        for (int i = 0; i < samples; ++i)
+            for (int ch = 0; ch < channelCount; ++ch)
+            {
+                const double x = channels[ch][i];
+                double y;
+                if constexpr (Harmonic)
+                    y = processHarmonixSample (ch, x, shape, c, bank) * gain;
+                else
+                    y = c.bypassFlag != 0 ? x : static_cast<double> (processOcelotSample (ch, static_cast<float> (x), c));
+                activity = std::max (activity, static_cast<float> (std::abs (y - x)));
+                if constexpr (DC)
+                {
+                    const double filtered = y - dcX1[ch] + dcBlockerR * dcY1[ch];
+                    dcX1[ch] = y;
+                    dcY1[ch] = filtered;
+                    y = filtered;
+                }
+                channels[ch][i] = y;
+            }
     }
 
     void updateRatesForMode (int osMode) noexcept

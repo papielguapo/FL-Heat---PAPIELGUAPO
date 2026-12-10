@@ -17,7 +17,16 @@ FLHeatAudioProcessorEditor::FLHeatAudioProcessorEditor (FLHeatAudioProcessor& p)
     auto& apvts = audioProcessor.getAPVTS();
     driveAttachment  = std::make_unique<SliderAttachment> (apvts, FLHeatAudioProcessor::kParamDrive,  driveKnob);
     toneAttachment   = std::make_unique<SliderAttachment> (apvts, FLHeatAudioProcessor::kParamTone,   toneKnob);
-    linkAttachment   = std::make_unique<ButtonAttachment> (apvts, FLHeatAudioProcessor::kParamLink,   linkButton);
+    linkAttachment = std::make_unique<juce::ParameterAttachment> (*apvts.getParameter (FLHeatAudioProcessor::kParamLink),
+        [this] (float value)
+        {
+            const bool linked = value >= 0.5f;
+            linkButton.setToggleState (currentSkinStyle == flheat::kSkinProTools ? !linked : linked,
+                                       juce::dontSendNotification);
+            linkButton.repaint();
+        }, nullptr);
+    linkButton.setComponentID ("link");
+    bypassButton.setComponentID ("bypass");
     bypassAttachment = std::make_unique<ButtonAttachment> (apvts, FLHeatAudioProcessor::kParamBypass, bypassButton);
 
     auto openContextMenuCallback = [this]()
@@ -32,7 +41,12 @@ FLHeatAudioProcessorEditor::FLHeatAudioProcessorEditor (FLHeatAudioProcessor& p)
 
     driveKnob.onValueChange = [this]() { repaint(); };
     toneKnob.onValueChange  = [this]() { repaint(); };
-    linkButton.onClick      = [this]() { repaint(); };
+    linkButton.onClick = [this]()
+    {
+        const bool linked = currentSkinStyle == flheat::kSkinProTools ? !linkButton.getToggleState() : linkButton.getToggleState();
+        linkAttachment->setValueAsCompleteGesture (linked ? 1.0f : 0.0f);
+        repaint();
+    };
     bypassButton.onClick    = [this]()
     {
         const bool isActive = ! bypassButton.getToggleState();
@@ -50,6 +64,11 @@ FLHeatAudioProcessorEditor::FLHeatAudioProcessorEditor (FLHeatAudioProcessor& p)
     flLookAndFeel.setSkinStyle (currentSkinStyle);
     linkButton.skinStyle   = currentSkinStyle;
     bypassButton.skinStyle = currentSkinStyle;
+    linkAttachment->sendInitialUpdate();
+    linkButton.setTooltip (currentSkinStyle == flheat::kSkinProTools
+        ? "OMITIR seleccionado: INDIVIDUAL. Apagado: ENLAZADO."
+        : "LNK: enlazado. IND: individual.");
+    bypassButton.setTooltip ("BYPASS: activar o desactivar el procesamiento.");
 
     const int rememberedW = audioProcessor.getSavedEditorWidth();
     const int rememberedH = audioProcessor.getSavedEditorHeight();
@@ -61,7 +80,7 @@ FLHeatAudioProcessorEditor::FLHeatAudioProcessorEditor (FLHeatAudioProcessor& p)
     setSize (juce::jlimit (kMinWidth, kMaxWidth, savedW),
              juce::jlimit (kMinHeight, kMaxHeight, savedH));
 
-    startTimerHz (30);
+    startTimerHz (24);
 }
 
 FLHeatAudioProcessorEditor::~FLHeatAudioProcessorEditor()
@@ -173,6 +192,11 @@ void FLHeatAudioProcessorEditor::syncSkinState()
         flLookAndFeel.setSkinStyle (currentSkinStyle);
         linkButton.skinStyle   = currentSkinStyle;
         bypassButton.skinStyle = currentSkinStyle;
+    linkAttachment->sendInitialUpdate();
+    linkButton.setTooltip (currentSkinStyle == flheat::kSkinProTools
+        ? "OMITIR seleccionado: INDIVIDUAL. Apagado: ENLAZADO."
+        : "LNK: enlazado. IND: individual.");
+    bypassButton.setTooltip ("BYPASS: activar o desactivar el procesamiento.");
         resized();
         contentCanvas.repaint();
         repaint();
@@ -189,6 +213,8 @@ juce::String FLHeatAudioProcessorEditor::formatSignedValue (double value)
 
 void FLHeatAudioProcessorEditor::timerCallback()
 {
+    if (!isVisible() || (getPeer() != nullptr && !isShowing()))
+        return;
     audioProcessor.pullSharedBusIfNeeded();
     syncSkinState();
     if (displayedEngine != audioProcessor.isHarmonix())
@@ -292,8 +318,11 @@ void FLHeatAudioProcessorEditor::resized()
         const float gapW    = 3.5f;
         const float omitirW = innerW - powerW - gapW;
 
-        linkButton.setBounds (juce::Rectangle<float> (innerX, btnRowY, powerW, btnRowH).toNearestInt());
-        bypassButton.setBounds (juce::Rectangle<float> (innerX + powerW + gapW, btnRowY, omitirW, btnRowH).toNearestInt());
+        const auto smallButton = juce::Rectangle<float> (innerX, btnRowY, powerW, btnRowH).toNearestInt();
+        const auto largeButton = juce::Rectangle<float> (innerX + powerW + gapW, btnRowY, omitirW, btnRowH).toNearestInt();
+        const bool proTools = currentSkinStyle == flheat::kSkinProTools;
+        bypassButton.setBounds (proTools ? smallButton : largeButton);
+        linkButton.setBounds (proTools ? largeButton : smallButton);
 
         const float slotY = btnRowY + btnRowH + 5.5f;
         const float slotH = 12.0f;

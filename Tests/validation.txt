@@ -956,6 +956,14 @@ PASS Meter light releases smoothly towards silence
 PASS UI snapshot rendered
 PASS UI snapshot rendered
 PASS UI snapshot rendered
+PASS Skin controls have stable component identifiers
+PASS Pro Tools small button is bypass and OMITIR is individual
+PASS OMITIR is selected when the instance is individual
+PASS Small Pro Tools button toggles bypass without changing Individual
+PASS Turning OMITIR off enables linked mode
+PASS Selecting OMITIR sets individual mode
+PASS UI snapshot rendered
+PASS Metal retains LNK/IND semantics and original button layout
 PASS UI snapshot rendered
 PASS Editor size survives closing and reopening
 PASS Editor size survives hide and restore

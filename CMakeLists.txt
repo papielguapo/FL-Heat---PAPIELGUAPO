@@ -96,3 +96,7 @@ endif()
 if(FLHEAT_ENABLE_LTO)
     target_link_libraries(FLHeat PUBLIC juce::juce_recommended_lto_flags)
 endif()
+
+# Inline the DSP hot paths aggressively without changing floating-point semantics.
+set_source_files_properties(Source/PluginProcessor.cpp Tests/Checks.cpp PROPERTIES
+    COMPILE_OPTIONS "$<$<AND:$<CXX_COMPILER_ID:MSVC>,$<CONFIG:Release>>:/Ob3>")

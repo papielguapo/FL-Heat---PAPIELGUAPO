@@ -123,25 +123,25 @@ public:
                 flheat::metal::button (g, getLocalBounds().toFloat(), getToggleState() ? "LNK" : "IND", getToggleState(), false);
                 return;
             case flheat::kSkinProTools:
-                paintProToolsPowerButton (g, shouldDrawButtonAsHighlighted);
+                paintProToolsIndividualButton (g, shouldDrawButtonAsHighlighted);
                 return;
             default:
                 break;
         }
 
-        paintProToolsPowerButton (g, shouldDrawButtonAsHighlighted);
+        paintProToolsIndividualButton (g, shouldDrawButtonAsHighlighted);
     }
 
 private:
 
 
 
-    void paintProToolsPowerButton (juce::Graphics& g, bool highlighted)
+    void paintProToolsIndividualButton (juce::Graphics& g, bool highlighted)
     {
         const auto b = getLocalBounds().toFloat().reduced (0.5f);
         const float scale = b.getHeight() / 22.0f;
         const float corner = 3.2f * scale;
-        const bool isLinked = getToggleState();
+        const bool isIndividual = getToggleState();
 
         g.setColour (juce::Colour (0xff232527));
         g.fillRoundedRectangle (b, corner);
@@ -150,37 +150,33 @@ private:
         g.drawRoundedRectangle (b, corner, std::max (1.0f, 1.0f * scale));
 
         const auto inner = b.reduced (2.0f * scale);
-        juce::ColourGradient grad (juce::Colour (highlighted ? 0xff626568 : 0xff57595c),
-                                   inner.getX(), inner.getY(),
-                                   juce::Colour (0xff3c3e40),
-                                   inner.getX(), inner.getBottom(),
-                                   false);
-        g.setGradientFill (grad);
+        if (isIndividual)
+        {
+            juce::ColourGradient litGrad (juce::Colour (0xfff0b23a),
+                                          inner.getX(), inner.getY(),
+                                          juce::Colour (0xffc88718),
+                                          inner.getX(), inner.getBottom(),
+                                          false);
+            g.setGradientFill (litGrad);
+        }
+        else
+        {
+            juce::ColourGradient offGrad (juce::Colour (highlighted ? 0xff5c5f62 : 0xff525558),
+                                          inner.getX(), inner.getY(),
+                                          juce::Colour (0xff3a3c3e),
+                                          inner.getX(), inner.getBottom(),
+                                          false);
+            g.setGradientFill (offGrad);
+        }
         g.fillRoundedRectangle (inner, corner * 0.75f);
 
-        g.setColour (juce::Colour (0xff252729));
+        g.setColour (juce::Colour (0xff242628));
         g.drawRoundedRectangle (inner, corner * 0.75f, std::max (0.8f, 0.9f * scale));
 
-        const juce::Point<float> c = inner.getCentre();
-        const float r = std::min (inner.getWidth(), inner.getHeight()) * 0.27f;
-        const float strokeW = std::max (1.3f, 1.85f * scale);
-
-        const juce::Colour iconCol = isLinked
-                                      ? flheat::FLStudioLookAndFeel::kPTGreenLED
-                                      : juce::Colour (0xffc4c6c8);
-
-        juce::Path arcPath;
-        arcPath.addCentredArc (c.x, c.y + 0.5f * scale, r, r,
-                               0.0f,
-                               juce::MathConstants<float>::pi * 0.24f,
-                               juce::MathConstants<float>::pi * 1.76f,
-                               true);
-        g.setColour (iconCol);
-        g.strokePath (arcPath, juce::PathStrokeType (strokeW,
-                                                     juce::PathStrokeType::curved,
-                                                     juce::PathStrokeType::rounded));
-
-        g.drawLine (c.x, c.y - r * 1.15f, c.x, c.y + 0.4f * scale, strokeW);
+        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (std::max (5.0f, inner.getHeight() * 0.62f), false));
+        g.setColour (isIndividual ? flheat::FLStudioLookAndFeel::kPTOmitirTextOn
+                                : flheat::FLStudioLookAndFeel::kPTOmitirTextOff);
+        g.drawFittedText ("OMITIR", inner.toNearestInt(), juce::Justification::centred, 1);
     }
 };
 
@@ -226,25 +222,25 @@ public:
                 flheat::metal::button (g, getLocalBounds().toFloat(), getToggleState() ? "BYPASS" : "ACTIVE", !getToggleState(), true);
                 return;
             case flheat::kSkinProTools:
-                paintProToolsOmitirButton (g, shouldDrawButtonAsHighlighted);
+                paintProToolsBypassPower (g, shouldDrawButtonAsHighlighted);
                 return;
             default:
                 break;
         }
 
-        paintProToolsOmitirButton (g, shouldDrawButtonAsHighlighted);
+        paintProToolsBypassPower (g, shouldDrawButtonAsHighlighted);
     }
 
 private:
 
 
 
-    void paintProToolsOmitirButton (juce::Graphics& g, bool highlighted)
+    void paintProToolsBypassPower (juce::Graphics& g, bool highlighted)
     {
         const auto b = getLocalBounds().toFloat().reduced (0.5f);
         const float scale = b.getHeight() / 22.0f;
         const float corner = 3.2f * scale;
-        const bool isBypassed = getToggleState();
+        const bool isActive = ! getToggleState();
 
         g.setColour (juce::Colour (0xff232527));
         g.fillRoundedRectangle (b, corner);
@@ -253,33 +249,37 @@ private:
         g.drawRoundedRectangle (b, corner, std::max (1.0f, 1.0f * scale));
 
         const auto inner = b.reduced (2.0f * scale);
-        if (isBypassed)
-        {
-            juce::ColourGradient litGrad (juce::Colour (0xfff0b23a),
-                                          inner.getX(), inner.getY(),
-                                          juce::Colour (0xffc88718),
-                                          inner.getX(), inner.getBottom(),
-                                          false);
-            g.setGradientFill (litGrad);
-        }
-        else
-        {
-            juce::ColourGradient offGrad (juce::Colour (highlighted ? 0xff5c5f62 : 0xff525558),
-                                          inner.getX(), inner.getY(),
-                                          juce::Colour (0xff3a3c3e),
-                                          inner.getX(), inner.getBottom(),
-                                          false);
-            g.setGradientFill (offGrad);
-        }
+        juce::ColourGradient grad (juce::Colour (highlighted ? 0xff626568 : 0xff57595c),
+                                   inner.getX(), inner.getY(),
+                                   juce::Colour (0xff3c3e40),
+                                   inner.getX(), inner.getBottom(),
+                                   false);
+        g.setGradientFill (grad);
         g.fillRoundedRectangle (inner, corner * 0.75f);
 
-        g.setColour (juce::Colour (0xff242628));
+        g.setColour (juce::Colour (0xff252729));
         g.drawRoundedRectangle (inner, corner * 0.75f, std::max (0.8f, 0.9f * scale));
 
-        g.setFont (flheat::FLStudioLookAndFeel::getFLFont (std::max (5.0f, inner.getHeight() * 0.62f), false));
-        g.setColour (isBypassed ? flheat::FLStudioLookAndFeel::kPTOmitirTextOn
-                                : flheat::FLStudioLookAndFeel::kPTOmitirTextOff);
-        g.drawFittedText ("OMITIR", inner.toNearestInt(), juce::Justification::centred, 1);
+        const juce::Point<float> c = inner.getCentre();
+        const float r = std::min (inner.getWidth(), inner.getHeight()) * 0.27f;
+        const float strokeW = std::max (1.3f, 1.85f * scale);
+
+        const juce::Colour iconCol = isActive
+                                      ? flheat::FLStudioLookAndFeel::kPTGreenLED
+                                      : juce::Colour (0xffc4c6c8);
+
+        juce::Path arcPath;
+        arcPath.addCentredArc (c.x, c.y + 0.5f * scale, r, r,
+                               0.0f,
+                               juce::MathConstants<float>::pi * 0.24f,
+                               juce::MathConstants<float>::pi * 1.76f,
+                               true);
+        g.setColour (iconCol);
+        g.strokePath (arcPath, juce::PathStrokeType (strokeW,
+                                                     juce::PathStrokeType::curved,
+                                                     juce::PathStrokeType::rounded));
+
+        g.drawLine (c.x, c.y - r * 1.15f, c.x, c.y + 0.4f * scale, strokeW);
     }
 };
 
@@ -334,7 +334,7 @@ private:
 
     std::unique_ptr<SliderAttachment> driveAttachment;
     std::unique_ptr<SliderAttachment> toneAttachment;
-    std::unique_ptr<ButtonAttachment> linkAttachment;
+    std::unique_ptr<juce::ParameterAttachment> linkAttachment;
     std::unique_ptr<ButtonAttachment> bypassAttachment;
 
     // Logical 130x290 layout rectangles

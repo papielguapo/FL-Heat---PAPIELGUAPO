@@ -1,0 +1,27 @@
+PT buttons and CPU validation
+Stereo 48 kHz, block 256, 8 seconds, median of 3 runs, steady controls, no UI.
+Positive reduction means faster; small differences can include timing variation.
+Engine OS Drive Before realtime% After realtime% Reduction%
+HEAT 1 1 0.33633 0.341156 -1.43
+HEAT 1 8 0.46284 0.275058 40.57
+HEAT 1 10 0.402636 0.2719 32.47
+HEAT 4 1 1.89788 1.79566 5.39
+HEAT 4 8 1.96082 1.54604 21.15
+HEAT 4 10 1.86808 1.69404 9.32
+HEAT 8 1 4.38084 3.53668 19.27
+HEAT 8 8 4.3064 3.76078 12.67
+HEAT 8 10 4.15553 3.2413 22.00
+Harmonix 1 1 0.400923 0.423305 -5.58
+Harmonix 1 8 0.325419 0.353804 -8.72
+Harmonix 1 10 0.537168 0.475941 11.40
+Harmonix 4 1 1.83701 1.69698 7.62
+Harmonix 4 8 2.09831 1.88226 10.30
+Harmonix 4 10 2.65704 2.80945 -5.74
+Harmonix 8 1 3.93223 3.83058 2.59
+Harmonix 8 8 4.07486 3.79611 6.84
+Harmonix 8 10 5.20277 4.87048 6.39
+Steady audio reference renders: 24; maximum absolute sample difference: 0.0.
+All functional, spectral, state and UI checks passed.
+PT small button: bypass. PT OMITIR selected: Individual. Metal LNK/IND preserved.
+No oversampling or precision reduction. UI timer 24 Hz, hidden native editor skipped.
+pluginval strictness level 10: SUCCESS. Installed binary SHA256: 00F8491310FB03A439BA9A32F3CDCB47DC85A07AA240B2836DE46A2169DCD688
