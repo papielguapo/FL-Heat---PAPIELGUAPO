@@ -175,9 +175,12 @@ int main(int argc,char** argv)
                 check(std::abs(gap-2)<0.20,"Pushed bank retains a descending staircase with all twelve present");
             }
             const int highest=sign>0?24:25;
+            const double firstDB=20*std::log10(harmonic(full,first)/harmonic(full,1));
+            std::cout << "maximum first sign="<<sign<<" level="<<firstDB<<" dBc\n";
+            check(std::abs(firstDB+8)<0.20,"First harmonic lands at -8 dBc at maximum Drive");
             const double lastDB=20*std::log10(harmonic(full,highest)/harmonic(full,1));
             std::cout << "highest sign=" << sign << " level=" << lastDB << " dBc\n";
-            check(lastDB<-36 && lastDB>-45,"Higher harmonics stay subordinate at maximum push");
+            check(std::abs(lastDB+30)<0.20,"Last harmonic lands at -30 dBc at maximum push");
             for(int stage=0;stage<3;++stage)
                 check(harmonic(full,first+stage*2)>harmonic(ready,first+stage*2),"Push increases both lower and higher harmonics together");
         }

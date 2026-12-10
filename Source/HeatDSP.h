@@ -384,12 +384,12 @@ public:
         // the higher orders instead of handing the lead from one order to another.
         const double firstDB = std::max (-125.0, -24.0 + 40.0 * std::log10 (depth));
         const double gapDB = 24.0 - 22.0 * push;
-        shape.injectionGain = std::pow (10.0, 6.0 * push / 20.0);
+        shape.injectionGain = std::pow (10.0, 16.0 * push / 20.0);
         const double attenuation = std::pow (10.0, -gapDB / 20.0);
         double level = std::pow (10.0, firstDB / 20.0);
         for (int stage = 0; stage < kHarmonicStages; ++stage)
         {
-            if (firstDB + 6.0 * push - gapDB * stage < -125.0)
+            if (firstDB + 16.0 * push - gapDB * stage < -125.0)
                 break;
             shape.weights[static_cast<size_t> (stage)] = calibration[static_cast<size_t> (stage)] * level;
             shape.count = stage + 1;
@@ -624,9 +624,9 @@ private:
             const double amplitude = shape.weights[static_cast<size_t> (stage)] * shape.injectionGain * pre * post * dcMagnitude;
             harmonicEnergy += amplitude * amplitude;
         }
-        // Keep the entire added bank at most one quarter of dry RMS on the
-        // reference, rather than reducing the fundamental to make room for it.
-        bankGain = static_cast<float> (std::min (1.0, 0.25 / std::sqrt (std::max (1.0e-24, harmonicEnergy))));
+        // Allow the calibrated -8,-10,...,-30 dBc staircase at maximum Drive,
+        // while keeping the total harmonic RMS below the dry reference.
+        bankGain = static_cast<float> (std::min (1.0, 0.66 / std::sqrt (std::max (1.0e-24, harmonicEnergy))));
         const double energy = dryDC * dryDC + harmonicEnergy * bankGain * bankGain;
         return static_cast<float> (juce::jlimit (0.01, 1.0, 1.0 / std::sqrt (std::max (1.0, energy))));
     }

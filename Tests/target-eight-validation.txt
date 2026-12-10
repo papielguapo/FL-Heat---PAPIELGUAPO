@@ -1,0 +1,27 @@
+FL HEAT — Primer armónico a −8 dBc y compensación fija
+2026-12-10
+Doce armónicos por lado. Al máximo: −8,−10,−12…−30 dBc.
+Referencia: senoide 220 Hz, Tone 0, 48 kHz, sobremuestreo 4x.
+Primer orden medido: -8.00585 a -7.99974 dBc.
+Último orden medido: -29.99760 a -29.99420 dBc.
+Separación al máximo: 1.99289 a 2.00238 dB.
+Compensación fija por posición de Drive/Tone, con transición de 50 ms; no sigue el nivel instantáneo del audio.
+La fórmula de compensación se adapta al banco Chebyshev de Harmonix; HEAT conserva su propia compensación.
+54 combinaciones sobre referencia: error RMS -0.035987 a 0.000193 dB.
+Se conserva la señal directa dominante y el comportamiento estable desde cero en el barrido de pruebas.
+Los doce renders HEAT de referencia permanecen idénticos muestra por muestra.
+
+CPU: mediana de 3 pasadas de 8 segundos; estéreo, bloques 256, controles quietos, sin interfaz.
+Porcentaje de tiempo de proceso de un hilo respecto al tiempo de audio; depende del equipo.
+HEAT, 1x, Drive 1: 0.261 %
+HEAT, 1x, Drive 8: 0.254 %
+HEAT, 4x, Drive 1: 1.582 %
+HEAT, 4x, Drive 8: 1.485 %
+HEAT, 8x, Drive 1: 3.453 %
+HEAT, 8x, Drive 8: 3.300 %
+Harmonix, 1x, Drive 1: 0.252 %
+Harmonix, 1x, Drive 8: 0.350 %
+Harmonix, 4x, Drive 1: 1.451 %
+Harmonix, 4x, Drive 8: 1.988 %
+Harmonix, 8x, Drive 1: 3.254 %
+Harmonix, 8x, Drive 8: 3.405 %
