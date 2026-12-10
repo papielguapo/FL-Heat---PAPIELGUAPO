@@ -361,6 +361,7 @@ public:
     }
 
     static constexpr int kHarmonicStages = 12;
+    static constexpr int kOddHarmonicStages = 6;
 
     struct HarmonicShape
     {
@@ -386,13 +387,15 @@ public:
         const double firstDB = std::max (-125.0, -24.0 + 40.0 * std::log10 (depth));
         // Open the descending curve by 25%: f(t)=t-0.25*t*(1-t).
         // At full Drive its exact endpoints are -8 and -125 dBc.
-        const double linearDrop = (1.0 - push) * 24.0 + push * 117.0 * 0.75 / 11.0;
-        const double quadraticDrop = push * 117.0 * 0.25 / (11.0 * 11.0);
+        const int stages = shape.even ? kHarmonicStages : kOddHarmonicStages;
+        const double span = static_cast<double> (stages - 1);
+        const double linearDrop = (1.0 - push) * 24.0 + push * 117.0 * 0.75 / span;
+        const double quadraticDrop = push * 117.0 * 0.25 / (span * span);
         shape.injectionGain = std::pow (10.0, 16.0 * push / 20.0);
         double attenuation = std::pow (10.0, -(linearDrop + quadraticDrop) / 20.0);
         const double attenuationChange = std::pow (10.0, -2.0 * quadraticDrop / 20.0);
         double level = std::pow (10.0, firstDB / 20.0);
-        for (int stage = 0; stage < kHarmonicStages; ++stage)
+        for (int stage = 0; stage < stages; ++stage)
         {
             if (firstDB + 16.0 * push - linearDrop * stage - quadraticDrop * stage * stage < -125.000001)
                 break;
@@ -408,6 +411,7 @@ public:
     // bounded and follows input level; there is no oscillator, dither or noise source.
     // The zero-input constants of even polynomials are removed before DC filtering.
     // Tone uses HEAT's exact pre-emphasis coefficients and post-emphasis recurrence.
+    template<int Stages = 0>
     double processHarmonixSample (int ch, double input, const HarmonicShape& shape, const OcelotCoefPacket& c, float bankGain) noexcept
     {
         if (input == 0.0 && harmonixPre[ch] == 0.0 && harmonixPost[ch] == 0.0
@@ -437,7 +441,8 @@ public:
             double previous = shape.even ? 1.0 : x;
             double current = shape.even ? twiceT2 * 0.5 : x * (twiceT2 - 1.0);
             double sum = 0.0;
-            for (int stage = 0; stage < shape.count; ++stage)
+            const int count = Stages != 0 ? Stages : shape.count;
+            for (int stage = 0; stage < count; ++stage)
             {
                 const double zero = shape.even ? (stage % 2 == 0 ? -1.0 : 1.0) : 0.0;
                 sum += shape.weights[static_cast<size_t> (stage)] * (current - zero);
@@ -518,9 +523,24 @@ public:
         const float fixedTone = toneSmoothed.getCurrentValue();
         const bool needsHeat = harmonixMix.getCurrentValue() < 1.0f || harmonixMix.getTargetValue() < 1.0f;
         const bool needsHarmonix = harmonixMix.getCurrentValue() > 0.0f || harmonixMix.getTargetValue() > 0.0f;
-        const auto fixedCoef = needsHeat ? computeOcelotCoefficients (fixedDrive, fixedTone, oversampledRate, false) : OcelotCoefPacket {};
-        const auto fixedHarmonicCoef = needsHarmonix ? computeOcelotCoefficients (fixedDrive < 0 ? -10.0f : 10.0f, fixedTone, oversampledRate, false) : OcelotCoefPacket {};
-        auto activeShape = needsHarmonix ? makeHarmonicShape (fixedDrive, fixedDrive < 0 ? oddCalibration : evenCalibration) : HarmonicShape {};
+        // Cache control-only work across blocks. Each engine has its own key so
+        // switching engines cannot reuse coefficients from the other one.
+        if (needsHeat && (cachedHeatDrive != fixedDrive || cachedHeatTone != fixedTone))
+        {
+            cachedHeatCoef = computeOcelotCoefficients (fixedDrive, fixedTone, oversampledRate, false);
+            cachedHeatDrive = fixedDrive;
+            cachedHeatTone = fixedTone;
+        }
+        if (needsHarmonix && (cachedHarmonicDrive != fixedDrive || cachedHarmonicTone != fixedTone))
+        {
+            cachedHarmonicCoef = computeOcelotCoefficients (fixedDrive < 0 ? -10.0f : 10.0f, fixedTone, oversampledRate, false);
+            cachedShape = makeHarmonicShape (fixedDrive, fixedDrive < 0 ? oddCalibration : evenCalibration);
+            cachedHarmonicDrive = fixedDrive;
+            cachedHarmonicTone = fixedTone;
+        }
+        const auto& fixedCoef = cachedHeatCoef;
+        const auto& fixedHarmonicCoef = cachedHarmonicCoef;
+        auto activeShape = needsHarmonix ? cachedShape : HarmonicShape {};
         const bool steady = !controlsMoving && !harmonixMix.isSmoothing()
                             && !harmonixAutoGain.isSmoothing() && !harmonixBankGain.isSmoothing();
         if (steady)
@@ -530,8 +550,8 @@ public:
             const float bank = harmonixBankGain.getCurrentValue();
             if (needsHarmonix)
             {
-                if (currentOSMode == 0) renderSteady<true, false> (chPtr, activeChannels, procNumSamples, fixedHarmonicCoef, activeShape, gain, bank, blockPeakActivity);
-                else renderSteady<true, true> (chPtr, activeChannels, procNumSamples, fixedHarmonicCoef, activeShape, gain, bank, blockPeakActivity);
+                if (currentOSMode == 0) renderHarmonixSteady<false> (chPtr, activeChannels, procNumSamples, fixedHarmonicCoef, activeShape, gain, bank, blockPeakActivity);
+                else renderHarmonixSteady<true> (chPtr, activeChannels, procNumSamples, fixedHarmonicCoef, activeShape, gain, bank, blockPeakActivity);
             }
             else
             {
@@ -672,18 +692,37 @@ private:
         return static_cast<float> (juce::jlimit (0.01, 1.0, 1.0 / std::sqrt (std::max (1.0, energy))));
     }
 
-    template<bool Harmonic, bool DC>
+    template<bool DC>
+    void renderHarmonixSteady (double* const channels[2], int channelCount, int samples,
+                              const OcelotCoefPacket& c, const HarmonicShape& shape,
+                              float gain, float bank, float& activity) noexcept
+    {
+        // Fixed full-bank bounds allow loop unrolling without changing arithmetic.
+        if (shape.count == kHarmonicStages)
+            renderSteady<true, DC, kHarmonicStages> (channels, channelCount, samples, c, shape, gain, bank, activity);
+        else if (shape.count == kOddHarmonicStages)
+            renderSteady<true, DC, kOddHarmonicStages> (channels, channelCount, samples, c, shape, gain, bank, activity);
+        else
+            renderSteady<true, DC> (channels, channelCount, samples, c, shape, gain, bank, activity);
+    }
+
+    template<bool Harmonic, bool DC, int Stages = 0>
     void renderSteady (double* const channels[2], int channelCount, int samples,
                        const OcelotCoefPacket& c, const HarmonicShape& shape,
                        float gain, float bank, float& activity) noexcept
     {
-        for (int i = 0; i < samples; ++i)
-            for (int ch = 0; ch < channelCount; ++ch)
+        // Full banks benefit from retaining channel state across the unrolled loop.
+        // Keep the original traversal for HEAT and the shorter dynamic banks.
+        constexpr bool channelFirst = Harmonic && Stages != 0;
+        for (int outer = 0; outer < (channelFirst ? channelCount : samples); ++outer)
+            for (int inner = 0; inner < (channelFirst ? samples : channelCount); ++inner)
             {
+                const int ch = channelFirst ? outer : inner;
+                const int i = channelFirst ? inner : outer;
                 const double x = channels[ch][i];
                 double y;
                 if constexpr (Harmonic)
-                    y = processHarmonixSample (ch, x, shape, c, bank) * gain;
+                    y = processHarmonixSample<Stages> (ch, x, shape, c, bank) * gain;
                 else
                     y = c.bypassFlag != 0 ? x : static_cast<double> (processOcelotSample (ch, static_cast<float> (x), c));
                 activity = std::max (activity, static_cast<float> (std::abs (y - x)));
@@ -703,6 +742,7 @@ private:
         static constexpr double kFactors[4] = { 1.0, 2.0, 4.0, 8.0 };
         const double factor = kFactors[juce::jlimit (0, 3, osMode)];
         oversampledRate = baseSampleRate * factor;
+        cachedHeatDrive = cachedHeatTone = cachedHarmonicDrive = cachedHarmonicTone = 1000.0f;
 
         const float curDrive = driveSmoothed.getCurrentValue();
         const float curTone  = toneSmoothed.getCurrentValue();
@@ -757,6 +797,10 @@ private:
 
     std::array<std::unique_ptr<juce::dsp::Oversampling<double>>, 3> oversamplers;
 
+    OcelotCoefPacket cachedHeatCoef {}, cachedHarmonicCoef {};
+    HarmonicShape cachedShape {};
+    float cachedHeatDrive = 1000.0f, cachedHeatTone = 1000.0f;
+    float cachedHarmonicDrive = 1000.0f, cachedHarmonicTone = 1000.0f;
     std::array<double, kHarmonicStages> evenCalibration {}, oddCalibration {};
     double harmonixPre[2] {}, harmonixPost[2] {}, harmonixPeak[2] {};
     double harmonixDCX[2] {}, harmonixDCY[2] {};

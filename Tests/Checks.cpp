@@ -125,7 +125,10 @@ int main(int argc,char** argv)
                 }
                 check(wanted>1e-8,"Harmonix creates selected harmonic family");
                 check(unwanted < wanted*1e-8,"Opposite harmonic family suppressed by at least 80 dB");
-                check(harmonic(data,drive>0?24:25)>1e-8,"Higher Chebyshev orders present");
+                check(harmonic(data,drive>0?24:13)>1e-8,"Last selected Chebyshev order is present");
+                if (drive < 0)
+                    for (int order=15;order<=25;order+=2)
+                        check(harmonic(data,order)<1e-8,"Odd bank stops at six orders (H13)");
             }
             flheat::HeatDSP silent;
             silent.prepare(48000,256);
@@ -139,11 +142,12 @@ int main(int argc,char** argv)
         for(float sign : {-1.0f,1.0f})
         {
             const int first=sign>0?2:3;
+            const int stages=sign>0?12:6;
             std::array<double,12> previous{};
             for(float drive : {0.01f,0.1f,0.25f,0.5f,1.0f,2.0f,4.0f,6.0f,8.0f,8.25f,8.5f,9.0f,9.5f,10.0f})
             {
                 const auto data=render(sign*drive,0,2);
-                for(int stage=0;stage<12;++stage)
+                for(int stage=0;stage<stages;++stage)
                 {
                     const double level=harmonic(data,first+2*stage)/harmonic(data,1);
                     if(previous[stage]>3e-6)
@@ -151,7 +155,7 @@ int main(int argc,char** argv)
                     if(level>3e-6) previous[stage]=level;
                 }
                 const double firstLevel=harmonic(data,first);
-                for(int stage=1;stage<12;++stage)
+                for(int stage=1;stage<stages;++stage)
                     check(harmonic(data,first+stage*2)<firstLevel*1.001+1e-8,"Lowest selected harmonic remains dominant");
                 if(drive==0.01f)
                 {
@@ -169,13 +173,13 @@ int main(int argc,char** argv)
                 check(std::abs(gap-24)<0.20,"Gentle range retains a descending 24 dB staircase");
             }
             double previousDB=0;
-            for(int stage=0;stage<12;++stage)
+            for(int stage=0;stage<stages;++stage)
             {
-                const double t=stage/11.0;
+                const double t=stage/static_cast<double>(stages-1);
                 const double expected=-8.0-117.0*(t-0.25*t*(1-t));
                 const double measured=20*std::log10(harmonic(full,first+2*stage)/harmonic(full,1));
                 std::cout << "open curve sign="<<sign<<" stage="<<stage<<" target="<<expected<<" measured="<<measured<<" dBc\n";
-                check(std::abs(measured-expected)<(stage==11?1.5:0.4),"Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc");
+                check(std::abs(measured-expected)<(stage==stages-1?1.5:0.4),"Selected bank follows the 25-percent open curve from -8 to -125 dBc");
                 if(stage>0) check(measured<previousDB,"Maximum-drive harmonic curve descends at every order");
                 previousDB=measured;
             }

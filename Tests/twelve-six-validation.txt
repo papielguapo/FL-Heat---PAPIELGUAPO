@@ -1,0 +1,32 @@
+Harmonix: twelve even orders and six odd orders
+Right: H2,H4,H6,H8,H10,H12,H14,H16,H18,H20,H22,H24. Left: H3,H5,H7,H9,H11,H13.
+Same Chebyshev recurrence, Tone filters, autocompensation, 64-bit processing and oversampling.
+Maximum curve: -8 to -125 dBc, 25-percent opening, distributed over each selected bank.
+CPU: stereo 48 kHz, block 256, median of three 8-second runs, controls still, no UI.
+Positive reduction means faster. Host UI and scheduling affect timing; no guaranteed reduction at every setting.
+Engine OS Drive Before realtime% After realtime% Reduction%
+HEAT 1 1 0.278966 0.26591 4.68
+HEAT 1 8 0.273726 0.218331 20.24
+HEAT 1 10 0.275007 0.264649 3.77
+HEAT 4 1 1.88752 1.42228 24.65
+HEAT 4 8 1.72349 1.47202 14.59
+HEAT 4 10 1.87149 1.4549 22.26
+HEAT 8 1 3.44012 2.84415 17.32
+HEAT 8 8 3.72675 3.1187 16.32
+HEAT 8 10 3.49885 2.80282 19.89
+Harmonix 1 1 0.389082 0.35881 7.78
+Harmonix 1 8 0.370095 0.35511 4.05
+Harmonix 1 10 0.530121 0.421504 20.49
+Harmonix 4 1 1.91973 1.62078 15.57
+Harmonix 4 8 1.99569 1.79971 9.82
+Harmonix 4 10 2.89923 1.98225 31.63
+Harmonix 8 1 4.5125 3.61951 19.79
+Harmonix 8 8 4.04089 3.85292 4.65
+Harmonix 8 10 6.29934 4.32087 31.41
+24 steady reference renders (Drive +/-1,+/-8, HEAT and Harmonix): max absolute difference 0.0.
+Full Drive changed intentionally on the left: six stages now span the complete curve.
+All audio, harmonic-family, progression, autogain, overload, UI and state checks: PASSED.
+4x even: noise peak -159.092 dBFS/bin; residual RMS -144.435 dBFS.
+4x odd: noise peak -156.754 dBFS/bin; residual RMS -142.468 dBFS.
+Noise reference: 1-second coherent FFT, 220 Hz sine at -6.02 dBFS, Tone 0, maximum Drive. Bin peak is not aggregate RMS or a guarantee with any input.
+pluginval strictness level 10: SUCCESS.
