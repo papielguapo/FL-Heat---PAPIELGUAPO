@@ -733,6 +733,13 @@ PASS Meter pulses with input audio even at zero Drive
 PASS Meter light releases smoothly towards silence
 PASS UI snapshot rendered
 PASS UI snapshot rendered
+PASS Title double-click collapses to header at the same width
+PASS Compact view hides both knobs
+PASS Collapsing preserves Drive
+PASS UI snapshot rendered
+PASS Compact view and expanded dimensions survive saved session
+PASS Compact view survives closing and reopening
+PASS Second title double-click restores the exact expanded size
 PASS UI snapshot rendered
 PASS Skin controls have stable component identifiers
 PASS Pro Tools small button is bypass and OMITIR is individual
@@ -740,6 +747,8 @@ PASS OMITIR is selected when the instance is individual
 PASS Small Pro Tools button toggles bypass without changing Individual
 PASS Turning OMITIR off enables linked mode
 PASS Selecting OMITIR sets individual mode
+PASS UI snapshot rendered
+PASS Pro Tools compact view retains bypass and Individual controls
 PASS UI snapshot rendered
 PASS Metal retains LNK/IND semantics and original button layout
 PASS UI snapshot rendered

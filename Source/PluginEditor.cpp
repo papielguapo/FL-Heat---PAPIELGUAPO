@@ -25,6 +25,8 @@ FLHeatAudioProcessorEditor::FLHeatAudioProcessorEditor (FLHeatAudioProcessor& p)
                                        juce::dontSendNotification);
             linkButton.repaint();
         }, nullptr);
+    driveKnob.setComponentID ("drive");
+    toneKnob.setComponentID ("tone");
     linkButton.setComponentID ("link");
     bypassButton.setComponentID ("bypass");
     bypassAttachment = std::make_unique<ButtonAttachment> (apvts, FLHeatAudioProcessor::kParamBypass, bypassButton);
@@ -70,15 +72,8 @@ FLHeatAudioProcessorEditor::FLHeatAudioProcessorEditor (FLHeatAudioProcessor& p)
         : "LNK: enlazado. IND: individual.");
     bypassButton.setTooltip ("BYPASS: activar o desactivar el procesamiento.");
 
-    const int rememberedW = audioProcessor.getSavedEditorWidth();
-    const int rememberedH = audioProcessor.getSavedEditorHeight();
     setResizable (true, true);
-    setResizeLimits (kMinWidth, kMinHeight, kMaxWidth, kMaxHeight);
-    getConstrainer()->setFixedAspectRatio (1504.0 / 2824.0);
-    const int savedW = rememberedW;
-    const int savedH = rememberedH;
-    setSize (juce::jlimit (kMinWidth, kMaxWidth, savedW),
-             juce::jlimit (kMinHeight, kMaxHeight, savedH));
+    applyViewSize();
 
     startTimerHz (24);
 }
@@ -87,6 +82,25 @@ FLHeatAudioProcessorEditor::~FLHeatAudioProcessorEditor()
 {
     stopTimer();
     setLookAndFeel (nullptr);
+}
+
+void FLHeatAudioProcessorEditor::applyViewSize()
+{
+    changingView = true;
+    compactView = audioProcessor.isEditorCompact();
+    const int width = juce::jlimit (kMinWidth, kMaxWidth, audioProcessor.getSavedEditorWidth());
+    const int fullHeight = juce::jlimit (kMinHeight, kMaxHeight, audioProcessor.getSavedEditorHeight());
+    audioProcessor.setSavedEditorSize (width, fullHeight);
+    const float fullScale = std::min (width / static_cast<float> (kDesignWidth),
+                                     fullHeight / static_cast<float> (kDesignHeight));
+    const int height = compactView ? juce::roundToInt (fullScale * kCompactHeight) : fullHeight;
+    setResizeLimits (kMinWidth, compactView ? 60 : kMinHeight,
+                     kMaxWidth, compactView ? 600 : kMaxHeight);
+    getConstrainer()->setFixedAspectRatio (compactView ? static_cast<double> (width) / height : 1504.0 / 2824.0);
+    setSize (width, height);
+    changingView = false;
+    resized();
+    repaint();
 }
 
 const char* FLHeatAudioProcessorEditor::getOversamplingShortTag (int osMode) noexcept
@@ -114,7 +128,7 @@ void FLHeatAudioProcessorEditor::showContextMenu()
     menu.addSeparator();
     menu.addSectionHeader ("ENGINE");
     menu.addItem (40, "HEAT", true, !audioProcessor.isHarmonix());
-    menu.addItem (41, "Harmonix - Chebyshev", true, audioProcessor.isHarmonix());
+    menu.addItem (41, "Harmonix - Ocelot + Chebyshev", true, audioProcessor.isHarmonix());
     menu.addSeparator();
     menu.addSectionHeader ("OVERSAMPLING (ENGINE QUALITY)");
     menu.addItem (10, "1x Native (0 Latency)", true, curOS == 0);
@@ -129,6 +143,7 @@ void FLHeatAudioProcessorEditor::showContextMenu()
 
     menu.addSeparator();
     menu.addSectionHeader ("UI SIZE (FL STUDIO SAFE)");
+    menu.addItem (36, "Vista corta (sin knobs)", true, compactView);
     const int curW = getWidth();
     menu.addItem (30, "Mini (118 x 222 px)",            true, curW <= 122);
     menu.addItem (31, "Compact (130 x 244 px Default)", true, curW > 122 && curW <= 140);
@@ -167,15 +182,18 @@ void FLHeatAudioProcessorEditor::showContextMenu()
                 p->setValueNotifyingHost (result == 20 ? 1.0f : 0.0f);
             safeThis->repaint();
         }
+        else if (result == 36)
+        {
+            proc.setEditorCompact (!safeThis->compactView);
+            safeThis->applyViewSize();
+        }
         else if (result >= 30 && result <= 35)
         {
             static constexpr int kWidths[6]  = { 118, 130, 150, 168, 360, 540 };
             static constexpr int kHeights[6] = { 222, 244, 282, 315, 676, 1014 };
             const int idx = result - 30;
             proc.setSavedEditorSize (kWidths[idx], kHeights[idx]);
-            safeThis->setSize (kWidths[idx], kHeights[idx]);
-            safeThis->resized();
-            safeThis->repaint();
+            safeThis->applyViewSize();
         }
     });
 }
@@ -217,6 +235,8 @@ void FLHeatAudioProcessorEditor::timerCallback()
         return;
     audioProcessor.pullSharedBusIfNeeded();
     syncSkinState();
+    if (compactView != audioProcessor.isEditorCompact())
+        applyViewSize();
     if (displayedEngine != audioProcessor.isHarmonix())
     {
         displayedEngine = audioProcessor.isHarmonix();
@@ -264,6 +284,12 @@ void FLHeatAudioProcessorEditor::mouseDoubleClick (const juce::MouseEvent& event
     const juce::Point<float> logicalPos (event.position.x / std::max (0.1f, logicalScale),
                                          event.position.y / std::max (0.1f, logicalScale));
 
+    if (ptTitleBounds.contains (logicalPos))
+    {
+        audioProcessor.setEditorCompact (!compactView);
+        applyViewSize();
+        return;
+    }
     if (ptDriveLabelBounds.contains (logicalPos))
         driveKnob.setValue (0.0, juce::sendNotificationSync);
     else if (ptToneLabelBounds.contains (logicalPos))
@@ -273,12 +299,22 @@ void FLHeatAudioProcessorEditor::mouseDoubleClick (const juce::MouseEvent& event
 
 void FLHeatAudioProcessorEditor::resized()
 {
-    if (getWidth() >= kMinWidth && getHeight() >= kMinHeight)
-        audioProcessor.setSavedEditorSize (getWidth(), getHeight());
+    if (!changingView && getWidth() >= kMinWidth)
+    {
+        if (!compactView && getHeight() >= kMinHeight)
+            audioProcessor.setSavedEditorSize (getWidth(), getHeight());
+        else if (compactView && getWidth() != audioProcessor.getSavedEditorWidth())
+        {
+            const double ratio = static_cast<double> (getWidth()) / audioProcessor.getSavedEditorWidth();
+            audioProcessor.setSavedEditorSize (getWidth(), juce::roundToInt (audioProcessor.getSavedEditorHeight() * ratio));
+        }
+    }
+    driveKnob.setVisible (!compactView);
+    toneKnob.setVisible (!compactView);
 
     const float scaleX = static_cast<float> (getWidth())  / static_cast<float> (kDesignWidth);
-    const float scaleY = static_cast<float> (getHeight()) / static_cast<float> (kDesignHeight);
-    logicalScale = std::max (0.25f, std::min (scaleX, scaleY));
+    const float scaleY = static_cast<float> (getHeight()) / static_cast<float> (compactView ? kCompactHeight : kDesignHeight);
+    logicalScale = std::max (0.25f, compactView ? scaleY : std::min (scaleX, scaleY));
     logicalW     = static_cast<float> (getWidth())  / logicalScale;
     logicalH     = static_cast<float> (getHeight()) / logicalScale;
 
@@ -328,6 +364,11 @@ void FLHeatAudioProcessorEditor::resized()
         const float slotH = 12.0f;
         ptMeterSlotBounds = juce::Rectangle<float> (innerX + 1.0f, slotY, innerW - 2.0f, slotH);
 
+        if (compactView)
+        {
+            ptGreyCardBounds = ptDriveLabelBounds = ptToneLabelBounds = {};
+            return;
+        }
         const float cardY = ptMeterSlotBounds.getBottom() + 6.0f;
         const float cardH = ptDarkStripBounds.getBottom() - cardY - 5.0f;
         ptGreyCardBounds = juce::Rectangle<float> (innerX, cardY, innerW, cardH);
@@ -415,6 +456,7 @@ void FLHeatAudioProcessorEditor::paintProToolsSkin (juce::Graphics& g)
                 false);
 
     paintHarmonicMeter (g);
+    if (compactView) return;
 
     {
         const float cardCorner = 4.0f;
@@ -532,6 +574,7 @@ void FLHeatAudioProcessorEditor::paintMetalSkin (juce::Graphics& g)
     g.drawText (title, titleBox, juce::Justification::centred, false);
     g.setFont (flheat::FLStudioLookAndFeel::getFLFont (7.0f, true));
     g.drawText (getOversamplingShortTag (displayedOSMode), ptTitleBounds.withTrimmedRight (1.0f), juce::Justification::centredRight, false);
+    if (compactView) { paintHarmonicMeter (g); return; }
     const auto card = ptGreyCardBounds;
     juce::DropShadow (juce::Colours::black.withAlpha (0.7f), 3, {0,2}).drawForRectangle (g, card.toNearestInt());
     g.setGradientFill (juce::ColourGradient (juce::Colour (0xff303337), card.getX(), card.getY(),

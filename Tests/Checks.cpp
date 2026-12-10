@@ -285,6 +285,31 @@ int main(int argc,char** argv)
             p.processBlock(input,midi);
         }
         snapshot(p,*editor,dir,"Brushed Metal - Harmonix active");
+        auto doubleTitle=[&]()
+        {
+            const float scale=editor->getHeight()/static_cast<float>(p.isEditorCompact()?88:290);
+            const juce::Point<float> point(editor->getWidth()*0.5f,28.0f*scale);
+            const auto time=juce::Time::getCurrentTime();
+            juce::MouseEvent event(juce::Desktop::getInstance().getMainMouseSource(),point,
+                juce::ModifierKeys::leftButtonModifier,0,0,0,0,0,editor.get(),editor.get(),time,point,time,2,false);
+            editor->mouseDoubleClick(event);
+        };
+        doubleTitle();
+        check(p.isEditorCompact() && editor->getWidth()==360 && editor->getHeight()==205,"Title double-click collapses to header at the same width");
+        check(!editor->getChildComponent(0)->findChildWithID("drive")->isVisible()
+              && !editor->getChildComponent(0)->findChildWithID("tone")->isVisible(),"Compact view hides both knobs");
+        check(p.getAPVTS().getRawParameterValue(FLHeatAudioProcessor::kParamDrive)->load()==8,"Collapsing preserves Drive");
+        snapshot(p,*editor,dir,"Brushed Metal - Harmonix compact");
+        {
+            juce::MemoryBlock compactState;p.getStateInformation(compactState);
+            FLHeatAudioProcessor restoredCompact;restoredCompact.setStateInformation(compactState.getData(),static_cast<int>(compactState.getSize()));
+            auto restoredView=std::unique_ptr<juce::AudioProcessorEditor>(restoredCompact.createEditor());
+            check(restoredCompact.isEditorCompact() && restoredView->getWidth()==360 && restoredView->getHeight()==205,"Compact view and expanded dimensions survive saved session");
+        }
+        editor.reset();editor.reset(p.createEditor());editor->setVisible(true);
+        check(p.isEditorCompact() && editor->getHeight()==205,"Compact view survives closing and reopening");
+        doubleTitle();
+        check(!p.isEditorCompact() && editor->getWidth()==360 && editor->getHeight()==676,"Second title double-click restores the exact expanded size");
         p.setSkinIndex(1);
         snapshot(p,*editor,dir,"Pro Tools - Harmonix active");
         auto* panel=editor->getChildComponent(0);
@@ -301,6 +326,10 @@ int main(int argc,char** argv)
         link->triggerClick();juce::MessageManager::getInstance()->runDispatchLoopUntil(80);
         check(!p.isLinkedMode() && link->getToggleState(),"Selecting OMITIR sets individual mode");
         snapshot(p,*editor,dir,"Pro Tools - Individual selected");
+        doubleTitle();
+        check(p.isEditorCompact() && bypass->isVisible() && link->isVisible(),"Pro Tools compact view retains bypass and Individual controls");
+        snapshot(p,*editor,dir,"Pro Tools - Harmonix compact");
+        doubleTitle();
         p.setSkinIndex(0);juce::MessageManager::getInstance()->runDispatchLoopUntil(80);
         check(!link->getToggleState() && link->getWidth()<bypass->getWidth(),"Metal retains LNK/IND semantics and original button layout");
         p.setSkinIndex(1);juce::MessageManager::getInstance()->runDispatchLoopUntil(80);

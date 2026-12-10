@@ -409,6 +409,7 @@ void FLHeatAudioProcessor::getStateInformation (juce::MemoryBlock& destData)
 {
     auto state = apvts.copyState();
     state.setProperty ("skinSchema", 2, nullptr);
+    state.setProperty ("editorCompact", isEditorCompact(), nullptr);
     state.setProperty ("editorW", savedEditorWidth.load (std::memory_order_relaxed), nullptr);
     state.setProperty ("editorH", savedEditorHeight.load (std::memory_order_relaxed), nullptr);
     std::unique_ptr<juce::XmlElement> xml (state.createXml());
@@ -422,6 +423,7 @@ void FLHeatAudioProcessor::setStateInformation (const void* data, int sizeInByte
     if (xmlState != nullptr && xmlState->hasTagName (apvts.state.getType()))
     {
         auto tree = juce::ValueTree::fromXml (*xmlState);
+        setEditorCompact (static_cast<bool> (tree.getProperty ("editorCompact", false)));
         if (tree.hasProperty ("editorW"))
             savedEditorWidth.store (static_cast<int> (tree.getProperty ("editorW")), std::memory_order_relaxed);
         if (tree.hasProperty ("editorH"))

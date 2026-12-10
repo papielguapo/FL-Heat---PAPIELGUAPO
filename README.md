@@ -19,6 +19,8 @@ La salida de Harmonix es ahora híbrida: no pretende separación espectral pura 
 
 El sobremuestreo **1x / 2x / 4x / 8x** se elige con clic derecho. **4x** es el valor inicial; **8x** ofrece mayor rechazo de aliasing para Harmonix. 1x no filtra los armónicos que rebasan Nyquist.
 
+Haz **doble clic en el título HARMONIX/HEAT** para alternar entre vista completa y vista corta. La vista corta conserva título, calidad, botones y medidor; oculta los knobs sin cambiar sus valores. Otro doble clic recupera la altura completa. La vista elegida y el tamaño completo se guardan al cerrar el editor y en la sesión. También está disponible en clic derecho → Vista corta (sin knobs).
+
 ## Dos skins
 
 - **Brushed Metal:** metal cepillado fotográfico, perillas metálicas móviles, botones con relieve, sombras y tornillos. Distribución vertical similar a Pro Tools.

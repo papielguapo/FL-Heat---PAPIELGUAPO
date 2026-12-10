@@ -290,6 +290,7 @@ public:
     // Logical internal design canvas coordinates remain 130x290 for crisp vector layout
     static constexpr int kDesignWidth  = 130;
     static constexpr int kDesignHeight = 290;
+    static constexpr int kCompactHeight = 88;
 
     // Default compact size; subsequent openings restore the saved dimensions.
     static constexpr int kBaseWidth  = 130;
@@ -310,6 +311,9 @@ public:
 private:
     void timerCallback() override;
     void syncSkinState();
+    void applyViewSize();
+    bool compactView = false;
+    bool changingView = true;
     void showContextMenu();
     bool displayedEngine = false;
     void paintHarmonicMeter (juce::Graphics& g);

@@ -84,6 +84,9 @@ public:
     int getOversamplingMode() const noexcept;
     void setOversamplingMode (int newOSIdx) noexcept;
 
+    bool isEditorCompact() const noexcept { return savedEditorCompact.load (std::memory_order_relaxed); }
+    void setEditorCompact (bool compact) noexcept { savedEditorCompact.store (compact, std::memory_order_relaxed); }
+
     int getSavedEditorWidth() const noexcept  { return savedEditorWidth.load (std::memory_order_relaxed); }
     int getSavedEditorHeight() const noexcept { return savedEditorHeight.load (std::memory_order_relaxed); }
     void setSavedEditorSize (int w, int h) noexcept
@@ -120,6 +123,7 @@ private:
     std::atomic<bool> isSyncingFromSharedBus { false };
     uint64_t lastObservedRevision = 0;
 
+    std::atomic<bool> savedEditorCompact { false };
     std::atomic<int> savedEditorWidth  { 130 };
     std::atomic<int> savedEditorHeight { 244 };
 

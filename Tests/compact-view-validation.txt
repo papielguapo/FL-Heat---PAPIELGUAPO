@@ -1,0 +1,9 @@
+Compact editor validation
+Double-click the HARMONIX/HEAT title to toggle full and compact views in both skins.
+Expanded 360x676 becomes compact 360x205; second title double-click restores exactly 360x676.
+Drive and Tone components hidden, values unchanged; bypass, link/Individual and audio meter remain visible.
+Compact state persists on editor reopen and saved-session restoration. Expanded dimensions stored separately.
+Existing sessions without editorCompact default to full view.
+All functional, audio, UI and state checks PASSED. DSP implementation unchanged.
+Visually checked compact Brushed Metal and Pro Tools snapshots.
+pluginval strictness level 10: SUCCESS.
