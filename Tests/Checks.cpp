@@ -168,19 +168,17 @@ int main(int argc,char** argv)
                 std::cout << "gentle gap=" << gap << " dB\n";
                 check(std::abs(gap-24)<0.20,"Gentle range retains a descending 24 dB staircase");
             }
-            for(int stage=0;stage<11;++stage)
+            double previousDB=0;
+            for(int stage=0;stage<12;++stage)
             {
-                const double gap=20*std::log10(harmonic(full,first+2*stage)/harmonic(full,first+2*(stage+1)));
-                std::cout << "pushed gap=" << gap << " dB\n";
-                check(std::abs(gap-2)<0.20,"Pushed bank retains a descending staircase with all twelve present");
+                const double t=stage/11.0;
+                const double expected=-8.0-117.0*(t-0.25*t*(1-t));
+                const double measured=20*std::log10(harmonic(full,first+2*stage)/harmonic(full,1));
+                std::cout << "open curve sign="<<sign<<" stage="<<stage<<" target="<<expected<<" measured="<<measured<<" dBc\n";
+                check(std::abs(measured-expected)<(stage==11?1.5:0.4),"Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc");
+                if(stage>0) check(measured<previousDB,"Maximum-drive harmonic curve descends at every order");
+                previousDB=measured;
             }
-            const int highest=sign>0?24:25;
-            const double firstDB=20*std::log10(harmonic(full,first)/harmonic(full,1));
-            std::cout << "maximum first sign="<<sign<<" level="<<firstDB<<" dBc\n";
-            check(std::abs(firstDB+8)<0.20,"First harmonic lands at -8 dBc at maximum Drive");
-            const double lastDB=20*std::log10(harmonic(full,highest)/harmonic(full,1));
-            std::cout << "highest sign=" << sign << " level=" << lastDB << " dBc\n";
-            check(std::abs(lastDB+30)<0.20,"Last harmonic lands at -30 dBc at maximum push");
             for(int stage=0;stage<3;++stage)
                 check(harmonic(full,first+stage*2)>harmonic(ready,first+stage*2),"Push increases both lower and higher harmonics together");
         }
@@ -235,6 +233,15 @@ int main(int argc,char** argv)
                     check(largest<0.95,"No added harmonic exceeds the fundamental across frequency and Tone sweep");
                     check(rmsGain<1.0,"Maximum push does not raise RMS by more than one dB across frequency sweep");
                 }
+        for(int os=0;os<4;++os)
+            for(float sign : {-1.0f,1.0f})
+            {
+                const auto data=render(sign*10,0,os);
+                auto output=dir.getChildFile("noise_"+juce::String(os)+"_"+(sign>0?"even":"odd")+".f32").createOutputStream();
+                check(output!=nullptr,"Noise reference file created");
+                output->setPosition(0);output->truncate();
+                check(output->write(data.data(),data.size()*sizeof(float)),"Noise reference render exported");
+            }
         flheat::HeatDSP pulse;
         pulse.prepare(48000,256);pulse.setHarmonix(true);pulse.setParameters(0,0,false,2);
         juce::AudioBuffer<float> pulseInput(2,256);

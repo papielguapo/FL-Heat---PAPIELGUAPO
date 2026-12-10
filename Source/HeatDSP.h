@@ -58,12 +58,12 @@ public:
 
     HeatDSP()
     {
-        oversamplers[0] = std::make_unique<juce::dsp::Oversampling<float>> (
-            2, 1, juce::dsp::Oversampling<float>::filterHalfBandPolyphaseIIR, true); // 2x
-        oversamplers[1] = std::make_unique<juce::dsp::Oversampling<float>> (
-            2, 2, juce::dsp::Oversampling<float>::filterHalfBandPolyphaseIIR, true); // 4x
-        oversamplers[2] = std::make_unique<juce::dsp::Oversampling<float>> (
-            2, 3, juce::dsp::Oversampling<float>::filterHalfBandPolyphaseIIR, true); // 8x
+        oversamplers[0] = std::make_unique<juce::dsp::Oversampling<double>> (
+            2, 1, juce::dsp::Oversampling<double>::filterHalfBandPolyphaseIIR, true); // 2x
+        oversamplers[1] = std::make_unique<juce::dsp::Oversampling<double>> (
+            2, 2, juce::dsp::Oversampling<double>::filterHalfBandPolyphaseIIR, true); // 4x
+        oversamplers[2] = std::make_unique<juce::dsp::Oversampling<double>> (
+            2, 3, juce::dsp::Oversampling<double>::filterHalfBandPolyphaseIIR, true); // 8x
     }
 
     void prepare (double sampleRate, int maxBlockSize)
@@ -84,6 +84,7 @@ public:
         bypassMixSmoothed.setCurrentAndTargetValue (1.0f);
 
         dryBuffer.setSize (2, std::max (1, maxBlockSize), false, true, false);
+        processingBuffer.setSize (2, std::max (1, maxBlockSize), false, true, false);
 
         reset();
 
@@ -383,17 +384,22 @@ public:
         // The lowest selected order stays dominant; pushing harder fills out
         // the higher orders instead of handing the lead from one order to another.
         const double firstDB = std::max (-125.0, -24.0 + 40.0 * std::log10 (depth));
-        const double gapDB = 24.0 - 22.0 * push;
+        // Open the descending curve by 25%: f(t)=t-0.25*t*(1-t).
+        // At full Drive its exact endpoints are -8 and -125 dBc.
+        const double linearDrop = (1.0 - push) * 24.0 + push * 117.0 * 0.75 / 11.0;
+        const double quadraticDrop = push * 117.0 * 0.25 / (11.0 * 11.0);
         shape.injectionGain = std::pow (10.0, 16.0 * push / 20.0);
-        const double attenuation = std::pow (10.0, -gapDB / 20.0);
+        double attenuation = std::pow (10.0, -(linearDrop + quadraticDrop) / 20.0);
+        const double attenuationChange = std::pow (10.0, -2.0 * quadraticDrop / 20.0);
         double level = std::pow (10.0, firstDB / 20.0);
         for (int stage = 0; stage < kHarmonicStages; ++stage)
         {
-            if (firstDB + 16.0 * push - gapDB * stage < -125.0)
+            if (firstDB + 16.0 * push - linearDrop * stage - quadraticDrop * stage * stage < -125.000001)
                 break;
             shape.weights[static_cast<size_t> (stage)] = calibration[static_cast<size_t> (stage)] * level;
             shape.count = stage + 1;
             level *= attenuation;
+            attenuation *= attenuationChange;
         }
         return shape;
     }
@@ -402,11 +408,11 @@ public:
     // bounded and follows input level; there is no oscillator, dither or noise source.
     // The zero-input constants of even polynomials are removed before DC filtering.
     // Tone uses HEAT's exact pre-emphasis coefficients and post-emphasis recurrence.
-    float processHarmonixSample (int ch, float input, const HarmonicShape& shape, const OcelotCoefPacket& c, float bankGain) noexcept
+    double processHarmonixSample (int ch, double input, const HarmonicShape& shape, const OcelotCoefPacket& c, float bankGain) noexcept
     {
-        const float pre = input * c.preScaleCoef - harmonixPre[ch];
+        const double pre = input * c.preScaleCoef - harmonixPre[ch];
         harmonixPre[ch] = input;
-        const float magnitude = std::abs (pre);
+        const double magnitude = std::abs (pre);
         if (magnitude >= harmonixPeak[ch] * 0.9999f)
         {
             harmonixPeak[ch] = std::max (harmonixPeak[ch], magnitude);
@@ -417,8 +423,8 @@ public:
         else
             harmonixPeak[ch] = std::max (magnitude, harmonixPeak[ch] * harmonixRelease);
 
-        const float peak = harmonixPeak[ch];
-        float generated = 0.0f;
+        const double peak = harmonixPeak[ch];
+        double generated = 0.0;
         if (peak > 1.0e-12f && shape.count > 0)
         {
             const double x = juce::jlimit (-1.0, 1.0, static_cast<double> (pre) / peak);
@@ -436,13 +442,13 @@ public:
                 previous = current;
                 current = next;
             }
-            generated = static_cast<float> (sum * peak * shape.injectionGain);
+            generated = sum * peak * shape.injectionGain;
         }
         harmonixPost[ch] = harmonixPost[ch] * (1.0f - c.preDiffCoef)
                            + generated * c.preDiffCoef;
-        const float shaped = (generated * c.preCoef1 * c.postMix1
+        const double shaped = (generated * c.preCoef1 * c.postMix1
                               + harmonixPost[ch] * c.postG) * c.postA1;
-        const float dc = shaped - harmonixDCX[ch] + dcBlockerR * harmonixDCY[ch];
+        const double dc = shaped - harmonixDCX[ch] + dcBlockerR * harmonixDCY[ch];
         harmonixDCX[ch] = shaped;
         harmonixDCY[ch] = dc;
         return input + dc * bankGain;
@@ -478,21 +484,25 @@ public:
                                                copyCount);
         }
 
-        juce::dsp::AudioBlock<float> baseBlock (buffer);
-        auto stereoBlock = baseBlock.getSubsetChannelBlock (0, static_cast<size_t> (activeChannels));
+        for (int ch = 0; ch < activeChannels; ++ch)
+            for (int sample = 0; sample < numSamples; ++sample)
+                processingBuffer.setSample (ch, sample, static_cast<double> (buffer.getSample (ch, sample)));
+        juce::dsp::AudioBlock<double> baseBlock (processingBuffer);
+        auto stereoBlock = baseBlock.getSubsetChannelBlock (0, static_cast<size_t> (activeChannels))
+                                    .getSubBlock (0, static_cast<size_t> (numSamples));
 
         // Select 1x Native or 2x/4x/8x Oversampled block
-        juce::dsp::Oversampling<float>* activeOS = nullptr;
+        juce::dsp::Oversampling<double>* activeOS = nullptr;
         if (currentOSMode > kOS_1x_NativePT)
             activeOS = oversamplers[static_cast<size_t> (currentOSMode - 1)].get();
 
-        juce::dsp::AudioBlock<float> procBlock = (activeOS != nullptr)
+        juce::dsp::AudioBlock<double> procBlock = (activeOS != nullptr)
                                                     ? activeOS->processSamplesUp (stereoBlock)
                                                     : stereoBlock;
 
         const int procNumSamples = static_cast<int> (procBlock.getNumSamples());
 
-        float* chPtr[2] = {
+        double* chPtr[2] = {
             procBlock.getChannelPointer (0),
             (activeChannels > 1) ? procBlock.getChannelPointer (1) : nullptr
         };
@@ -526,14 +536,14 @@ public:
 
             for (int ch = 0; ch < activeChannels; ++ch)
             {
-                const float x = chPtr[ch][i];
+                const double x = chPtr[ch][i];
                 // Run both engines only during a mode crossfade.
-                float y = engineMix >= 1.0f ? processHarmonixSample (ch, x, shape, harmonicCoef, bankGain) * compensation
-                                          : processOcelotSample (ch, x, coef);
+                double y = engineMix >= 1.0f ? processHarmonixSample (ch, x, shape, harmonicCoef, bankGain) * compensation
+                                          : (coef.bypassFlag != 0 ? x : static_cast<double> (processOcelotSample (ch, static_cast<float> (x), coef)));
                 if (engineMix > 0.0f && engineMix < 1.0f)
                     y += engineMix * (processHarmonixSample (ch, x, shape, harmonicCoef, bankGain) * compensation - y);
 
-                const float delta = std::abs (y - x);
+                const float delta = static_cast<float> (std::abs (y - x));
                 if (delta > blockPeakActivity)
                     blockPeakActivity = delta;
 
@@ -544,7 +554,7 @@ public:
                 else
                 {
                     // 7 Hz DC Blocker
-                    const float dcOut = y - dcX1[ch] + dcBlockerR * dcY1[ch];
+                    const double dcOut = y - dcX1[ch] + dcBlockerR * dcY1[ch];
                     dcX1[ch] = y;
                     dcY1[ch] = dcOut;
 
@@ -555,6 +565,11 @@ public:
 
         if (activeOS != nullptr)
             activeOS->processSamplesDown (stereoBlock);
+
+        // Quantise only once, on return to the host's float buffer.
+        for (int ch = 0; ch < activeChannels; ++ch)
+            for (int sample = 0; sample < numSamples; ++sample)
+                buffer.setSample (ch, sample, static_cast<float> (stereoBlock.getSample (static_cast<size_t> (ch), static_cast<size_t> (sample))));
 
         // Apply 10 ms clickless bypass crossfade
         const int safeDrySamples = std::min (numSamples, dryBuffer.getNumSamples());
@@ -654,14 +669,14 @@ private:
         harmonixBankGain.reset (oversampledRate, 0.050);
         harmonixBankGain.setCurrentAndTargetValue (bankLevel);
         harmonixBankGain.setTargetValue (bankTarget);
-        harmonixRelease = static_cast<float> (std::exp (-1.0 / (0.3 * oversampledRate)));
+        harmonixRelease = std::exp (-1.0 / (0.3 * oversampledRate));
         driveSmoothed.reset (oversampledRate, 0.020);
         toneSmoothed.reset (oversampledRate, 0.020);
         driveSmoothed.setCurrentAndTargetValue (curDrive);
         toneSmoothed.setCurrentAndTargetValue (curTone);
 
         const double dcR = std::exp (-2.0 * juce::MathConstants<double>::pi * 7.0 / oversampledRate);
-        dcBlockerR = static_cast<float> (dcR);
+        dcBlockerR = dcR;
         // Calibrate the HEAT pre/post network once per sample-rate/OS change.
         // The level targets use a 220 Hz sinusoid and Tone 0; Tone remains free to colour the bank.
         constexpr double referenceHz = 220.0;
@@ -688,13 +703,13 @@ private:
     double oversampledRate = 176400.0;
     int    currentOSMode   = kOS_4x;
 
-    std::array<std::unique_ptr<juce::dsp::Oversampling<float>>, 3> oversamplers;
+    std::array<std::unique_ptr<juce::dsp::Oversampling<double>>, 3> oversamplers;
 
     std::array<double, kHarmonicStages> evenCalibration {}, oddCalibration {};
-    float harmonixPre[2] {}, harmonixPost[2] {}, harmonixPeak[2] {};
-    float harmonixDCX[2] {}, harmonixDCY[2] {};
+    double harmonixPre[2] {}, harmonixPost[2] {}, harmonixPeak[2] {};
+    double harmonixDCX[2] {}, harmonixDCY[2] {};
     int harmonixHold[2] {};
-    float harmonixRelease = 0.9999f;
+    double harmonixRelease = 0.9999f;
     juce::SmoothedValue<float, juce::ValueSmoothingTypes::Linear> harmonixMix;
     juce::SmoothedValue<float, juce::ValueSmoothingTypes::Linear> harmonixAutoGain { 1.0f };
     juce::SmoothedValue<float, juce::ValueSmoothingTypes::Linear> harmonixBankGain { 1.0f };
@@ -702,15 +717,16 @@ private:
     int autoGainOS = -1;
     float stateZ0[2] = { 0.0f, 0.0f };
     float stateZ1[2] = { 0.0f, 0.0f };
-    float dcX1[2]    = { 0.0f, 0.0f };
-    float dcY1[2]    = { 0.0f, 0.0f };
-    float dcBlockerR = 0.99975f;
+    double dcX1[2]    = { 0.0f, 0.0f };
+    double dcY1[2]    = { 0.0f, 0.0f };
+    double dcBlockerR = 0.99975f;
 
     juce::SmoothedValue<float, juce::ValueSmoothingTypes::Linear> driveSmoothed;
     juce::SmoothedValue<float, juce::ValueSmoothingTypes::Linear> toneSmoothed;
     juce::SmoothedValue<float, juce::ValueSmoothingTypes::Linear> bypassMixSmoothed;
 
     juce::AudioBuffer<float> dryBuffer;
+    juce::AudioBuffer<double> processingBuffer;
 
     bool hasProcessed = false;
     float targetDrive  = 0.0f;

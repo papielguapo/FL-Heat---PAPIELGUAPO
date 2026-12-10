@@ -1,223 +1,223 @@
-spectrum os=0 drive=-10 H2=-300 dBFS
-spectrum os=0 drive=-10 H3=-15.5668 dBFS
-spectrum os=0 drive=-10 H4=-300 dBFS
-spectrum os=0 drive=-10 H5=-17.5668 dBFS
-spectrum os=0 drive=-10 H6=-300 dBFS
-spectrum os=0 drive=-10 H7=-19.5667 dBFS
-spectrum os=0 drive=-10 H8=-300 dBFS
-spectrum os=0 drive=-10 H9=-21.5667 dBFS
-spectrum os=0 drive=-10 H10=-300 dBFS
-spectrum os=0 drive=-10 H11=-23.5667 dBFS
-spectrum os=0 drive=-10 H12=-299.762 dBFS
-spectrum os=0 drive=-10 H13=-25.5667 dBFS
-spectrum os=0 drive=-10 H14=-300 dBFS
-spectrum os=0 drive=-10 H15=-27.5667 dBFS
-spectrum os=0 drive=-10 H16=-298.442 dBFS
-spectrum os=0 drive=-10 H17=-29.5667 dBFS
-spectrum os=0 drive=-10 H18=-297.387 dBFS
-spectrum os=0 drive=-10 H19=-31.5668 dBFS
-spectrum os=0 drive=-10 H20=-300 dBFS
-spectrum os=0 drive=-10 H21=-33.5669 dBFS
-spectrum os=0 drive=-10 H22=-296.694 dBFS
-spectrum os=0 drive=-10 H23=-35.567 dBFS
-spectrum os=0 drive=-10 H24=-300 dBFS
-spectrum os=0 drive=-10 H25=-37.5672 dBFS
+spectrum os=0 drive=-10 H2=-275.124 dBFS
+spectrum os=0 drive=-10 H3=-14.7615 dBFS
+spectrum os=0 drive=-10 H4=-275.025 dBFS
+spectrum os=0 drive=-10 H5=-22.9805 dBFS
+spectrum os=0 drive=-10 H6=-274.889 dBFS
+spectrum os=0 drive=-10 H7=-31.683 dBFS
+spectrum os=0 drive=-10 H8=-274.978 dBFS
+spectrum os=0 drive=-10 H9=-40.8689 dBFS
+spectrum os=0 drive=-10 H10=-275.045 dBFS
+spectrum os=0 drive=-10 H11=-50.5383 dBFS
+spectrum os=0 drive=-10 H12=-274.805 dBFS
+spectrum os=0 drive=-10 H13=-60.6912 dBFS
+spectrum os=0 drive=-10 H14=-274.841 dBFS
+spectrum os=0 drive=-10 H15=-71.3276 dBFS
+spectrum os=0 drive=-10 H16=-275.102 dBFS
+spectrum os=0 drive=-10 H17=-82.4475 dBFS
+spectrum os=0 drive=-10 H18=-274.477 dBFS
+spectrum os=0 drive=-10 H19=-94.0507 dBFS
+spectrum os=0 drive=-10 H20=-275.206 dBFS
+spectrum os=0 drive=-10 H21=-106.136 dBFS
+spectrum os=0 drive=-10 H22=-275.753 dBFS
+spectrum os=0 drive=-10 H23=-118.703 dBFS
+spectrum os=0 drive=-10 H24=-275.421 dBFS
+spectrum os=0 drive=-10 H25=-131.783 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
-spectrum os=0 drive=10 H2=-15.5668 dBFS
-spectrum os=0 drive=10 H3=-178.831 dBFS
-spectrum os=0 drive=10 H4=-17.5668 dBFS
-spectrum os=0 drive=10 H5=-176.917 dBFS
-spectrum os=0 drive=10 H6=-19.5668 dBFS
-spectrum os=0 drive=10 H7=-182.727 dBFS
-spectrum os=0 drive=10 H8=-21.5667 dBFS
-spectrum os=0 drive=10 H9=-178.916 dBFS
-spectrum os=0 drive=10 H10=-23.5667 dBFS
-spectrum os=0 drive=10 H11=-179.043 dBFS
-spectrum os=0 drive=10 H12=-25.5667 dBFS
-spectrum os=0 drive=10 H13=-194.02 dBFS
-spectrum os=0 drive=10 H14=-27.5667 dBFS
-spectrum os=0 drive=10 H15=-197.225 dBFS
-spectrum os=0 drive=10 H16=-29.5667 dBFS
-spectrum os=0 drive=10 H17=-185.077 dBFS
-spectrum os=0 drive=10 H18=-31.5667 dBFS
-spectrum os=0 drive=10 H19=-180.962 dBFS
-spectrum os=0 drive=10 H20=-33.5668 dBFS
-spectrum os=0 drive=10 H21=-188.832 dBFS
-spectrum os=0 drive=10 H22=-35.5669 dBFS
-spectrum os=0 drive=10 H23=-205.284 dBFS
-spectrum os=0 drive=10 H24=-37.567 dBFS
-spectrum os=0 drive=10 H25=-188.364 dBFS
-PASS Harmonix creates selected harmonic family
-PASS Opposite harmonic family suppressed by at least 80 dB
-PASS Higher Chebyshev orders present
-PASS Digital silence stays exactly silent
-spectrum os=1 drive=-10 H2=-300 dBFS
-spectrum os=1 drive=-10 H3=-15.5698 dBFS
-spectrum os=1 drive=-10 H4=-300 dBFS
-spectrum os=1 drive=-10 H5=-17.5705 dBFS
-spectrum os=1 drive=-10 H6=-300 dBFS
-spectrum os=1 drive=-10 H7=-19.5711 dBFS
-spectrum os=1 drive=-10 H8=-300 dBFS
-spectrum os=1 drive=-10 H9=-21.5715 dBFS
-spectrum os=1 drive=-10 H10=-300 dBFS
-spectrum os=1 drive=-10 H11=-23.5719 dBFS
-spectrum os=1 drive=-10 H12=-300 dBFS
-spectrum os=1 drive=-10 H13=-25.572 dBFS
-spectrum os=1 drive=-10 H14=-300 dBFS
-spectrum os=1 drive=-10 H15=-27.572 dBFS
-spectrum os=1 drive=-10 H16=-300 dBFS
-spectrum os=1 drive=-10 H17=-29.5716 dBFS
-spectrum os=1 drive=-10 H18=-295.921 dBFS
-spectrum os=1 drive=-10 H19=-31.571 dBFS
-spectrum os=1 drive=-10 H20=-300 dBFS
-spectrum os=1 drive=-10 H21=-33.57 dBFS
-spectrum os=1 drive=-10 H22=-298.392 dBFS
-spectrum os=1 drive=-10 H23=-35.5686 dBFS
-spectrum os=1 drive=-10 H24=-300 dBFS
-spectrum os=1 drive=-10 H25=-37.5665 dBFS
-PASS Harmonix creates selected harmonic family
-PASS Opposite harmonic family suppressed by at least 80 dB
-PASS Higher Chebyshev orders present
-spectrum os=1 drive=10 H2=-15.5653 dBFS
-spectrum os=1 drive=10 H3=-167.717 dBFS
-spectrum os=1 drive=10 H4=-17.5653 dBFS
-spectrum os=1 drive=10 H5=-167.041 dBFS
-spectrum os=1 drive=10 H6=-19.5653 dBFS
-spectrum os=1 drive=10 H7=-165.11 dBFS
-spectrum os=1 drive=10 H8=-21.5653 dBFS
-spectrum os=1 drive=10 H9=-169.31 dBFS
-spectrum os=1 drive=10 H10=-23.5653 dBFS
-spectrum os=1 drive=10 H11=-171.477 dBFS
-spectrum os=1 drive=10 H12=-25.5653 dBFS
-spectrum os=1 drive=10 H13=-168.208 dBFS
-spectrum os=1 drive=10 H14=-27.5653 dBFS
-spectrum os=1 drive=10 H15=-177.289 dBFS
-spectrum os=1 drive=10 H16=-29.5653 dBFS
-spectrum os=1 drive=10 H17=-179.696 dBFS
-spectrum os=1 drive=10 H18=-31.5653 dBFS
-spectrum os=1 drive=10 H19=-174.76 dBFS
-spectrum os=1 drive=10 H20=-33.5654 dBFS
-spectrum os=1 drive=10 H21=-171.343 dBFS
-spectrum os=1 drive=10 H22=-35.5654 dBFS
-spectrum os=1 drive=10 H23=-175.255 dBFS
-spectrum os=1 drive=10 H24=-37.5655 dBFS
-spectrum os=1 drive=10 H25=-175.145 dBFS
+spectrum os=0 drive=10 H2=-14.7615 dBFS
+spectrum os=0 drive=10 H3=-189.549 dBFS
+spectrum os=0 drive=10 H4=-22.9805 dBFS
+spectrum os=0 drive=10 H5=-178.711 dBFS
+spectrum os=0 drive=10 H6=-31.683 dBFS
+spectrum os=0 drive=10 H7=-187.718 dBFS
+spectrum os=0 drive=10 H8=-40.8689 dBFS
+spectrum os=0 drive=10 H9=-186.367 dBFS
+spectrum os=0 drive=10 H10=-50.5383 dBFS
+spectrum os=0 drive=10 H11=-183.642 dBFS
+spectrum os=0 drive=10 H12=-60.6912 dBFS
+spectrum os=0 drive=10 H13=-190.885 dBFS
+spectrum os=0 drive=10 H14=-71.3276 dBFS
+spectrum os=0 drive=10 H15=-215.281 dBFS
+spectrum os=0 drive=10 H16=-82.4478 dBFS
+spectrum os=0 drive=10 H17=-185.053 dBFS
+spectrum os=0 drive=10 H18=-94.0525 dBFS
+spectrum os=0 drive=10 H19=-182.302 dBFS
+spectrum os=0 drive=10 H20=-106.144 dBFS
+spectrum os=0 drive=10 H21=-181.341 dBFS
+spectrum os=0 drive=10 H22=-118.728 dBFS
+spectrum os=0 drive=10 H23=-183.712 dBFS
+spectrum os=0 drive=10 H24=-131.824 dBFS
+spectrum os=0 drive=10 H25=-187.821 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
 PASS Digital silence stays exactly silent
-spectrum os=2 drive=-10 H2=-300 dBFS
-spectrum os=2 drive=-10 H3=-15.5805 dBFS
-spectrum os=2 drive=-10 H4=-300 dBFS
-spectrum os=2 drive=-10 H5=-17.5829 dBFS
-spectrum os=2 drive=-10 H6=-300 dBFS
-spectrum os=2 drive=-10 H7=-19.585 dBFS
-spectrum os=2 drive=-10 H8=-300 dBFS
-spectrum os=2 drive=-10 H9=-21.5866 dBFS
-spectrum os=2 drive=-10 H10=-300 dBFS
-spectrum os=2 drive=-10 H11=-23.5878 dBFS
-spectrum os=2 drive=-10 H12=-300 dBFS
-spectrum os=2 drive=-10 H13=-25.5883 dBFS
-spectrum os=2 drive=-10 H14=-300 dBFS
-spectrum os=2 drive=-10 H15=-27.5881 dBFS
-spectrum os=2 drive=-10 H16=-300 dBFS
-spectrum os=2 drive=-10 H17=-29.5869 dBFS
-spectrum os=2 drive=-10 H18=-295.748 dBFS
-spectrum os=2 drive=-10 H19=-31.5847 dBFS
-spectrum os=2 drive=-10 H20=-300 dBFS
-spectrum os=2 drive=-10 H21=-33.5811 dBFS
-spectrum os=2 drive=-10 H22=-298.991 dBFS
-spectrum os=2 drive=-10 H23=-35.576 dBFS
-spectrum os=2 drive=-10 H24=-300 dBFS
-spectrum os=2 drive=-10 H25=-37.5689 dBFS
+spectrum os=1 drive=-10 H2=-244.147 dBFS
+spectrum os=1 drive=-10 H3=-14.76 dBFS
+spectrum os=1 drive=-10 H4=-244.39 dBFS
+spectrum os=1 drive=-10 H5=-22.9792 dBFS
+spectrum os=1 drive=-10 H6=-244.101 dBFS
+spectrum os=1 drive=-10 H7=-31.6818 dBFS
+spectrum os=1 drive=-10 H8=-243.897 dBFS
+spectrum os=1 drive=-10 H9=-40.8679 dBFS
+spectrum os=1 drive=-10 H10=-244.194 dBFS
+spectrum os=1 drive=-10 H11=-50.5375 dBFS
+spectrum os=1 drive=-10 H12=-244.379 dBFS
+spectrum os=1 drive=-10 H13=-60.6905 dBFS
+spectrum os=1 drive=-10 H14=-244.058 dBFS
+spectrum os=1 drive=-10 H15=-71.327 dBFS
+spectrum os=1 drive=-10 H16=-243.923 dBFS
+spectrum os=1 drive=-10 H17=-82.4471 dBFS
+spectrum os=1 drive=-10 H18=-244.232 dBFS
+spectrum os=1 drive=-10 H19=-94.0506 dBFS
+spectrum os=1 drive=-10 H20=-244.359 dBFS
+spectrum os=1 drive=-10 H21=-106.137 dBFS
+spectrum os=1 drive=-10 H22=-244.035 dBFS
+spectrum os=1 drive=-10 H23=-118.704 dBFS
+spectrum os=1 drive=-10 H24=-243.94 dBFS
+spectrum os=1 drive=-10 H25=-131.79 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
-spectrum os=2 drive=10 H2=-15.5679 dBFS
-spectrum os=2 drive=10 H3=-156.995 dBFS
-spectrum os=2 drive=10 H4=-17.5684 dBFS
-spectrum os=2 drive=10 H5=-164.495 dBFS
-spectrum os=2 drive=10 H6=-19.5689 dBFS
-spectrum os=2 drive=10 H7=-176.474 dBFS
-spectrum os=2 drive=10 H8=-21.5693 dBFS
-spectrum os=2 drive=10 H9=-171.257 dBFS
-spectrum os=2 drive=10 H10=-23.5696 dBFS
-spectrum os=2 drive=10 H11=-164.795 dBFS
-spectrum os=2 drive=10 H12=-25.5697 dBFS
-spectrum os=2 drive=10 H13=-185.769 dBFS
-spectrum os=2 drive=10 H14=-27.5697 dBFS
-spectrum os=2 drive=10 H15=-176.47 dBFS
-spectrum os=2 drive=10 H16=-29.5695 dBFS
-spectrum os=2 drive=10 H17=-182.217 dBFS
-spectrum os=2 drive=10 H18=-31.5691 dBFS
-spectrum os=2 drive=10 H19=-179.209 dBFS
-spectrum os=2 drive=10 H20=-33.5684 dBFS
-spectrum os=2 drive=10 H21=-184.351 dBFS
-spectrum os=2 drive=10 H22=-35.5673 dBFS
-spectrum os=2 drive=10 H23=-184.789 dBFS
-spectrum os=2 drive=10 H24=-37.5657 dBFS
-spectrum os=2 drive=10 H25=-176.561 dBFS
-PASS Harmonix creates selected harmonic family
-PASS Opposite harmonic family suppressed by at least 80 dB
-PASS Higher Chebyshev orders present
-PASS Digital silence stays exactly silent
-spectrum os=3 drive=-10 H2=-170.511 dBFS
-spectrum os=3 drive=-10 H3=-15.5938 dBFS
-spectrum os=3 drive=-10 H4=-189.209 dBFS
-spectrum os=3 drive=-10 H5=-17.5982 dBFS
-spectrum os=3 drive=-10 H6=-179.722 dBFS
-spectrum os=3 drive=-10 H7=-19.6021 dBFS
-spectrum os=3 drive=-10 H8=-184.722 dBFS
-spectrum os=3 drive=-10 H9=-21.6054 dBFS
-spectrum os=3 drive=-10 H10=-177.595 dBFS
-spectrum os=3 drive=-10 H11=-23.6077 dBFS
-spectrum os=3 drive=-10 H12=-176.196 dBFS
-spectrum os=3 drive=-10 H13=-25.609 dBFS
-spectrum os=3 drive=-10 H14=-197.211 dBFS
-spectrum os=3 drive=-10 H15=-27.609 dBFS
-spectrum os=3 drive=-10 H16=-188.697 dBFS
-spectrum os=3 drive=-10 H17=-29.6072 dBFS
-spectrum os=3 drive=-10 H18=-198.374 dBFS
-spectrum os=3 drive=-10 H19=-31.6033 dBFS
-spectrum os=3 drive=-10 H20=-189.093 dBFS
-spectrum os=3 drive=-10 H21=-33.5968 dBFS
-spectrum os=3 drive=-10 H22=-199.036 dBFS
-spectrum os=3 drive=-10 H23=-35.587 dBFS
-spectrum os=3 drive=-10 H24=-191.206 dBFS
-spectrum os=3 drive=-10 H25=-37.5732 dBFS
-PASS Harmonix creates selected harmonic family
-PASS Opposite harmonic family suppressed by at least 80 dB
-PASS Higher Chebyshev orders present
-spectrum os=3 drive=10 H2=-15.5692 dBFS
-spectrum os=3 drive=10 H3=-165.774 dBFS
-spectrum os=3 drive=10 H4=-17.57 dBFS
-spectrum os=3 drive=10 H5=-163.958 dBFS
-spectrum os=3 drive=10 H6=-19.5708 dBFS
-spectrum os=3 drive=10 H7=-164.231 dBFS
-spectrum os=3 drive=10 H8=-21.5714 dBFS
-spectrum os=3 drive=10 H9=-181.232 dBFS
-spectrum os=3 drive=10 H10=-23.5718 dBFS
-spectrum os=3 drive=10 H11=-169.892 dBFS
-spectrum os=3 drive=10 H12=-25.5721 dBFS
-spectrum os=3 drive=10 H13=-169.485 dBFS
-spectrum os=3 drive=10 H14=-27.5721 dBFS
-spectrum os=3 drive=10 H15=-179.349 dBFS
-spectrum os=3 drive=10 H16=-29.5719 dBFS
-spectrum os=3 drive=10 H17=-175.84 dBFS
-spectrum os=3 drive=10 H18=-31.5712 dBFS
-spectrum os=3 drive=10 H19=-172.697 dBFS
-spectrum os=3 drive=10 H20=-33.5701 dBFS
-spectrum os=3 drive=10 H21=-177.689 dBFS
-spectrum os=3 drive=10 H22=-35.5684 dBFS
-spectrum os=3 drive=10 H23=-191.061 dBFS
-spectrum os=3 drive=10 H24=-37.566 dBFS
-spectrum os=3 drive=10 H25=-173.64 dBFS
+spectrum os=1 drive=10 H2=-14.7595 dBFS
+spectrum os=1 drive=10 H3=-182.402 dBFS
+spectrum os=1 drive=10 H4=-22.9786 dBFS
+spectrum os=1 drive=10 H5=-178.628 dBFS
+spectrum os=1 drive=10 H6=-31.6811 dBFS
+spectrum os=1 drive=10 H7=-188.96 dBFS
+spectrum os=1 drive=10 H8=-40.867 dBFS
+spectrum os=1 drive=10 H9=-190.929 dBFS
+spectrum os=1 drive=10 H10=-50.5364 dBFS
+spectrum os=1 drive=10 H11=-185.87 dBFS
+spectrum os=1 drive=10 H12=-60.6893 dBFS
+spectrum os=1 drive=10 H13=-193.881 dBFS
+spectrum os=1 drive=10 H14=-71.3258 dBFS
+spectrum os=1 drive=10 H15=-186.038 dBFS
+spectrum os=1 drive=10 H16=-82.446 dBFS
+spectrum os=1 drive=10 H17=-184.512 dBFS
+spectrum os=1 drive=10 H18=-94.0506 dBFS
+spectrum os=1 drive=10 H19=-185.602 dBFS
+spectrum os=1 drive=10 H20=-106.141 dBFS
+spectrum os=1 drive=10 H21=-190.195 dBFS
+spectrum os=1 drive=10 H22=-118.722 dBFS
+spectrum os=1 drive=10 H23=-194.184 dBFS
+spectrum os=1 drive=10 H24=-131.793 dBFS
+spectrum os=1 drive=10 H25=-199.128 dBFS
 PASS Harmonix creates selected harmonic family
 PASS Opposite harmonic family suppressed by at least 80 dB
 PASS Higher Chebyshev orders present
 PASS Digital silence stays exactly silent
+spectrum os=2 drive=-10 H2=-244.905 dBFS
+spectrum os=2 drive=-10 H3=-14.7602 dBFS
+spectrum os=2 drive=-10 H4=-244.222 dBFS
+spectrum os=2 drive=-10 H5=-22.9798 dBFS
+spectrum os=2 drive=-10 H6=-243.193 dBFS
+spectrum os=2 drive=-10 H7=-31.6828 dBFS
+spectrum os=2 drive=-10 H8=-245.344 dBFS
+spectrum os=2 drive=-10 H9=-40.8693 dBFS
+spectrum os=2 drive=-10 H10=-243.598 dBFS
+spectrum os=2 drive=-10 H11=-50.5392 dBFS
+spectrum os=2 drive=-10 H12=-243.659 dBFS
+spectrum os=2 drive=-10 H13=-60.6925 dBFS
+spectrum os=2 drive=-10 H14=-245.257 dBFS
+spectrum os=2 drive=-10 H15=-71.3294 dBFS
+spectrum os=2 drive=-10 H16=-243.231 dBFS
+spectrum os=2 drive=-10 H17=-82.4498 dBFS
+spectrum os=2 drive=-10 H18=-244.319 dBFS
+spectrum os=2 drive=-10 H19=-94.0538 dBFS
+spectrum os=2 drive=-10 H20=-244.724 dBFS
+spectrum os=2 drive=-10 H21=-106.142 dBFS
+spectrum os=2 drive=-10 H22=-243.171 dBFS
+spectrum os=2 drive=-10 H23=-118.715 dBFS
+spectrum os=2 drive=-10 H24=-244.91 dBFS
+spectrum os=2 drive=-10 H25=-131.799 dBFS
+PASS Harmonix creates selected harmonic family
+PASS Opposite harmonic family suppressed by at least 80 dB
+PASS Higher Chebyshev orders present
+spectrum os=2 drive=10 H2=-14.759 dBFS
+spectrum os=2 drive=10 H3=-187.42 dBFS
+spectrum os=2 drive=10 H4=-22.9781 dBFS
+spectrum os=2 drive=10 H5=-179.209 dBFS
+spectrum os=2 drive=10 H6=-31.6807 dBFS
+spectrum os=2 drive=10 H7=-187.788 dBFS
+spectrum os=2 drive=10 H8=-40.8668 dBFS
+spectrum os=2 drive=10 H9=-192.386 dBFS
+spectrum os=2 drive=10 H10=-50.5363 dBFS
+spectrum os=2 drive=10 H11=-184.49 dBFS
+spectrum os=2 drive=10 H12=-60.6893 dBFS
+spectrum os=2 drive=10 H13=-186.099 dBFS
+spectrum os=2 drive=10 H14=-71.3258 dBFS
+spectrum os=2 drive=10 H15=-190.216 dBFS
+spectrum os=2 drive=10 H16=-82.4461 dBFS
+spectrum os=2 drive=10 H17=-194.631 dBFS
+spectrum os=2 drive=10 H18=-94.0507 dBFS
+spectrum os=2 drive=10 H19=-196.14 dBFS
+spectrum os=2 drive=10 H20=-106.14 dBFS
+spectrum os=2 drive=10 H21=-188.323 dBFS
+spectrum os=2 drive=10 H22=-118.718 dBFS
+spectrum os=2 drive=10 H23=-188.163 dBFS
+spectrum os=2 drive=10 H24=-131.787 dBFS
+spectrum os=2 drive=10 H25=-191.808 dBFS
+PASS Harmonix creates selected harmonic family
+PASS Opposite harmonic family suppressed by at least 80 dB
+PASS Higher Chebyshev orders present
+PASS Digital silence stays exactly silent
+spectrum os=3 drive=-10 H2=-300 dBFS
+spectrum os=3 drive=-10 H3=-14.7613 dBFS
+spectrum os=3 drive=-10 H4=-300 dBFS
+spectrum os=3 drive=-10 H5=-22.9815 dBFS
+spectrum os=3 drive=-10 H6=-300 dBFS
+spectrum os=3 drive=-10 H7=-31.6851 dBFS
+spectrum os=3 drive=-10 H8=-300 dBFS
+spectrum os=3 drive=-10 H9=-40.872 dBFS
+spectrum os=3 drive=-10 H10=-300 dBFS
+spectrum os=3 drive=-10 H11=-50.5424 dBFS
+spectrum os=3 drive=-10 H12=-300 dBFS
+spectrum os=3 drive=-10 H13=-60.6962 dBFS
+spectrum os=3 drive=-10 H14=-300 dBFS
+spectrum os=3 drive=-10 H15=-71.3336 dBFS
+spectrum os=3 drive=-10 H16=-299.521 dBFS
+spectrum os=3 drive=-10 H17=-82.4549 dBFS
+spectrum os=3 drive=-10 H18=-295.913 dBFS
+spectrum os=3 drive=-10 H19=-94.0609 dBFS
+spectrum os=3 drive=-10 H20=-300 dBFS
+spectrum os=3 drive=-10 H21=-106.154 dBFS
+spectrum os=3 drive=-10 H22=-299.24 dBFS
+spectrum os=3 drive=-10 H23=-118.735 dBFS
+spectrum os=3 drive=-10 H24=-298.979 dBFS
+spectrum os=3 drive=-10 H25=-131.799 dBFS
+PASS Harmonix creates selected harmonic family
+PASS Opposite harmonic family suppressed by at least 80 dB
+PASS Higher Chebyshev orders present
+spectrum os=3 drive=10 H2=-14.7588 dBFS
+spectrum os=3 drive=10 H3=-188.587 dBFS
+spectrum os=3 drive=10 H4=-22.978 dBFS
+spectrum os=3 drive=10 H5=-179.017 dBFS
+spectrum os=3 drive=10 H6=-31.6807 dBFS
+spectrum os=3 drive=10 H7=-188.087 dBFS
+spectrum os=3 drive=10 H8=-40.8669 dBFS
+spectrum os=3 drive=10 H9=-193.164 dBFS
+spectrum os=3 drive=10 H10=-50.5365 dBFS
+spectrum os=3 drive=10 H11=-187.771 dBFS
+spectrum os=3 drive=10 H12=-60.6896 dBFS
+spectrum os=3 drive=10 H13=-191.527 dBFS
+spectrum os=3 drive=10 H14=-71.3262 dBFS
+spectrum os=3 drive=10 H15=-187.589 dBFS
+spectrum os=3 drive=10 H16=-82.4465 dBFS
+spectrum os=3 drive=10 H17=-182.322 dBFS
+spectrum os=3 drive=10 H18=-94.051 dBFS
+spectrum os=3 drive=10 H19=-183.854 dBFS
+spectrum os=3 drive=10 H20=-106.141 dBFS
+spectrum os=3 drive=10 H21=-190.234 dBFS
+spectrum os=3 drive=10 H22=-118.72 dBFS
+spectrum os=3 drive=10 H23=-197.069 dBFS
+spectrum os=3 drive=10 H24=-131.789 dBFS
+spectrum os=3 drive=10 H25=-204.544 dBFS
+PASS Harmonix creates selected harmonic family
+PASS Opposite harmonic family suppressed by at least 80 dB
+PASS Higher Chebyshev orders present
+PASS Digital silence stays exactly silent
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -229,7 +229,7 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-floor sign=-1 level=-125.386 dBc
+floor sign=-1 level=-124.977 dBc
 PASS Initial excitation starts near -125 dBc
 PASS Only first harmonic is visible at lowest Drive
 PASS Lowest selected harmonic remains dominant
@@ -391,8 +391,6 @@ PASS Relative harmonic strength never falls as Drive rises
 PASS Relative harmonic strength never falls as Drive rises
 PASS Relative harmonic strength never falls as Drive rises
 PASS Relative harmonic strength never falls as Drive rises
-PASS Relative harmonic strength never falls as Drive rises
-PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -413,9 +411,6 @@ PASS Relative harmonic strength never falls as Drive rises
 PASS Relative harmonic strength never falls as Drive rises
 PASS Relative harmonic strength never falls as Drive rises
 PASS Relative harmonic strength never falls as Drive rises
-PASS Relative harmonic strength never falls as Drive rises
-PASS Relative harmonic strength never falls as Drive rises
-PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -427,36 +422,45 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-gentle gap=24.0004 dB
+gentle gap=24.0003 dB
 PASS Gentle range retains a descending 24 dB staircase
-gentle gap=24.0018 dB
+gentle gap=24.0003 dB
 PASS Gentle range retains a descending 24 dB staircase
-pushed gap=2.00238 dB
-PASS Pushed bank retains a descending staircase with all twelve present
-pushed gap=2.00206 dB
-PASS Pushed bank retains a descending staircase with all twelve present
-pushed gap=2.00166 dB
-PASS Pushed bank retains a descending staircase with all twelve present
-pushed gap=2.00115 dB
-PASS Pushed bank retains a descending staircase with all twelve present
-pushed gap=2.00053 dB
-PASS Pushed bank retains a descending staircase with all twelve present
-pushed gap=1.99978 dB
-PASS Pushed bank retains a descending staircase with all twelve present
-pushed gap=1.99886 dB
-PASS Pushed bank retains a descending staircase with all twelve present
-pushed gap=1.99776 dB
-PASS Pushed bank retains a descending staircase with all twelve present
-pushed gap=1.99643 dB
-PASS Pushed bank retains a descending staircase with all twelve present
-pushed gap=1.99483 dB
-PASS Pushed bank retains a descending staircase with all twelve present
-pushed gap=1.99289 dB
-PASS Pushed bank retains a descending staircase with all twelve present
-maximum first sign=-1 level=-8.00585 dBc
-PASS First harmonic lands at -8 dBc at maximum Drive
-highest sign=-1 level=-29.9942 dBc
-PASS Last harmonic lands at -30 dBc at maximum push
+open curve sign=-1 stage=0 target=-8 measured=-7.99727 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+open curve sign=-1 stage=1 target=-16.219 measured=-16.2169 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+PASS Maximum-drive harmonic curve descends at every order
+open curve sign=-1 stage=2 target=-24.9215 measured=-24.9199 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+PASS Maximum-drive harmonic curve descends at every order
+open curve sign=-1 stage=3 target=-34.1074 measured=-34.1064 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+PASS Maximum-drive harmonic curve descends at every order
+open curve sign=-1 stage=4 target=-43.7769 measured=-43.7762 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+PASS Maximum-drive harmonic curve descends at every order
+open curve sign=-1 stage=5 target=-53.9298 measured=-53.9296 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+PASS Maximum-drive harmonic curve descends at every order
+open curve sign=-1 stage=6 target=-64.5661 measured=-64.5664 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+PASS Maximum-drive harmonic curve descends at every order
+open curve sign=-1 stage=7 target=-75.686 measured=-75.6868 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+PASS Maximum-drive harmonic curve descends at every order
+open curve sign=-1 stage=8 target=-87.2893 measured=-87.2908 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+PASS Maximum-drive harmonic curve descends at every order
+open curve sign=-1 stage=9 target=-99.376 measured=-99.3789 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+PASS Maximum-drive harmonic curve descends at every order
+open curve sign=-1 stage=10 target=-111.946 measured=-111.952 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+PASS Maximum-drive harmonic curve descends at every order
+open curve sign=-1 stage=11 target=-125 measured=-125.036 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+PASS Maximum-drive harmonic curve descends at every order
 PASS Push increases both lower and higher harmonics together
 PASS Push increases both lower and higher harmonics together
 PASS Push increases both lower and higher harmonics together
@@ -471,7 +475,7 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-floor sign=1 level=-125.02 dBc
+floor sign=1 level=-124.991 dBc
 PASS Initial excitation starts near -125 dBc
 PASS Only first harmonic is visible at lowest Drive
 PASS Lowest selected harmonic remains dominant
@@ -633,8 +637,6 @@ PASS Relative harmonic strength never falls as Drive rises
 PASS Relative harmonic strength never falls as Drive rises
 PASS Relative harmonic strength never falls as Drive rises
 PASS Relative harmonic strength never falls as Drive rises
-PASS Relative harmonic strength never falls as Drive rises
-PASS Relative harmonic strength never falls as Drive rises
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
@@ -646,9 +648,6 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
-PASS Relative harmonic strength never falls as Drive rises
-PASS Relative harmonic strength never falls as Drive rises
-PASS Relative harmonic strength never falls as Drive rises
 PASS Relative harmonic strength never falls as Drive rises
 PASS Relative harmonic strength never falls as Drive rises
 PASS Relative harmonic strength never falls as Drive rises
@@ -671,146 +670,155 @@ PASS Lowest selected harmonic remains dominant
 PASS Lowest selected harmonic remains dominant
 gentle gap=24.0001 dB
 PASS Gentle range retains a descending 24 dB staircase
-gentle gap=24.0003 dB
+gentle gap=24 dB
 PASS Gentle range retains a descending 24 dB staircase
-pushed gap=2.00054 dB
-PASS Pushed bank retains a descending staircase with all twelve present
-pushed gap=2.00047 dB
-PASS Pushed bank retains a descending staircase with all twelve present
-pushed gap=2.00039 dB
-PASS Pushed bank retains a descending staircase with all twelve present
-pushed gap=2.00029 dB
-PASS Pushed bank retains a descending staircase with all twelve present
-pushed gap=2.00016 dB
-PASS Pushed bank retains a descending staircase with all twelve present
-pushed gap=2 dB
-PASS Pushed bank retains a descending staircase with all twelve present
-pushed gap=1.9998 dB
-PASS Pushed bank retains a descending staircase with all twelve present
-pushed gap=1.99956 dB
-PASS Pushed bank retains a descending staircase with all twelve present
-pushed gap=1.99927 dB
-PASS Pushed bank retains a descending staircase with all twelve present
-pushed gap=1.99891 dB
-PASS Pushed bank retains a descending staircase with all twelve present
-pushed gap=1.99847 dB
-PASS Pushed bank retains a descending staircase with all twelve present
-maximum first sign=1 level=-7.99974 dBc
-PASS First harmonic lands at -8 dBc at maximum Drive
-highest sign=1 level=-29.9976 dBc
-PASS Last harmonic lands at -30 dBc at maximum push
+open curve sign=1 stage=0 target=-8 measured=-7.99687 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+open curve sign=1 stage=1 target=-16.219 measured=-16.216 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+PASS Maximum-drive harmonic curve descends at every order
+open curve sign=1 stage=2 target=-24.9215 measured=-24.9186 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+PASS Maximum-drive harmonic curve descends at every order
+open curve sign=1 stage=3 target=-34.1074 measured=-34.1047 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+PASS Maximum-drive harmonic curve descends at every order
+open curve sign=1 stage=4 target=-43.7769 measured=-43.7742 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+PASS Maximum-drive harmonic curve descends at every order
+open curve sign=1 stage=5 target=-53.9298 measured=-53.9272 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+PASS Maximum-drive harmonic curve descends at every order
+open curve sign=1 stage=6 target=-64.5661 measured=-64.5638 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+PASS Maximum-drive harmonic curve descends at every order
+open curve sign=1 stage=7 target=-75.686 measured=-75.684 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+PASS Maximum-drive harmonic curve descends at every order
+open curve sign=1 stage=8 target=-87.2893 measured=-87.2886 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+PASS Maximum-drive harmonic curve descends at every order
+open curve sign=1 stage=9 target=-99.376 measured=-99.3782 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+PASS Maximum-drive harmonic curve descends at every order
+open curve sign=1 stage=10 target=-111.946 measured=-111.956 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+PASS Maximum-drive harmonic curve descends at every order
+open curve sign=1 stage=11 target=-125 measured=-125.025 dBc
+PASS Twelve harmonics follow the 25-percent open curve from -8 to -125 dBc
+PASS Maximum-drive harmonic curve descends at every order
 PASS Push increases both lower and higher harmonics together
 PASS Push increases both lower and higher harmonics together
 PASS Push increases both lower and higher harmonics together
 PASS HEAT Tone coefficients change Harmonix spectrum
 PASS Overload remains finite at all sample rates and oversampling settings
-autogain os=0 drive=-4 tone=-10 error=2.06373e-07 dB
+autogain os=0 drive=-4 tone=-10 error=-4.89665e-08 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=0 drive=-4 tone=0 error=4.69753e-07 dB
+autogain os=0 drive=-4 tone=0 error=6.16619e-07 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=0 drive=-4 tone=10 error=5.97481e-07 dB
+autogain os=0 drive=-4 tone=10 error=5.97472e-07 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=0 drive=-8 tone=-10 error=6.50699e-07 dB
+autogain os=0 drive=-8 tone=-10 error=-4.1938e-07 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=0 drive=-8 tone=0 error=1.53085e-06 dB
+autogain os=0 drive=-8 tone=0 error=2.10543e-06 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=0 drive=-8 tone=10 error=1.70694e-06 dB
+autogain os=0 drive=-8 tone=10 error=1.74978e-06 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=0 drive=-10 tone=-10 error=6.84627e-05 dB
+autogain os=0 drive=-10 tone=-10 error=-6.2687e-06 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=0 drive=-10 tone=0 error=0.000193394 dB
+autogain os=0 drive=-10 tone=0 error=3.0107e-05 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=0 drive=-10 tone=10 error=0.000159826 dB
+autogain os=0 drive=-10 tone=10 error=2.44815e-05 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=0 drive=4 tone=-10 error=5.26662e-08 dB
+autogain os=0 drive=4 tone=-10 error=2.84445e-08 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=0 drive=4 tone=0 error=7.80984e-08 dB
+autogain os=0 drive=4 tone=0 error=8.20177e-08 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=0 drive=4 tone=10 error=-4.9004e-08 dB
+autogain os=0 drive=4 tone=10 error=-4.42312e-08 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=0 drive=8 tone=-10 error=-2.40462e-07 dB
+autogain os=0 drive=8 tone=-10 error=-2.31865e-07 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=0 drive=8 tone=0 error=-2.11624e-08 dB
+autogain os=0 drive=8 tone=0 error=-3.39998e-09 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=0 drive=8 tone=10 error=2.44473e-07 dB
+autogain os=0 drive=8 tone=10 error=2.34107e-07 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=0 drive=10 tone=-10 error=1.23443e-05 dB
+autogain os=0 drive=10 tone=-10 error=4.29043e-07 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=0 drive=10 tone=0 error=9.99649e-05 dB
+autogain os=0 drive=10 tone=0 error=4.25355e-06 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=0 drive=10 tone=10 error=4.50762e-05 dB
+autogain os=0 drive=10 tone=10 error=3.52659e-06 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=2 drive=-4 tone=-10 error=-0.0032415 dB
+autogain os=2 drive=-4 tone=-10 error=-0.00323603 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=2 drive=-4 tone=0 error=-0.00233364 dB
+autogain os=2 drive=-4 tone=0 error=-0.00233131 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=2 drive=-4 tone=10 error=-0.00146097 dB
+autogain os=2 drive=-4 tone=10 error=-0.00146157 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=2 drive=-8 tone=-10 error=-0.000377257 dB
+autogain os=2 drive=-8 tone=-10 error=-0.000356114 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=2 drive=-8 tone=0 error=-7.74118e-05 dB
+autogain os=2 drive=-8 tone=0 error=-6.98016e-05 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=2 drive=-8 tone=10 error=-4.72755e-05 dB
+autogain os=2 drive=-8 tone=10 error=-4.96337e-05 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=2 drive=-10 tone=-10 error=-0.0184401 dB
+autogain os=2 drive=-10 tone=-10 error=-0.0019956 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=2 drive=-10 tone=0 error=-0.0101364 dB
+autogain os=2 drive=-10 tone=0 error=-0.00098897 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=2 drive=-10 tone=10 error=-0.00459819 dB
+autogain os=2 drive=-10 tone=10 error=-0.000676756 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=2 drive=4 tone=-10 error=-0.00330836 dB
+autogain os=2 drive=4 tone=-10 error=-0.00330814 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=2 drive=4 tone=0 error=-0.00231412 dB
+autogain os=2 drive=4 tone=0 error=-0.00231411 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=2 drive=4 tone=10 error=-8.05205e-05 dB
+autogain os=2 drive=4 tone=10 error=-7.9965e-05 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=2 drive=8 tone=-10 error=-0.00193514 dB
+autogain os=2 drive=8 tone=-10 error=-0.00193459 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=2 drive=8 tone=0 error=-1.57696e-07 dB
+autogain os=2 drive=8 tone=0 error=-1.65895e-07 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=2 drive=8 tone=10 error=-1.03822e-06 dB
+autogain os=2 drive=8 tone=10 error=-7.33034e-07 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=2 drive=10 tone=-10 error=-0.000438855 dB
+autogain os=2 drive=10 tone=-10 error=-1.96171e-05 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=2 drive=10 tone=0 error=-0.00113316 dB
+autogain os=2 drive=10 tone=0 error=-4.65114e-05 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=2 drive=10 tone=10 error=-0.000708245 dB
+autogain os=2 drive=10 tone=10 error=-6.61131e-05 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=3 drive=-4 tone=-10 error=-0.00378824 dB
+autogain os=3 drive=-4 tone=-10 error=-0.00378487 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=3 drive=-4 tone=0 error=-0.00285191 dB
+autogain os=3 drive=-4 tone=0 error=-0.00284613 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=3 drive=-4 tone=10 error=-0.00196878 dB
+autogain os=3 drive=-4 tone=10 error=-0.00196549 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=3 drive=-8 tone=-10 error=-0.00112882 dB
+autogain os=3 drive=-8 tone=-10 error=-0.00112275 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=3 drive=-8 tone=0 error=-0.000155478 dB
+autogain os=3 drive=-8 tone=0 error=-0.000141272 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=3 drive=-8 tone=10 error=-0.000107684 dB
+autogain os=3 drive=-8 tone=10 error=-0.000101885 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=3 drive=-10 tone=-10 error=-0.0359875 dB
+autogain os=3 drive=-10 tone=-10 error=-0.00455686 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=3 drive=-10 tone=0 error=-0.018944 dB
+autogain os=3 drive=-10 tone=0 error=-0.00197923 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=3 drive=-10 tone=10 error=-0.00982647 dB
+autogain os=3 drive=-10 tone=10 error=-0.00137681 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=3 drive=4 tone=-10 error=-0.00380727 dB
+autogain os=3 drive=4 tone=-10 error=-0.00380499 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=3 drive=4 tone=0 error=-0.00281381 dB
+autogain os=3 drive=4 tone=0 error=-0.00281142 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=3 drive=4 tone=10 error=-0.000580412 dB
+autogain os=3 drive=4 tone=10 error=-0.000577874 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=3 drive=8 tone=-10 error=-0.00242483 dB
+autogain os=3 drive=8 tone=-10 error=-0.00242285 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=3 drive=8 tone=0 error=-5.94502e-07 dB
+autogain os=3 drive=8 tone=0 error=-6.03104e-07 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=3 drive=8 tone=10 error=-9.04152e-07 dB
+autogain os=3 drive=8 tone=10 error=-9.98441e-07 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=3 drive=10 tone=-10 error=-0.0010291 dB
+autogain os=3 drive=10 tone=-10 error=-4.09092e-05 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=3 drive=10 tone=0 error=-0.00174603 dB
+autogain os=3 drive=10 tone=0 error=-8.47389e-05 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
-autogain os=3 drive=10 tone=10 error=-0.000994422 dB
+autogain os=3 drive=10 tone=10 error=-0.000100246 dB
 PASS Harmonix RMS remains within 0.3 dB of input on calibration reference
 PASS Auto compensation remains consistent at quiet and loud input levels
 PASS Auto compensation remains consistent at quiet and loud input levels
@@ -819,114 +827,130 @@ PASS Tiny Drive adjustments do not damage or jump the audio
 PASS Tiny Drive adjustments do not damage or jump the audio
 PASS Tiny Drive adjustments do not damage or jump the audio
 PASS Tiny Drive adjustments do not damage or jump the audio
-dominance sign=-1 tone=-10 frequency=100 largest=-15.5036 dBc RMS=0.0173627 dB
+dominance sign=-1 tone=-10 frequency=100 largest=-15.5007 dBc RMS=-0.0194087 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=-1 tone=-10 frequency=220 largest=-15.4225 dBc RMS=-0.0184401 dB
+dominance sign=-1 tone=-10 frequency=220 largest=-15.3637 dBc RMS=-0.0019956 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=-1 tone=-10 frequency=440 largest=-15.0964 dBc RMS=-0.0706603 dB
+dominance sign=-1 tone=-10 frequency=440 largest=-14.9595 dBc RMS=0.00662737 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=-1 tone=-10 frequency=880 largest=-14.5084 dBc RMS=-0.117643 dB
+dominance sign=-1 tone=-10 frequency=880 largest=-14.2926 dBc RMS=0.0207469 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=-1 tone=-10 frequency=1760 largest=-14.1082 dBc RMS=-0.22711 dB
+dominance sign=-1 tone=-10 frequency=1760 largest=-13.8078 dBc RMS=0.0206602 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=-1 tone=-10 frequency=4000 largest=-13.4153 dBc RMS=0.22907 dB
+dominance sign=-1 tone=-10 frequency=4000 largest=-13.5831 dBc RMS=0.0897894 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=-1 tone=0 frequency=100 largest=-8.01494 dBc RMS=0.0304719 dB
+dominance sign=-1 tone=0 frequency=100 largest=-8.01473 dBc RMS=-0.0179767 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=-1 tone=0 frequency=220 largest=-8.00585 dBc RMS=-0.0101364 dB
+dominance sign=-1 tone=0 frequency=220 largest=-7.99727 dBc RMS=-0.00098897 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=-1 tone=0 frequency=440 largest=-7.91775 dBc RMS=-0.124088 dB
+dominance sign=-1 tone=0 frequency=440 largest=-7.89017 dBc RMS=0.0109616 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=-1 tone=0 frequency=880 largest=-7.60412 dBc RMS=-0.299372 dB
+dominance sign=-1 tone=0 frequency=880 largest=-7.52946 dBc RMS=0.0477339 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=-1 tone=0 frequency=1760 largest=-6.86473 dBc RMS=-0.437679 dB
+dominance sign=-1 tone=0 frequency=1760 largest=-6.73407 dBc RMS=0.149508 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=-1 tone=0 frequency=4000 largest=-5.7133 dBc RMS=0.14795 dB
+dominance sign=-1 tone=0 frequency=4000 largest=-5.7949 dBc RMS=0.398232 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=-1 tone=10 frequency=100 largest=-8.04864 dBc RMS=0.00547349 dB
+dominance sign=-1 tone=10 frequency=100 largest=-5.45556 dBc RMS=-0.0165271 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=-1 tone=10 frequency=220 largest=-8.04839 dBc RMS=-0.00459819 dB
+dominance sign=-1 tone=10 frequency=220 largest=-5.45225 dBc RMS=-0.000676756 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=-1 tone=10 frequency=440 largest=-8.00137 dBc RMS=-0.0667498 dB
+dominance sign=-1 tone=10 frequency=440 largest=-5.39429 dBc RMS=0.0111491 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=-1 tone=10 frequency=880 largest=-7.8154 dBc RMS=-0.202282 dB
+dominance sign=-1 tone=10 frequency=880 largest=-5.17369 dBc RMS=0.0491016 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=-1 tone=10 frequency=1760 largest=-7.20436 dBc RMS=-0.331517 dB
+dominance sign=-1 tone=10 frequency=1760 largest=-4.52837 dBc RMS=0.182923 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=-1 tone=10 frequency=4000 largest=-5.93509 dBc RMS=-0.490736 dB
+dominance sign=-1 tone=10 frequency=4000 largest=-3.25157 dBc RMS=0.509364 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=1 tone=-10 frequency=100 largest=-18.6993 dBc RMS=0.000952325 dB
+dominance sign=1 tone=-10 frequency=100 largest=-18.699 dBc RMS=-0.0155684 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=1 tone=-10 frequency=220 largest=-18.7465 dBc RMS=-0.000438855 dB
+dominance sign=1 tone=-10 frequency=220 largest=-18.7354 dBc RMS=-1.96171e-05 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=1 tone=-10 frequency=440 largest=-18.8723 dBc RMS=-0.022934 dB
+dominance sign=1 tone=-10 frequency=440 largest=-18.8325 dBc RMS=0.000146538 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=1 tone=-10 frequency=880 largest=-19.2043 dBc RMS=-0.0477863 dB
+dominance sign=1 tone=-10 frequency=880 largest=-19.0962 dBc RMS=-0.00491745 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=1 tone=-10 frequency=1760 largest=-19.6358 dBc RMS=-0.0618579 dB
+dominance sign=1 tone=-10 frequency=1760 largest=-19.4178 dBc RMS=-0.00986577 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=1 tone=-10 frequency=4000 largest=-18.2225 dBc RMS=-0.0378598 dB
+dominance sign=1 tone=-10 frequency=4000 largest=-18.7126 dBc RMS=0.00014171 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=1 tone=0 frequency=100 largest=-7.989 dBc RMS=0.0153371 dB
+dominance sign=1 tone=0 frequency=100 largest=-7.98874 dBc RMS=-0.0145783 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=1 tone=0 frequency=220 largest=-7.99974 dBc RMS=-0.00113316 dB
+dominance sign=1 tone=0 frequency=220 largest=-7.99687 dBc RMS=-4.65114e-05 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=1 tone=0 frequency=440 largest=-8.00805 dBc RMS=-0.0761343 dB
+dominance sign=1 tone=0 frequency=440 largest=-7.99742 dBc RMS=8.71369e-05 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=1 tone=0 frequency=880 largest=-8.02785 dBc RMS=-0.226833 dB
+dominance sign=1 tone=0 frequency=880 largest=-7.99188 dBc RMS=-0.00763508 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=1 tone=0 frequency=1760 largest=-8.01915 dBc RMS=-0.419532 dB
+dominance sign=1 tone=0 frequency=1760 largest=-7.94864 dBc RMS=-0.0190732 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=1 tone=0 frequency=4000 largest=-7.75578 dBc RMS=-0.543003 dB
+dominance sign=1 tone=0 frequency=4000 largest=-7.55512 dBc RMS=0.0275834 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=1 tone=10 frequency=100 largest=-7.98817 dBc RMS=-0.00262208 dB
+dominance sign=1 tone=10 frequency=100 largest=-4.29929 dBc RMS=-0.0138928 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=1 tone=10 frequency=220 largest=-7.99717 dBc RMS=-0.000708245 dB
+dominance sign=1 tone=10 frequency=220 largest=-4.3063 dBc RMS=-6.61131e-05 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=1 tone=10 frequency=440 largest=-7.99982 dBc RMS=-0.0322056 dB
+dominance sign=1 tone=10 frequency=440 largest=-4.30249 dBc RMS=0.00220114 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=1 tone=10 frequency=880 largest=-7.99454 dBc RMS=-0.11466 dB
+dominance sign=1 tone=10 frequency=880 largest=-4.2807 dBc RMS=0.00204811 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=1 tone=10 frequency=1760 largest=-7.90758 dBc RMS=-0.269383 dB
+dominance sign=1 tone=10 frequency=1760 largest=-4.18751 dBc RMS=0.00976488 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
-dominance sign=1 tone=10 frequency=4000 largest=-6.71608 dBc RMS=-0.34996 dB
+dominance sign=1 tone=10 frequency=4000 largest=-3.64339 dBc RMS=0.134305 dB
 PASS No added harmonic exceeds the fundamental across frequency and Tone sweep
 PASS Maximum push does not raise RMS by more than one dB across frequency sweep
+PASS Noise reference file created
+PASS Noise reference render exported
+PASS Noise reference file created
+PASS Noise reference render exported
+PASS Noise reference file created
+PASS Noise reference render exported
+PASS Noise reference file created
+PASS Noise reference render exported
+PASS Noise reference file created
+PASS Noise reference render exported
+PASS Noise reference file created
+PASS Noise reference render exported
+PASS Noise reference file created
+PASS Noise reference render exported
+PASS Noise reference file created
+PASS Noise reference render exported
 PASS Meter pulses with input audio even at zero Drive
 PASS Meter light releases smoothly towards silence
 PASS UI snapshot rendered

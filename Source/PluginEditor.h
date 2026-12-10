@@ -120,7 +120,7 @@ public:
         switch (skinStyle)
         {
             case flheat::kSkinMetal:
-                flheat::metal::button (g, getLocalBounds().toFloat(), "LNK", getToggleState(), false);
+                flheat::metal::button (g, getLocalBounds().toFloat(), getToggleState() ? "LNK" : "IND", getToggleState(), false);
                 return;
             case flheat::kSkinProTools:
                 paintProToolsPowerButton (g, shouldDrawButtonAsHighlighted);

@@ -1,0 +1,64 @@
+FL HEAT — curva abierta 25%, extremos −8/−125 dBc y precisión de 64 bits
+2026-12-10
+12 órdenes seleccionados por lado. Al máximo: dB = −8 − 117 × (t − 0,25 × t × (1−t)), t=i/11.
+La apertura se define explícitamente como una curvatura cuadrática del 25%, no como saltos iguales de dB.
+Referencia de niveles: senoide 220 Hz, Tone 0, 48 kHz, sobremuestreo 4x.
+
+Impares orden 3: objetivo -8.0000, medido -7.9973 dBc
+Impares orden 5: objetivo -16.2190, medido -16.2169 dBc
+Impares orden 7: objetivo -24.9215, medido -24.9199 dBc
+Impares orden 9: objetivo -34.1074, medido -34.1064 dBc
+Impares orden 11: objetivo -43.7769, medido -43.7762 dBc
+Impares orden 13: objetivo -53.9298, medido -53.9296 dBc
+Impares orden 15: objetivo -64.5661, medido -64.5664 dBc
+Impares orden 17: objetivo -75.6860, medido -75.6868 dBc
+Impares orden 19: objetivo -87.2893, medido -87.2908 dBc
+Impares orden 21: objetivo -99.3760, medido -99.3789 dBc
+Impares orden 23: objetivo -111.9460, medido -111.9520 dBc
+Impares orden 25: objetivo -125.0000, medido -125.0360 dBc
+Pares orden 2: objetivo -8.0000, medido -7.9969 dBc
+Pares orden 4: objetivo -16.2190, medido -16.2160 dBc
+Pares orden 6: objetivo -24.9215, medido -24.9186 dBc
+Pares orden 8: objetivo -34.1074, medido -34.1047 dBc
+Pares orden 10: objetivo -43.7769, medido -43.7742 dBc
+Pares orden 12: objetivo -53.9298, medido -53.9272 dBc
+Pares orden 14: objetivo -64.5661, medido -64.5638 dBc
+Pares orden 16: objetivo -75.6860, medido -75.6840 dBc
+Pares orden 18: objetivo -87.2893, medido -87.2886 dBc
+Pares orden 20: objetivo -99.3760, medido -99.3782 dBc
+Pares orden 22: objetivo -111.9460, medido -111.9560 dBc
+Pares orden 24: objetivo -125.0000, medido -125.0250 dBc
+
+Ruido/residuo: FFT coherente de 48000 muestras (1 segundo), entrada senoide 220 Hz a −6,0206 dBFS.
+Se eliminan únicamente DC, fundamental y los 12 órdenes intencionados antes de medir.
+El pico por bin FFT no es el RMS agregado de todos los residuos ni una garantía para cualquier entrada.
+noise_0_even.f32: pico por bin -154.360 dBFS; RMS residual agregado -141.022 dBFS
+noise_0_odd.f32: pico por bin -147.918 dBFS; RMS residual agregado -133.534 dBFS
+noise_1_even.f32: pico por bin -158.013 dBFS; RMS residual agregado -143.493 dBFS
+noise_1_odd.f32: pico por bin -151.752 dBFS; RMS residual agregado -136.623 dBFS
+noise_2_even.f32: pico por bin -159.092 dBFS; RMS residual agregado -144.435 dBFS
+noise_2_odd.f32: pico por bin -152.178 dBFS; RMS residual agregado -136.827 dBFS
+noise_3_even.f32: pico por bin -161.777 dBFS; RMS residual agregado -147.051 dBFS
+noise_3_odd.f32: pico por bin -152.971 dBFS; RMS residual agregado -138.392 dBFS
+En esta referencia 2x/4x/8x quedan por debajo de −150 dBFS por bin; 1x impar queda cerca de −148 dBFS.
+El silencio digital sigue siendo cero. El banco no genera dither ni ruido artificial.
+El ruido que ya contiene la entrada y la conversión de 32 bits del host no pueden eliminarse sin modificar la señal.
+
+El cálculo del banco, los estados y el sobremuestreo ahora usan 64 bits; conversión única al buffer de 32 bits del host.
+HEAT 1x conserva los renders anteriores idénticos muestra por muestra; en 2x/4x/8x mejora la precisión del sobremuestreo.
+LNK muestra IND al desactivarse.
+
+CPU: mediana de 3 pasadas de 8 segundos; estéreo, bloques 256, controles quietos, sin interfaz.
+Porcentaje de tiempo de proceso de un hilo respecto al tiempo de audio; depende del equipo.
+HEAT, 1x, Drive 1: 0.347 %
+HEAT, 1x, Drive 8: 0.321 %
+HEAT, 4x, Drive 1: 1.721 %
+HEAT, 4x, Drive 8: 1.905 %
+HEAT, 8x, Drive 1: 3.823 %
+HEAT, 8x, Drive 8: 3.568 %
+Harmonix, 1x, Drive 1: 0.296 %
+Harmonix, 1x, Drive 8: 0.334 %
+Harmonix, 4x, Drive 1: 1.606 %
+Harmonix, 4x, Drive 8: 1.876 %
+Harmonix, 8x, Drive 1: 3.719 %
+Harmonix, 8x, Drive 8: 4.809 %
